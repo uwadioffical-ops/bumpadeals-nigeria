@@ -1,0 +1,203 @@
+import { CONTACT, categories, pages } from './data.js';
+
+const asset = (path) => path || '/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg';
+const waLink = (text='Hello Bumpadeals, I would like to make an enquiry.') => `https://wa.me/${CONTACT.whatsappHref}?text=${encodeURIComponent(text)}`;
+const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow = '<span aria-hidden="true">↗</span>';
+const productUrl = c => `${c.slug}.html`;
+
+function header(active='') {
+  const productLinks = categories.map(c => `<a href="${productUrl(c)}"><span>${esc(c.short)}</span><small>${esc(c.eyebrow)}</small></a>`).join('');
+  return `
+  <div class="topbar"><div class="container topbar-inner"><span class="topbar-note"><i class="status-dot"></i> Water treatment · Filtration · Industrial supply</span><div class="topbar-contacts"><a href="tel:${CONTACT.phoneHref}">${CONTACT.phone}</a><span class="topbar-divider"></span><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div></div></div>
+  <header class="site-header" id="top"><div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Bumpadeals home"><img src="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg" alt="BumpaDeals — Your trusted online building and plumbing partner"></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link ${active==='home'?'active':''}" href="index.html">Home</a>
+      <a class="nav-link ${active==='about'?'active':''}" href="about.html">About Us</a>
+      <div class="nav-dropdown ${active==='products'?'active':''}"><a class="nav-link" href="products.html" aria-haspopup="true">Products <span class="chevron">⌄</span></a><div class="dropdown-panel"><div class="dropdown-heading"><span>OUR RANGE</span><a href="products.html">Explore all products ${arrow}</a></div><div class="dropdown-grid">${productLinks}</div></div></div>
+      <a class="nav-link ${active==='installations'?'active':''}" href="installations.html">Installations</a>
+      <a class="nav-link ${active==='contact'?'active':''}" href="contact.html">Contact</a>
+      <a class="nav-quote" href="quote.html">Request a quote <span>↗</span></a>
+    </nav>
+  </div></header>`;
+}
+
+function footer() {
+  return `<footer class="site-footer"><div class="container footer-main">
+    <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg" alt="BumpaDeals logo"></a><p>Water treatment equipment, filtration products, pumping solutions and industrial components for projects across Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
+    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="quote.html">Request a quote</a></div>
+    <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
+    <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><p>${CONTACT.address}</p></div>
+  </div><div class="container footer-bottom"><span>© <span data-year></span> Bumpadeals Nigeria Limited. All rights reserved.</span><span>Built around practical water and industrial solutions.</span><a href="#top">Back to top ↑</a></div></footer>
+  <a class="floating-wa" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with Bumpadeals on WhatsApp"><span class="wa-icon">✆</span><span>WhatsApp</span></a>`;
+}
+
+function ctaBand(title='Have a project or product requirement?', body='Tell us what you need and our team will help you identify the next step.', primary='Request a quote') {
+  return `<section class="cta-band"><div class="container cta-inner"><div><span class="eyebrow light-eyebrow">LET’S TALK ABOUT YOUR REQUIREMENTS</span><h2>${title}</h2><p>${body}</p></div><div class="cta-actions"><a class="button button-lime" href="quote.html">${primary} ${arrow}</a><a class="text-link text-link-light" href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp ${arrow}</a></div></div><div class="cta-watermark">B.</div></section>`;
+}
+
+function breadcrumbs(items) { return `<div class="breadcrumbs"><a href="index.html">Home</a>${items.map(x=>`<span> / </span>${x.href?`<a href="${x.href}">${esc(x.label)}</a>`:`<span>${esc(x.label)}</span>`}`).join('')}</div>`; }
+
+function home() {
+  const first=categories[0];
+  const slides = [
+    {eyebrow:'ENGINEERED FOR WATER SYSTEMS', title:'Engineering better<br><em>water systems.</em>', copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg', alt:'Water filtration vessels and treatment installation', tag:'TREATMENT SYSTEMS'},
+    {eyebrow:'PUMPING & PROCESS CONTROL', title:'Control flow.<br><em>Keep systems moving.</em>', copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.', image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg', alt:'Water pump equipment', tag:'PUMPING SOLUTIONS'},
+    {eyebrow:'FILTRATION MEDIA & COMPONENTS', title:'The right components<br><em>make the difference.</em>', copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.', image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg', alt:'F.O.B string wound sediment filter cartridges', tag:'FILTRATION PRODUCTS'}
+  ];
+  return `${header('home')}
+  <main>
+    <section class="hero-home"><div class="hero-grid-lines"></div><div class="container hero-home-inner">
+      <div class="hero-copy" data-reveal><div class="hero-overline"><span class="eyebrow" data-hero-eyebrow>${slides[0].eyebrow}</span><span class="overline-rule"></span><span class="overline-index">01 / 03</span></div>
+        <h1 data-hero-title>${slides[0].title}</h1><p class="hero-lede" data-hero-copy>${slides[0].copy}</p>
+        <div class="hero-actions"><a class="button button-primary" href="products.html">Explore products ${arrow}</a><a class="button button-outline" href="quote.html">Discuss a project</a></div>
+        <div class="hero-proof"><div><b>01</b><span>Equipment<br>& components</span></div><div><b>02</b><span>Filtration<br>& treatment</span></div><div><b>03</b><span>Supply &<br>installation</span></div></div>
+      </div>
+      <div class="hero-visual" data-reveal data-reveal-delay="120"><div class="hero-photo-frame"><img data-hero-image src="${slides[0].image}" alt="${slides[0].alt}"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span class="caption-dot"></span><span data-hero-tag>${slides[0].tag}</span></div><div class="hero-photo-coordinates">BUMPAD. / NG</div></div><div class="hero-side-note"><span>WATER. PROCESS. PERFORMANCE.</span><span class="vertical-line"></span><span>01—03</span></div><div class="hero-controls"><div class="hero-control-label">FEATURED SOLUTIONS</div><div class="hero-control-buttons">${slides.map((s,i)=>`<button class="hero-tab ${i===0?'selected':''}" data-slide="${i}" aria-label="Show ${s.tag.toLowerCase()} image"><span>0${i+1}</span><i></i></button>`).join('')}</div></div></div>
+    </div><div class="hero-bottom-border"></div></section>
+
+    <section class="intro-strip"><div class="container intro-strip-inner"><p><span class="strip-mark">B.</span><span>One partner for water treatment, pumping, filtration and industrial control requirements.</span></p><a href="about.html" class="text-link">Get to know us ${arrow}</a></div></section>
+
+    <section class="section section-services"><div class="container"><div class="section-heading" data-reveal><div><span class="eyebrow">WHAT WE SUPPLY</span><h2>Practical products.<br><em>Connected solutions.</em></h2></div><p>From individual components to complete water treatment plant equipment, explore a range shaped around real operating requirements.</p></div>
+      <div class="service-grid">${categories.slice(0,6).map((c,i)=>`<a class="service-card" href="${productUrl(c)}" data-reveal data-reveal-delay="${i*60}"><div class="service-card-image"><img src="${asset(c.image)}" alt="${esc(c.title)}" loading="lazy"><span class="service-number">0${i+1}</span><span class="service-arrow">↗</span></div><div class="service-card-body"><span class="eyebrow">${esc(c.eyebrow)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="card-link">Explore category <b>→</b></span></div></a>`).join('')}</div>
+      <div class="section-foot" data-reveal><a class="button button-outline-dark" href="products.html">View all product categories ${arrow}</a><span class="foot-note">10 product groups · one point of contact</span></div>
+    </div></section>
+
+    <section class="feature-section"><div class="feature-image" data-reveal><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg" alt="Water treatment plant installation with filtration vessels" loading="lazy"><div class="feature-image-label"><span>FIELD APPLICATION</span><b>Water treatment plant</b></div></div><div class="feature-copy" data-reveal><span class="eyebrow">FROM SELECTION TO SITE</span><h2>Built around the<br><em>work your system does.</em></h2><p>Choosing equipment starts with understanding the application. We help connect product requirements with the equipment, components and support needed for water treatment and industrial systems.</p><div class="feature-points"><div><span>01</span><div><b>Understand the application</b><p>Share the water source, operating conditions and project requirement.</p></div></div><div><span>02</span><div><b>Identify suitable products</b><p>Discuss specifications, compatibility and available options with our team.</p></div></div><div><span>03</span><div><b>Move towards a quotation</b><p>Send quantities and project details so we can respond to your enquiry.</p></div></div></div><a class="text-link" href="quote.html">Start an enquiry ${arrow}</a></div></section>
+
+    <section class="fob-feature"><div class="container fob-inner"><div class="fob-copy" data-reveal><span class="eyebrow light-eyebrow">A BUMPADEALS PRODUCT</span><div class="fob-wordmark">F.O.B<span> FILTERS</span></div><h2>Pure water.<br><em>Better life.</em></h2><p>Meet F.O.B string-wound sediment filter cartridges, manufactured by Bumpadeals Nigeria Limited using polypropylene yarn.</p><div class="fob-specs"><span>0.5 MICRON</span><span>1 MICRON</span><span>5 MICRON</span><span>10″ / 20″ / JUMBO</span></div><a class="button button-lime" href="fob-filter-cartridges.html">Explore F.O.B Filters ${arrow}</a></div><div class="fob-image" data-reveal data-reveal-delay="120"><img src="/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0091.jpg" alt="F.O.B string wound sediment filter cartridges" loading="lazy"><div class="fob-image-note">LOCALLY MANUFACTURED<br>BY BUMPADEALS NIGERIA LIMITED</div></div></div></section>
+
+    <section class="section section-installations"><div class="container"><div class="section-heading" data-reveal><div><span class="eyebrow">IN THE FIELD</span><h2>Real equipment.<br><em>Real applications.</em></h2></div><p>Browse selected photographs of water treatment equipment and plant installation work supplied for this website.</p></div><div class="installation-preview" data-reveal><a href="installations.html" class="install-main"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg" alt="Water treatment filtration installation" loading="lazy"><span class="install-label">WATER TREATMENT SYSTEMS</span></a><a href="installations.html" class="install-side"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0033.jpg" alt="Water treatment equipment assembly" loading="lazy"><span class="install-label">EQUIPMENT & PROCESS</span></a><a href="installations.html" class="install-side"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0066.jpg" alt="Industrial water treatment control equipment" loading="lazy"><span class="install-label">CONTROL & FILTRATION</span></a></div><div class="section-foot"><a class="text-link" href="installations.html">View installation gallery ${arrow}</a></div></div></section>
+
+    ${ctaBand('Have a system to specify, upgrade or maintain?','Tell us about your equipment or project requirement. We will help you take the next step.','Send your enquiry')}
+  </main>${footer()}`;
+}
+
+function productCard(c,i) {
+  return `<a class="product-tile" href="${productUrl(c)}" data-reveal data-reveal-delay="${(i%3)*70}"><div class="product-tile-image"><img src="${asset(c.image)}" alt="${esc(c.title)}" loading="lazy"><span class="tile-index">0${i+1}</span><span class="tile-arrow">↗</span></div><div class="product-tile-content"><span class="eyebrow">${esc(c.eyebrow)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="card-link">View details <b>→</b></span></div></a>`;
+}
+
+function productsPage() {
+  return `${header('products')}<main class="inner-page"><div class="inner-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Products & Solutions'}])}<span class="eyebrow">OUR PRODUCT RANGE</span><h1>Everything your<br><em>system depends on.</em></h1><p>Explore equipment, components and treatment products for water systems, pumping applications and industrial operations.</p><div class="inner-hero-meta"><span>10 product groups</span><span>Residential · Commercial · Industrial</span></div></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0023.jpg" alt="Water treatment plant installation" loading="lazy"></div></div>
+  <section class="section products-overview"><div class="container"><div class="section-heading"><div><span class="eyebrow">BROWSE BY REQUIREMENT</span><h2>Find the right<br><em>product category.</em></h2></div><p>Product specifications, model availability and technical suitability should be confirmed for each application. Send an enquiry to discuss your requirements.</p></div><div class="products-grid">${categories.map(productCard).join('')}</div></div></section>${ctaBand()}</main>${footer()}`;
+}
+
+function productPage(c) {
+  const chips = c.benefits.map(x=>`<li>${esc(x)}</li>`).join('');
+  return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${asset(c.image)}" alt="${esc(c.title)}" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
+  <section class="section product-details-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">PRODUCT OVERVIEW</span><h2>What the range<br><em>can include.</em></h2></div><p>Use the product information below as a starting point. Exact specifications, configurations and availability vary by item and should be confirmed before purchase.</p></div><div class="detail-layout"><div class="detail-list">${c.items.map((item,i)=>`<article class="detail-item" data-reveal><span class="detail-index">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(item[0])}</h3><p>${esc(item[1])}</p></div><span class="detail-symbol">+</span></article>`).join('')}</div><aside class="detail-aside"><span class="eyebrow">APPLICATIONS & BENEFITS</span><h3>Designed around<br>the requirement.</h3><ul class="check-list">${chips}</ul>${c.note?`<div class="technical-note"><b>Selection note</b><p>${esc(c.note)}</p></div>`:''}<a class="button button-primary button-full" href="quote.html?product=${encodeURIComponent(c.title)}">Ask about this range ${arrow}</a><p class="aside-small">Need a model, size or technical detail confirmed? Send the specification you have and our team can review the enquiry.</p></aside></div></div></section>
+  ${c.fob?`<section class="fob-spec-section"><div class="container fob-spec-layout"><div><span class="eyebrow light-eyebrow">F.O.B FILTER CARTRIDGE RANGE</span><h2>One product family.<br><em>Multiple filtration needs.</em></h2><p>F.O.B standard and Jumbo string-wound cartridges are listed in the supplied product information in the following formats.</p></div><div class="micron-grid"><div><b>0.5</b><span>MICRON</span></div><div><b>1</b><span>MICRON</span></div><div><b>5</b><span>MICRON</span></div><div class="micron-size"><b>10″ / 20″</b><span>STANDARD & JUMBO</span></div></div></div></section>`:''}
+  <section class="related-section section"><div class="container"><div class="section-heading compact-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>Related product<br><em>categories.</em></h2></div><a href="products.html" class="text-link">All products ${arrow}</a></div><div class="related-grid">${categories.filter(x=>x.id!==c.id).slice(0,3).map(productCard).join('')}</div></div></section>
+  ${ctaBand('Need help specifying this equipment?','Share your application, quantities and any available model information.','Request a quotation')}</main>${footer()}`;
+}
+
+function aboutPage() {
+  return `${header('about')}<main class="inner-page"><div class="inner-hero about-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'About Us'}])}<span class="eyebrow">ABOUT BUMPADEALS NIGERIA LIMITED</span><h1>Practical supply for<br><em>essential systems.</em></h1><p>Bumpadeals Nigeria Limited supplies water treatment equipment, filtration products, pumping solutions, electrical control components and industrial equipment for customers across Nigeria.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0040.jpg" alt="Water treatment plant equipment" loading="lazy"></div></div>
+  <section class="section about-story"><div class="container about-story-grid"><div class="about-lead" data-reveal><span class="eyebrow">WHAT WE DO</span><h2>Connecting equipment<br>to the work it needs<br><em>to perform.</em></h2></div><div class="about-body" data-reveal><p class="large-copy">Water and industrial systems depend on the right equipment working together. Our product range brings together filtration, treatment, pumping, storage and electrical control components.</p><p>From replacement parts and treatment media to plant equipment and FRP sectional panel tanks, Bumpadeals supports product enquiries and quotations for residential, commercial and industrial requirements.</p><p>Our supplied product information also identifies F.O.B FILTERS as a Bumpadeals-manufactured range of polypropylene string-wound sediment filter cartridges.</p><a class="text-link" href="products.html">Explore our product range ${arrow}</a></div></div></section>
+  <section class="about-values"><div class="container"><div class="section-heading"><div><span class="eyebrow">HOW WE APPROACH EACH ENQUIRY</span><h2>Clear requirements.<br><em>Better decisions.</em></h2></div><p>Equipment selection depends on the application, technical conditions and available product specifications. We keep the enquiry focused on those details.</p></div><div class="values-grid"><article><span>01</span><h3>Understand the system</h3><p>We start with the application, water source, equipment duty and the reason for the enquiry.</p></article><article><span>02</span><h3>Match the product</h3><p>We discuss available product types and identify specifications that need confirmation before selection.</p></article><article><span>03</span><h3>Move the project forward</h3><p>We use the enquiry details to prepare a product or project quotation for review.</p></article></div></div></section>
+  <section class="about-range"><div class="container about-range-inner"><div><span class="eyebrow light-eyebrow">OUR RANGE AT A GLANCE</span><h2>Water, process<br><em>and control.</em></h2></div><div class="range-pills">${['Treatment equipment','Chemicals & media','Pumps & pressure control','Dosing & mixing','Electrical components','VFDs & soft starters','FRP storage tanks','Air compressors','F.O.B Filters'].map(x=>`<span>${x}</span>`).join('')}</div></div></section>${ctaBand('Let’s discuss what your system needs.','Get in touch with Bumpadeals about product supply, technical information or an installation enquiry.')}</main>${footer()}`;
+}
+
+function installationsPage() {
+  return `${header('installations')}<main class="inner-page"><div class="inner-hero gallery-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Installations'}])}<span class="eyebrow">PROJECT & EQUIPMENT PHOTOGRAPHY</span><h1>Water treatment<br><em>in the field.</em></h1><p>A gallery of supplied photographs showing water treatment equipment, filtration assemblies, plant components and installation scenes.</p><div class="inner-hero-meta"><span>Original supplied photographs</span><span>Equipment & system views</span></div></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg" alt="Water treatment installation" loading="lazy"></div></div><section class="section gallery-section"><div class="container"><div class="gallery-heading"><div><span class="eyebrow">INSTALLATION GALLERY</span><h2>Equipment and<br><em>site views.</em></h2></div><p>Photographs are displayed as supplied. Specific project locations, client identities and technical performance details are not stated where they were not provided.</p></div><div class="gallery-grid" id="installation-gallery"><div class="gallery-loading">Loading installation photographs…</div></div></div></section>${ctaBand('Planning a water treatment installation?','Share the project location, water source, intended capacity and any available design information.')}</main>${footer()}`;
+}
+
+function quotePage() {
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get('product') || '';
+  const categoryOptions = categories.map(c=>`<option value="${esc(c.title)}" ${product===c.title?'selected':''}>${esc(c.title)}</option>`).join('');
+  return `${header('')}<main class="inner-page"><div class="inner-hero quote-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Request a Quote'}])}<span class="eyebrow">TELL US WHAT YOU NEED</span><h1>Start with the<br><em>right details.</em></h1><p>Share your product, equipment or project requirements. The more context you provide, the easier it is to review your enquiry.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0038.jpg" alt="Water treatment plant control and filtration equipment" loading="lazy"></div></div>
+  <section class="section quote-section"><div class="container quote-layout"><div class="quote-intro"><span class="eyebrow">REQUEST A QUOTATION</span><h2>Let’s get to<br><em>the specifics.</em></h2><p>Use the form to tell us what you are sourcing or planning. Product availability, technical details and final pricing are confirmed during the quotation process.</p><div class="quote-contact-card"><span class="eyebrow">PREFER TO TALK?</span><a href="tel:${CONTACT.phoneHref}">${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp ${CONTACT.whatsapp} ${arrow}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div></div>
+    <form class="quote-form" name="bumpadeals-quote" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="bumpadeals-quote"><p class="hidden-field"><label>Do not fill this out: <input name="bot-field"></label></p><div class="form-head"><span class="eyebrow">ENQUIRY FORM</span><span class="form-required">* Required fields</span></div><div class="form-grid"><label class="form-field"><span>Your name *</span><input name="name" type="text" autocomplete="name" required placeholder="Full name"></label><label class="form-field"><span>Company / organisation</span><input name="company" type="text" autocomplete="organization" placeholder="Company name"></label><label class="form-field"><span>Email address *</span><input name="email" type="email" autocomplete="email" required placeholder="name@company.com"></label><label class="form-field"><span>Phone number *</span><input name="phone" type="tel" autocomplete="tel" required placeholder="e.g. 080…"></label><label class="form-field form-span"><span>Product or category *</span><select name="product_category" required><option value="">Select a category</option>${categoryOptions}<option value="Other / Not sure">Other / not sure</option></select></label><label class="form-field"><span>Quantity / required size</span><input name="quantity" type="text" placeholder="Quantity, size or capacity"></label><label class="form-field"><span>Project location</span><input name="location" type="text" placeholder="City / state"></label><label class="form-field form-span"><span>Project or application details *</span><textarea name="details" required rows="5" placeholder="Tell us about the application, equipment specifications, water source or project requirement…"></textarea></label><label class="form-field form-span"><span>Additional message</span><textarea name="message" rows="3" placeholder="Any other information we should know?"></textarea></label></div><label class="consent-check"><input type="checkbox" name="consent" value="I agree to be contacted about this enquiry" required><span>I agree that Bumpadeals Nigeria Limited may contact me about this enquiry.</span></label><button class="button button-primary submit-button" type="submit">Send quote request <span>↗</span></button><p class="form-note">Submitting this form sends your enquiry to Bumpadeals through the website’s configured form service. Please do not include passwords or sensitive personal information.</p></form>
+  </div></section></main>${footer()}`;
+}
+
+function contactPage() {
+  return `${header('contact')}<main class="inner-page"><div class="inner-hero contact-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Contact'}])}<span class="eyebrow">CONTACT BUMPADEALS</span><h1>Let’s get your<br><em>enquiry moving.</em></h1><p>Speak with the team about product availability, technical information, quotations or water treatment project requirements.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0055.jpg" alt="Water treatment equipment installation" loading="lazy"></div></div>
+  <section class="section contact-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">REACH OUR TEAM</span><h2>Choose how to<br><em>get in touch.</em></h2></div><p>For technical or quotation enquiries, include the product name, quantity, application and any available specifications.</p></div><div class="contact-cards"><a class="contact-card" href="tel:${CONTACT.phoneHref}"><span class="contact-icon">↗</span><span class="eyebrow">CALL US</span><h3>${CONTACT.phone}</h3><p>Speak with the team by phone.</p><b>Call Bumpadeals →</b></a><a class="contact-card contact-card-accent" href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener"><span class="contact-icon">✆</span><span class="eyebrow">WHATSAPP</span><h3>${CONTACT.whatsapp}</h3><p>Send a message about your product or project.</p><b>Start a WhatsApp chat →</b></a><a class="contact-card" href="mailto:${CONTACT.email}"><span class="contact-icon">✉</span><span class="eyebrow">EMAIL</span><h3>${CONTACT.email}</h3><p>Send details, specifications or a quotation request.</p><b>Write an email →</b></a></div><div class="address-card"><div class="address-copy"><span class="eyebrow">VISIT / SEND CORRESPONDENCE</span><h3>Our address</h3><p>${CONTACT.address}</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a></div><div class="address-map"><div class="map-grid"></div><div class="map-pin">B.</div><div class="map-caption"><span>LAGOS, NIGERIA</span><b>Coker · Coker Bus-Stop</b></div></div></div><div class="contact-bottom-note"><span class="eyebrow">OPENING HOURS</span><p>Business hours were not included in the supplied company information. Please call or WhatsApp to confirm availability before visiting.</p></div></div></section></main>${footer()}`;
+}
+
+function thankYouPage() {
+  return `${header('')}<main class="thankyou-page"><div class="container thankyou-content"><div class="thankyou-mark">✓</div><span class="eyebrow">ENQUIRY RECEIVED</span><h1>Thank you for<br><em>contacting us.</em></h1><p>Your quote request has been submitted. Bumpadeals Nigeria Limited will review the information provided and follow up using your contact details.</p><div class="hero-actions"><a class="button button-primary" href="index.html">Back to homepage ${arrow}</a><a class="text-link" href="products.html">Continue exploring products</a></div></div></main>${footer()}`;
+}
+
+const page = document.body.dataset.page;
+let markup = '';
+if (page==='home') markup = home();
+else if (page==='products') markup = productsPage();
+else if (page==='about') markup = aboutPage();
+else if (page==='installations') markup = installationsPage();
+else if (page==='quote') markup = quotePage();
+else if (page==='contact') markup = contactPage();
+else if (page==='thankyou') markup = thankYouPage();
+else if (page==='product') { const c=categories.find(x=>x.id===document.body.dataset.category); markup = c ? productPage(c) : productsPage(); }
+else markup = home();
+
+document.getElementById('app').innerHTML = markup;
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+
+// Mobile navigation: keeps the menu keyboard accessible and closes after a selection.
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.main-nav');
+if (menuToggle && nav) {
+  menuToggle.addEventListener('click',()=>{
+    const opened=menuToggle.getAttribute('aria-expanded')==='true';
+    menuToggle.setAttribute('aria-expanded',String(!opened));
+    menuToggle.setAttribute('aria-label',opened?'Open navigation':'Close navigation');
+    nav.classList.toggle('nav-open',!opened);
+    document.body.classList.toggle('menu-open',!opened);
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    menuToggle.setAttribute('aria-expanded','false'); nav.classList.remove('nav-open'); document.body.classList.remove('menu-open');
+  }));
+}
+
+// Scroll reveals use opacity and transform only. Reduced-motion users see static content.
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduced && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target);}
+  }),{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
+} else document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('is-visible'));
+
+// Cinematic home hero: original photographs transition between authored content states.
+const slideData = [
+  {eyebrow:'ENGINEERED FOR WATER SYSTEMS',title:'Engineering better<br><em>water systems.</em>',copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg',alt:'Water filtration vessels and treatment installation',tag:'TREATMENT SYSTEMS'},
+  {eyebrow:'PUMPING & PROCESS CONTROL',title:'Control flow.<br><em>Keep systems moving.</em>',copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.',image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg',alt:'Water pump equipment',tag:'PUMPING SOLUTIONS'},
+  {eyebrow:'FILTRATION MEDIA & COMPONENTS',title:'The right components<br><em>make the difference.</em>',copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.',image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',alt:'F.O.B string wound sediment filter cartridges',tag:'FILTRATION PRODUCTS'}
+];
+const heroImage=document.querySelector('[data-hero-image]');
+if(heroImage){
+  const tabs=[...document.querySelectorAll('[data-slide]')]; let active=0;
+  const setSlide=(idx)=>{
+    active=idx; const s=slideData[idx];
+    heroImage.classList.add('image-leaving');
+    document.querySelector('[data-hero-title]').classList.add('copy-changing');
+    window.setTimeout(()=>{
+      heroImage.src=s.image; heroImage.alt=s.alt;
+      document.querySelector('[data-hero-title]').innerHTML=s.title;
+      document.querySelector('[data-hero-copy]').textContent=s.copy;
+      document.querySelector('[data-hero-eyebrow]').textContent=s.eyebrow;
+      document.querySelector('[data-hero-tag]').textContent=s.tag;
+      document.querySelector('.overline-index').textContent=`0${idx+1} / 03`;
+      heroImage.classList.remove('image-leaving'); document.querySelector('[data-hero-title]').classList.remove('copy-changing');
+    },220);
+    tabs.forEach((t,i)=>t.classList.toggle('selected',i===idx));
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>setSlide(Number(t.dataset.slide))));
+  if(!reduced){let start=Date.now();setInterval(()=>{if(Date.now()-start>12000){setSlide((active+1)%slideData.length);start=Date.now();}},7500);tabs.forEach(t=>t.addEventListener('click',()=>{start=Date.now();}));}
+}
+
+// Populate the installation gallery from the original supplied photographs.
+const gallery=document.getElementById('installation-gallery');
+if(gallery){
+  fetch('/assets-manifest.json').then(r=>r.json()).then(files=>{
+    const imgs=files.filter(x=>x.startsWith('/assets/water-treatment-plant-installations/')).sort();
+    gallery.innerHTML=imgs.map((src,i)=>`<a class="gallery-item" href="${src}" target="_blank" rel="noopener" data-reveal><img src="${src}" alt="Water treatment installation photograph ${i+1}" loading="lazy"><span class="gallery-item-index">${String(i+1).padStart(2,'0')}</span><span class="gallery-item-zoom">↗</span></a>`).join('');
+    if(!reduced && 'IntersectionObserver' in window){const ob=new IntersectionObserver((entries,o)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');o.unobserve(e.target);}}),{threshold:.08});gallery.querySelectorAll('[data-reveal]').forEach(el=>ob.observe(el));}
+    else gallery.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('is-visible'));
+  }).catch(()=>gallery.innerHTML='<p class="gallery-loading">The gallery could not be loaded. Please contact us for installation photographs.</p>');
+}

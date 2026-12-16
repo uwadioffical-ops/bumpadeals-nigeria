@@ -1,0 +1,70 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { categories, pages, CONTACT } from '../src/data.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+fs.rmSync(dist, {recursive:true, force:true});
+fs.mkdirSync(dist, {recursive:true});
+fs.cpSync(path.join(root,'public'), path.join(dist), {recursive:true});
+const allAssets=[];
+function scan(dir, base='') {
+  for (const ent of fs.readdirSync(dir,{withFileTypes:true})) {
+    const abs=path.join(dir,ent.name), rel=path.posix.join(base,ent.name);
+    if(ent.isDirectory()) scan(abs,rel);
+    else if(/\.(jpg|jpeg|png|webp|svg)$/i.test(ent.name)) allAssets.push('/'+rel.replaceAll('\\','/'));
+  }
+}
+scan(path.join(dist,'assets'),'assets');
+fs.writeFileSync(path.join(dist,'assets-manifest.json'),JSON.stringify(allAssets));
+const c=(s='')=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const org = {
+  '@context':'https://schema.org', '@type':'Organization', name:'Bumpadeals Nigeria Limited',
+  email:CONTACT.email, telephone:'+2348030603986',
+  address:{'@type':'PostalAddress',streetAddress:'No 3, Alhaja Owoniran Street, Coker, Coker bus-stop',addressLocality:'Lagos',addressCountry:'NG'}
+};
+function shell({file,page,category='',title,description}) {
+  const canonicalTitle = `${title} | Bumpadeals Nigeria Limited`;
+  const hiddenQuoteForm = page==='quote' ? `<form name="bumpadeals-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="bumpadeals-quote"><input name="bot-field"><input name="name"><input name="company"><input name="email"><input name="phone"><input name="product_category"><input name="quantity"><input name="location"><textarea name="details"></textarea><textarea name="message"></textarea><input name="consent"></form>` : '';
+  return `<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#344f60">
+  <title>${c(canonicalTitle)}</title>
+  <meta name="description" content="${c(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${c(canonicalTitle)}">
+  <meta property="og:description" content="${c(description)}">
+  <meta property="og:image" content="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">${JSON.stringify(org)}</script>
+</head>
+<body data-page="${page}" ${category?`data-category="${category}"`:''}>
+  <div id="app"><div class="boot-screen"><img src="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
+  ${hiddenQuoteForm}
+  <script type="module" src="/main.js"></script>
+</body>
+</html>`;
+}
+const routes = [
+  {file:'index.html',page:'home',title:pages.home.title,description:pages.home.description},
+  {file:'about.html',page:'about',title:pages.about.title,description:pages.about.description},
+  {file:'products.html',page:'products',title:pages.products.title,description:pages.products.description},
+  {file:'installations.html',page:'installations',title:pages.installations.title,description:pages.installations.description},
+  {file:'quote.html',page:'quote',title:pages.quote.title,description:pages.quote.description},
+  {file:'contact.html',page:'contact',title:pages.contact.title,description:pages.contact.description},
+  {file:'thank-you.html',page:'thankyou',title:'Thank You',description:'Your enquiry has been submitted to Bumpadeals Nigeria Limited.'},
+  ...categories.map(cat=>({file:`${cat.slug}.html`,page:'product',category:cat.id,title:cat.title,description:cat.meta}))
+];
+for(const route of routes) fs.writeFileSync(path.join(dist,route.file),shell(route));
+fs.copyFileSync(path.join(root,'src','main.js'),path.join(dist,'main.js'));
+fs.copyFileSync(path.join(root,'src','data.js'),path.join(dist,'data.js'));
+fs.copyFileSync(path.join(root,'src','styles.css'),path.join(dist,'styles.css'));
+fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\n');
+console.log(`Built ${routes.length} HTML pages and ${allAssets.length} original image assets.`);
+console.log(`Output: ${dist}`);
