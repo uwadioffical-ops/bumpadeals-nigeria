@@ -42,7 +42,7 @@ function shell({file,page,category='',title,description}) {
   <meta property="og:image" content="/assets/brand/bumpadeals-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/bumpadeals-logo-transparent.svg">
-  <link rel="stylesheet" href="/styles.css?v=bumpa-contact-refresh-20261219">
+  <link rel="stylesheet" href="/styles.css?v=bumpa-final-refresh-20261219">
   <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>

@@ -12,7 +12,7 @@ function header(active='') {
   return `
   <div class="topbar"><div class="container topbar-inner"><span class="topbar-note"><i class="status-dot"></i> Water treatment · Filtration · Industrial supply</span><div class="topbar-contacts"><a class="topbar-call" href="tel:${CONTACT.phoneHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Call <b>${CONTACT.phone}</b></a><span class="topbar-divider"></span><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div></div></div>
   <header class="site-header" id="top"><div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Bumpadeals Nigeria Limited home"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited"><span class="brand-subline">WATER TREATMENT · PUMPING · INDUSTRIAL SUPPLY</span></a>
+    <a class="brand" href="index.html" aria-label="Bumpadeals Nigeria Limited home"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited"><span class="brand-subline">WATER · PUMPING · INDUSTRIAL</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a class="nav-link ${active==='home'?'active':''}" href="index.html">Home</a>
       <a class="nav-link ${active==='about'?'active':''}" href="about.html">About Us</a>
