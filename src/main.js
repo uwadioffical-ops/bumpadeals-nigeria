@@ -33,7 +33,7 @@ function footer() {
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
     <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p>${CONTACT.address}</p><p class="footer-hours">${CONTACT.hours}</p>${CONTACT.cacNumber ? `<p class="footer-cac">CAC Registration No.: ${esc(CONTACT.cacNumber)}</p>` : ''}</div>
   </div><div class="container footer-bottom"><span>© <span data-year></span> Bumpadeals Nigeria Limited. All rights reserved.</span><span>Water treatment · Pumping · Industrial supply</span><a href="#top">Back to top ↑</a></div></footer>
-  <a class="floating-wa" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with Bumpadeals on WhatsApp"><span class="wa-icon">✆</span><span>WhatsApp</span></a>`;
+  <a class="floating-wa" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with Bumpadeals on WhatsApp"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.5 28l6.4-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.7 10.7c-.4-.8-.8-.8-1.1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 2.9 4.6 7.1 6.3 3.5 1.4 4.2 1.1 5 .9.8-.1 2.5-1 2.9-2 .4-1 .4-1.8.3-2-.1-.2-.4-.3-.9-.5l-2.9-1.4c-.4-.2-.7-.2-1 .2-.3.4-1.1 1.4-1.4 1.7-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.2-2.1-2.6-2.4-3-.2-.4 0-.6.2-.8l.7-.8c.2-.3.3-.5.5-.8.1-.3 0-.6 0-.8l-1.2-2.9Z" fill="currentColor"/></svg><span>WhatsApp</span></a>`;
 }
 
 function ctaBand(title='Have a project or product requirement?', body='Tell us what you need and our team will help you identify the next step.', primary='Request a quote') {
@@ -45,7 +45,7 @@ function breadcrumbs(items) { return `<div class="breadcrumbs"><a href="index.ht
 function home() {
   const first=categories[0];
   const slides = [
-    {eyebrow:'ENGINEERED FOR WATER SYSTEMS', title:'Engineering better<br><em>water systems.</em>', copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg', alt:'Water filtration vessels and treatment installation', tag:'TREATMENT SYSTEMS'},
+    {eyebrow:'ENGINEERED FOR WATER SYSTEMS', title:'Engineering better<br><em>water systems.</em>', copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg', alt:'Bumpadeals water treatment equipment and installation', tag:'TREATMENT SYSTEMS'},
     {eyebrow:'PUMPING & PROCESS CONTROL', title:'Control flow.<br><em>Keep systems moving.</em>', copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.', image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg', alt:'Water pump equipment', tag:'PUMPING SOLUTIONS'},
     {eyebrow:'FILTRATION MEDIA & COMPONENTS', title:'The right components<br><em>make the difference.</em>', copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.', image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg', alt:'F.O.B string wound sediment filter cartridges', tag:'FILTRATION PRODUCTS'}
   ];
@@ -156,8 +156,12 @@ function quotePage() {
       <label class="form-field"><span>Email address *</span><input name="email" type="email" autocomplete="email" required placeholder="name@company.com"></label>
       <label class="form-field"><span>Product or category *</span><select name="product_category" required><option value="">Select a category</option>${categoryOptions}<option value="Other / Not sure">Other / not sure</option></select></label>
       <label class="form-field"><span>Quantity / size / capacity</span><input name="quantity" type="text" placeholder="Quantity, size or capacity"></label>
-      <label class="form-field"><span>Project location</span><input name="location" type="text" placeholder="City / state"></label>
+      <label class="form-field"><span>Site address / nearest landmark</span><input name="site_address" type="text" autocomplete="street-address" placeholder="Street, area or nearest landmark"></label>
+      <label class="form-field"><span>City / town</span><input name="location" type="text" placeholder="City or town"></label>
+      <label class="form-field"><span>State</span><select name="state"><option value="">Select a state</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Federal Capital Territory</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></label>
       <label class="form-field"><span>Preferred date (for booking requests)</span><input name="preferred_date" type="date"></label>
+      <label class="form-field"><span>Preferred time</span><select name="preferred_time"><option value="">No preference</option><option>Morning (8:30am–12pm)</option><option>Afternoon (12pm–3pm)</option><option>Late afternoon (3pm–6pm)</option></select></label>
+      <div class="booking-location-panel form-span"><div class="booking-location-copy"><span class="eyebrow">BUMPADEALS OFFICE</span><h4>Our office location</h4><p>${CONTACT.address}</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}" target="_blank" rel="noopener">Open directions in Google Maps ${arrow}</a></div><div class="booking-location-map"><iframe title="Bumpadeals office location in Coker, Lagos" src="https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
       <label class="form-field"><span>How should we contact you? *</span><select name="contact_preference" required><option value="both">WhatsApp and email</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></label>
       <label class="form-field form-span"><span>Tell us about your requirement *</span><textarea name="details" required rows="5" placeholder="Include the application, water source, equipment details, project scope or maintenance issue…"></textarea></label>
       <label class="form-field form-span"><span>Additional message</span><textarea name="message" rows="3" placeholder="Any other information we should know?"></textarea></label>
@@ -235,7 +239,7 @@ if (!reduced && 'IntersectionObserver' in window) {
 
 // Cinematic home hero: original photographs transition between authored content states.
 const slideData = [
-  {eyebrow:'ENGINEERED FOR WATER SYSTEMS',title:'Engineering better<br><em>water systems.</em>',copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg',alt:'Water filtration vessels and treatment installation',tag:'TREATMENT SYSTEMS'},
+  {eyebrow:'ENGINEERED FOR WATER SYSTEMS',title:'Engineering better<br><em>water systems.</em>',copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg',alt:'Bumpadeals water treatment equipment and installation',tag:'TREATMENT SYSTEMS'},
   {eyebrow:'PUMPING & PROCESS CONTROL',title:'Control flow.<br><em>Keep systems moving.</em>',copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.',image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg',alt:'Water pump equipment',tag:'PUMPING SOLUTIONS'},
   {eyebrow:'FILTRATION MEDIA & COMPONENTS',title:'The right components<br><em>make the difference.</em>',copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.',image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',alt:'F.O.B string wound sediment filter cartridges',tag:'FILTRATION PRODUCTS'}
 ];
@@ -254,11 +258,11 @@ if(heroImage){
       document.querySelector('[data-hero-tag]').textContent=s.tag;
       document.querySelector('.overline-index').textContent=`0${idx+1} / 03`;
       heroImage.classList.remove('image-leaving'); document.querySelector('[data-hero-title]').classList.remove('copy-changing');
-    },220);
+    },360);
     tabs.forEach((t,i)=>t.classList.toggle('selected',i===idx));
   };
   tabs.forEach(t=>t.addEventListener('click',()=>setSlide(Number(t.dataset.slide))));
-  if(!reduced){let start=Date.now();setInterval(()=>{if(Date.now()-start>6500){setSlide((active+1)%slideData.length);start=Date.now();}},7000);tabs.forEach(t=>t.addEventListener('click',()=>{start=Date.now();}));}
+  if(!reduced){let start=Date.now();setInterval(()=>{if(Date.now()-start>5400){setSlide((active+1)%slideData.length);start=Date.now();}},5800);tabs.forEach(t=>t.addEventListener('click',()=>{start=Date.now();}));}
 }
 
 // Populate the installation gallery from the original supplied photographs.
@@ -283,7 +287,7 @@ if (quoteForm) {
     const actions = quoteForm.querySelector('[data-form-next-actions]');
     const submit = quoteForm.querySelector('[type="submit"]');
     const preference = String(formData.get('contact_preference') || 'both');
-    const fields = [['Enquiry type','enquiry_type'],['Name','name'],['Company','company'],['Phone / WhatsApp','phone'],['Email','email'],['Product / category','product_category'],['Quantity / size','quantity'],['Project location','location'],['Preferred date','preferred_date'],['Details','details'],['Additional message','message']];
+    const fields = [['Enquiry type','enquiry_type'],['Name','name'],['Company','company'],['Phone / WhatsApp','phone'],['Email','email'],['Product / category','product_category'],['Quantity / size','quantity'],['Site address','site_address'],['City / town','location'],['State','state'],['Preferred date','preferred_date'],['Preferred time','preferred_time'],['Details','details'],['Additional message','message']];
     const message = ['Hello Bumpadeals, I am sending an enquiry from your website.','',...fields.map(([label,key]) => `${label}: ${String(formData.get(key) || 'Not provided')}`)].join('\n');
     const whatsappHref = waLink(message);
     const subject = `Bumpadeals website enquiry — ${String(formData.get('enquiry_type') || 'Enquiry')}`;
