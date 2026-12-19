@@ -55,6 +55,8 @@ function shell({file,page,category='',title,description}) {
 const routes = [
   {file:'index.html',page:'home',title:pages.home.title,description:pages.home.description},
   {file:'about.html',page:'about',title:pages.about.title,description:pages.about.description},
+  {file:'services.html',page:'services',title:pages.services.title,description:pages.services.description},
+  {file:'faqs.html',page:'faqs',title:pages.faqs.title,description:pages.faqs.description},
   {file:'products.html',page:'products',title:pages.products.title,description:pages.products.description},
   {file:'installations.html',page:'installations',title:pages.installations.title,description:pages.installations.description},
   {file:'quote.html',page:'quote',title:pages.quote.title,description:pages.quote.description},

@@ -16,7 +16,9 @@ function header(active='') {
     <nav class="main-nav" aria-label="Main navigation">
       <a class="nav-link ${active==='home'?'active':''}" href="index.html">Home</a>
       <a class="nav-link ${active==='about'?'active':''}" href="about.html">About Us</a>
+      <a class="nav-link ${active==='services'?'active':''}" href="services.html">Services</a>
       <div class="nav-dropdown ${active==='products'?'active':''}"><a class="nav-link" href="products.html" aria-haspopup="true">Products <span class="chevron">⌄</span></a><div class="dropdown-panel"><div class="dropdown-heading"><span>OUR RANGE</span><a href="products.html">Explore all products ${arrow}</a></div><div class="dropdown-grid">${productLinks}</div></div></div>
+      <a class="nav-link ${active==='faqs'?'active':''}" href="faqs.html">FAQs</a>
       <a class="nav-link ${active==='installations'?'active':''}" href="installations.html">Installations</a>
       <a class="nav-link ${active==='contact'?'active':''}" href="contact.html">Contact</a>
       <a class="nav-quote" href="quote.html">Request a quote ${arrow}</a>
@@ -27,7 +29,7 @@ function header(active='') {
 function footer() {
   return `<footer class="site-footer"><div class="container footer-main">
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited logo"></a><p>Reliable solutions for the supply, installation and maintenance of water treatment systems, pumping technologies and industrial equipment around Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
-    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="quote.html">Request a quote</a></div>
+    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="quote.html">Request a quote</a></div>
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
     <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p>${CONTACT.address}</p><p class="footer-hours">${CONTACT.hours}</p>${CONTACT.cacNumber ? `<p class="footer-cac">CAC Registration No.: ${esc(CONTACT.cacNumber)}</p>` : ''}</div>
   </div><div class="container footer-bottom"><span>© <span data-year></span> Bumpadeals Nigeria Limited. All rights reserved.</span><span>Water treatment · Pumping · Industrial supply</span><a href="#top">Back to top ↑</a></div></footer>
@@ -104,6 +106,37 @@ function aboutPage() {
   ${ctaBand('Let’s discuss what your system needs.','Get in touch with Bumpadeals about product supply, technical information or an installation enquiry.')}</main>${footer()}`;
 }
 
+function servicesPage() {
+  const serviceCards = [
+    ['01','Water treatment system supply','Product enquiries for filtration, treatment equipment and the components used in water-treatment systems.','Products commonly discussed include filtration vessels, filter housings, membranes, treatment media and disinfection equipment.'],
+    ['02','Installation of water treatment systems','Enquiries for the installation of advanced water-treatment systems for residential, commercial and industrial requirements.','Share the water source, intended use, location and any available system design so the team can review the request.'],
+    ['03','Maintenance and service enquiries','Maintenance requests for water-treatment systems, pumping technologies and related industrial equipment.','Describe the equipment, issue, site location and any service history that may help the team understand the request.'],
+    ['04','Pumping technologies and industrial equipment','Supply and project enquiries for pumping technologies and industrial equipment.','Include the equipment type, operating requirements, quantities and any model details already available.']
+  ];
+  return `${header('services')}<main class="inner-page"><div class="inner-hero services-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Services'}])}<span class="eyebrow">WHAT WE DO</span><h1>Support for the<br><em>systems you rely on.</em></h1><p>Bumpadeals Nigeria Limited provides supply, installation and maintenance solutions for water treatment systems, pumping technologies and industrial equipment around Nigeria.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg" alt="Water treatment plant equipment supplied for a Bumpadeals project" loading="lazy"></div></div>
+  <section class="section services-overview"><div class="container"><div class="section-heading"><div><span class="eyebrow">SERVICE AREAS</span><h2>Start with the<br><em>work you need done.</em></h2></div><p>Each request is reviewed according to the equipment, application, location and information available. Final scope and availability are confirmed directly with the Bumpadeals team.</p></div><div class="service-landing-grid">${serviceCards.map(item=>`<article class="service-landing-card" data-reveal><span class="service-landing-number">${item[0]}</span><h3>${item[1]}</h3><p>${item[2]}</p><div class="service-landing-note">${item[3]}</div><a class="text-link" href="quote.html">Discuss this service ${arrow}</a></article>`).join('')}</div></div></section>
+  <section class="service-process"><div class="container service-process-inner"><div><span class="eyebrow light-eyebrow">HOW TO GET STARTED</span><h2>Tell us about<br><em>your requirement.</em></h2></div><div class="service-process-steps"><article><b>01</b><div><h3>Describe the need</h3><p>Tell us the type of equipment or service, application and project location.</p></div></article><article><b>02</b><div><h3>Share available details</h3><p>Include quantities, model information, water source or site details where relevant.</p></div></article><article><b>03</b><div><h3>Choose how we respond</h3><p>Use the enquiry form to open a prepared WhatsApp message, email draft, or both.</p></div></article></div></div></section>
+  ${ctaBand('Ready to discuss a project?','Send your requirements to Bumpadeals and choose whether to continue by WhatsApp, email or both.','Request a quote')}</main>${footer()}`;
+}
+
+function faqsPage() {
+  const questions = [
+    ['What products does Bumpadeals supply?','The range includes water-treatment equipment and components, treatment chemicals and filtration media, pumps and pressure-control items, dosing and mixing equipment, electrical components, VFDs and soft starters, FRP sectional panel tanks, industrial air compressors and F.O.B filter cartridges. Use the Products page to explore the categories.'],
+    ['Does Bumpadeals provide installation and maintenance?','The company describes its work as including the supply, installation and maintenance of advanced water-treatment systems, pumping technologies and industrial equipment. Send the project details so the team can confirm the service scope for your location.'],
+    ['How do I request a quotation?','Open Request a Quote, select Product quotation, complete the contact and project fields, and choose WhatsApp, email or both. The website records the form submission and prepares the selected app with your enquiry. You must tap Send in that app to deliver the message.'],
+    ['Can I request a consultation or site visit?','Yes. Select Consultation / site visit booking in the enquiry form and add your preferred date, project location and details. A request is not a confirmed appointment until Bumpadeals contacts you to confirm.'],
+    ['What information should I include in an enquiry?','Where possible, include the product or equipment name, application, quantity, required size or capacity, project location, water source and any model or technical information you already have.'],
+    ['Are the product details on the website final technical specifications?','The product pages provide an overview of the listed range and typical uses. Exact models, technical ratings, dimensions, compatibility and current availability should be confirmed with Bumpadeals before purchase.'],
+    ['Does Bumpadeals serve customers outside Lagos?','The company describes its solutions as serving customers around Nigeria. Contact the team with your project location so they can confirm availability and the service scope for that area.'],
+    ['What are the business hours?','Monday to Saturday, 8:30am to 6:00pm. The business is closed on Sundays. Site visits and consultations should be requested in advance and are subject to confirmation.'],
+    ['Where is Bumpadeals located?','The address provided on the company Facebook page is No. 3, Alhaja Owoniran Street, Coker, Coker Bus-Stop, Lagos, Nigeria. Use the Contact page to open directions in Google Maps.'],
+    ['Can I contact Bumpadeals on WhatsApp, by phone or by email?','Yes. Call 0803 060 3986, WhatsApp 0817 132 8121, or email bumpadeals@gmail.com. The Contact page also links to the official Facebook page.']
+  ];
+  return `${header('faqs')}<main class="inner-page"><div class="inner-hero faq-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'FAQs'}])}<span class="eyebrow">HELP & INFORMATION</span><h1>Questions, answered<br><em>before you enquire.</em></h1><p>Useful information about product enquiries, service requests, quotations, bookings and contacting Bumpadeals Nigeria Limited.</p></div></div>
+  <section class="section faq-section"><div class="container faq-layout"><div class="faq-intro"><span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span><h2>Need something<br><em>more specific?</em></h2><p>Send the equipment details or project context to the team. Technical suitability, current availability and final service arrangements are confirmed directly.</p><a class="button button-orange" href="quote.html">Send an enquiry ${arrow}</a></div><div class="faq-list">${questions.map((q,i)=>`<details class="faq-item" ${i===0?'open':''}><summary><span>${String(i+1).padStart(2,'0')}</span>${q[0]}<b aria-hidden="true">+</b></summary><div class="faq-answer"><p>${q[1]}</p></div></details>`).join('')}</div></div></section>
+  ${ctaBand('Still have a question?','Contact the team by phone, WhatsApp, email or the website enquiry form.','Contact Bumpadeals')}</main>${footer()}`;
+}
+
 function installationsPage() {
   return `${header('installations')}<main class="inner-page"><div class="inner-hero gallery-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Installations'}])}<span class="eyebrow">PROJECT & EQUIPMENT PHOTOGRAPHY</span><h1>Water treatment<br><em>in the field.</em></h1><p>A gallery of supplied photographs showing water treatment equipment, filtration assemblies, plant components and installation scenes.</p><div class="inner-hero-meta"><span>Original supplied photographs</span><span>Equipment & system views</span></div></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg" alt="Water treatment installation" loading="lazy"></div></div><section class="section gallery-section"><div class="container"><div class="gallery-heading"><div><span class="eyebrow">INSTALLATION GALLERY</span><h2>Equipment and<br><em>site views.</em></h2></div><p>Photographs are displayed as supplied. Specific project locations, client identities and technical performance details are not stated where they were not provided.</p></div><div class="gallery-grid" id="installation-gallery"><div class="gallery-loading">Loading installation photographs…</div></div></div></section>${ctaBand('Planning a water treatment installation?','Share the project location, water source, intended capacity and any available design information.')}</main>${footer()}`;
 }
@@ -162,6 +195,8 @@ let markup = '';
 if (page==='home') markup = home();
 else if (page==='products') markup = productsPage();
 else if (page==='about') markup = aboutPage();
+else if (page==='services') markup = servicesPage();
+else if (page==='faqs') markup = faqsPage();
 else if (page==='installations') markup = installationsPage();
 else if (page==='quote') markup = quotePage();
 else if (page==='contact') markup = contactPage();

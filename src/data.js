@@ -186,6 +186,8 @@ export const categories = [
 export const pages = {
   home:{title:'Engineering better water systems.', description:'Water treatment equipment, filtration media, pumps, industrial components and installation support from Bumpadeals Nigeria Limited.', nav:'Home'},
   about:{title:'About Bumpadeals', description:'Learn about Bumpadeals Nigeria Limited and its water-treatment, filtration, pumping and industrial equipment supply focus.', nav:'About Us'},
+  services:{title:'Services', description:'Supply, installation and maintenance enquiries for water treatment systems, pumping technologies and industrial equipment from Bumpadeals Nigeria Limited.', nav:'Services'},
+  faqs:{title:'Frequently Asked Questions', description:'Answers to common questions about Bumpadeals products, quotations, booking requests, contact information and business hours.', nav:'FAQs'},
   products:{title:'Products & Solutions', description:'Explore Bumpadeals water treatment, filtration, pumping, electrical control and industrial equipment categories.', nav:'Products'},
   installations:{title:'Water Treatment Plant Installations', description:'View supplied photographs of water treatment plant equipment and installation work associated with Bumpadeals Nigeria Limited.', nav:'Installations'},
   quote:{title:'Request a Quote', description:'Send your product or project requirements to Bumpadeals Nigeria Limited for a quotation.', nav:'Request a Quote'},
