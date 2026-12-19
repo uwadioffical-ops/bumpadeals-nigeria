@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="450" height="336" viewBox="0 0 150 112">
+<defs><filter id="white-to-alpha" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 3"/></filter></defs>
+<image x="0" y="0" width="150" height="112" xlink:href="bumpadeals-logo.jpg" preserveAspectRatio="none" filter="url(#white-to-alpha)"/>
+</svg>

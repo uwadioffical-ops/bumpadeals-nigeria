@@ -1,10 +1,13 @@
 export const CONTACT = {
-  phone: '08030603986',
+  phone: '0803 060 3986',
   phoneHref: '+2348030603986',
-  whatsapp: '08171328121',
+  whatsapp: '0817 132 8121',
   whatsappHref: '2348171328121',
   email: 'bumpadeals@gmail.com',
-  address: 'No. 3, Alhaja Owoniran Street, Coker, Coker Bus-Stop, Lagos, Nigeria'
+  address: 'No. 3, Alhaja Owoniran Street, Coker, Coker Bus-Stop, Lagos, Nigeria',
+  facebook: 'https://www.facebook.com/profile.php?id=61582443601767',
+  hours: 'Monday to Saturday, 8:30am to 6:00pm; Sunday: Closed',
+  cacNumber: ''
 };
 
 export const categories = [

@@ -20,12 +20,13 @@ fs.writeFileSync(path.join(dist,'assets-manifest.json'),JSON.stringify(allAssets
 const c=(s='')=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const org = {
   '@context':'https://schema.org', '@type':'Organization', name:'Bumpadeals Nigeria Limited',
-  email:CONTACT.email, telephone:'+2348030603986',
+  email:CONTACT.email, telephone:CONTACT.phoneHref, sameAs:[CONTACT.facebook],
+  openingHoursSpecification:[{ '@type':'OpeningHoursSpecification', dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens:'08:30', closes:'18:00' }],
   address:{'@type':'PostalAddress',streetAddress:'No 3, Alhaja Owoniran Street, Coker, Coker bus-stop',addressLocality:'Lagos',addressCountry:'NG'}
 };
 function shell({file,page,category='',title,description}) {
   const canonicalTitle = `${title} | Bumpadeals Nigeria Limited`;
-  const hiddenQuoteForm = page==='quote' ? `<form name="bumpadeals-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="bumpadeals-quote"><input name="bot-field"><input name="name"><input name="company"><input name="email"><input name="phone"><input name="product_category"><input name="quantity"><input name="location"><textarea name="details"></textarea><textarea name="message"></textarea><input name="consent"></form>` : '';
+  const hiddenQuoteForm = page==='quote' ? `<form name="bumpadeals-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="bumpadeals-quote"><input name="bot-field"><input name="name"><input name="company"><input name="email"><input name="phone"><input name="product_category"><input name="quantity"><input name="location"><input name="preferred_date"><input name="enquiry_type"><input name="contact_preference"><textarea name="details"></textarea><textarea name="message"></textarea><input name="consent"></form>` : '';
   return `<!doctype html>
 <html lang="en-NG">
 <head>
@@ -40,8 +41,8 @@ function shell({file,page,category='',title,description}) {
   <meta property="og:description" content="${c(description)}">
   <meta property="og:image" content="/assets/brand/bumpadeals-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/jpeg" href="/assets/brand/bumpadeals-logo.jpg">
-  <link rel="stylesheet" href="/styles.css?v=bumpa-brand-20261219">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/bumpadeals-logo-transparent.svg">
+  <link rel="stylesheet" href="/styles.css?v=bumpa-contact-refresh-20261219">
   <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
