@@ -31,23 +31,23 @@ function shell({file,page,category='',title,description}) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#344f60">
+  <meta name="theme-color" content="#850D14">
   <title>${c(canonicalTitle)}</title>
   <meta name="description" content="${c(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${c(canonicalTitle)}">
   <meta property="og:description" content="${c(description)}">
-  <meta property="og:image" content="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg">
+  <meta property="og:image" content="/assets/brand/bumpadeals-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/jpeg" href="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/jpeg" href="/assets/brand/bumpadeals-logo.jpg">
+  <link rel="stylesheet" href="/styles.css?v=bumpa-brand-20261219">
   <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
-  <div id="app"><div class="boot-screen"><img src="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
+  <div id="app"><div class="boot-screen"><img src="/assets/brand/bumpadeals-logo.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
   ${hiddenQuoteForm}
-  <script type="module" src="/main.js"></script>
+  <script type="module" src="/main.js?v=bumpa-brand-20261219"></script>
 </body>
 </html>`;
 }

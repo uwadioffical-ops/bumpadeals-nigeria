@@ -11,7 +11,7 @@ function header(active='') {
   return `
   <div class="topbar"><div class="container topbar-inner"><span class="topbar-note"><i class="status-dot"></i> Water treatment · Filtration · Industrial supply</span><div class="topbar-contacts"><a href="tel:${CONTACT.phoneHref}">${CONTACT.phone}</a><span class="topbar-divider"></span><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div></div></div>
   <header class="site-header" id="top"><div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Bumpadeals home"><img src="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg" alt="BumpaDeals — Your trusted online building and plumbing partner"></a>
+    <a class="brand" href="index.html" aria-label="Bumpadeals home"><img src="/assets/brand/bumpadeals-logo.jpg" alt="BumpaDeals — Your trusted online building and plumbing partner"></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="main-nav" aria-label="Main navigation">
       <a class="nav-link ${active==='home'?'active':''}" href="index.html">Home</a>
@@ -26,7 +26,7 @@ function header(active='') {
 
 function footer() {
   return `<footer class="site-footer"><div class="container footer-main">
-    <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/img-20261201-wa0000.jpg/IMG-20261201-WA0000.jpg" alt="BumpaDeals logo"></a><p>Water treatment equipment, filtration products, pumping solutions and industrial components for projects across Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
+    <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/brand/bumpadeals-logo.jpg" alt="BumpaDeals logo"></a><p>Water treatment equipment, filtration products, pumping solutions and industrial components for projects across Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
     <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="quote.html">Request a quote</a></div>
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
     <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><p>${CONTACT.address}</p></div>
