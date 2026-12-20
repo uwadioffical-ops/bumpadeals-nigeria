@@ -812,3 +812,39 @@ body{background:var(--page-ash)!important}
   }
   .wa-icon{width:29px!important;height:29px!important;flex-basis:29px!important}
 }
+
+
+/* Google-sourced customer reviews: homepage preview and full About Us collection */
+.home-testimonials,.about-customer-reviews{background:#F4F4F2!important;padding-top:clamp(58px,7vw,92px);padding-bottom:clamp(58px,7vw,92px)}
+.reviews-overview{display:flex;align-items:center;gap:clamp(25px,5vw,62px);padding:23px 27px;margin:0 0 26px;background:#fff;border:1px solid #E4E5E2}
+.reviews-score{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:13px;row-gap:2px;flex:0 0 auto}
+.reviews-score>strong{grid-row:1/3;font-size:48px;line-height:1;color:#202326;letter-spacing:-2px}
+.reviews-score .customer-review-stars{font-size:16px;letter-spacing:2px}
+.reviews-score small{font-size:10px;color:#737A7D}
+.reviews-source{display:flex;flex-direction:column;gap:5px;border-left:1px solid #E4E5E2;padding-left:27px}
+.reviews-source b{font-size:13px;color:#25292B}
+.reviews-source span{font-size:11px;line-height:1.6;color:#70787C}
+.customer-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.customer-review-card{display:flex;flex-direction:column;min-height:220px;padding:25px 23px;background:#fff;border:1px solid #E5E6E3;box-shadow:0 9px 25px rgba(30,35,35,.035)}
+.customer-review-stars{color:#E3A323;font-size:15px;letter-spacing:2px;line-height:1.2}
+.customer-review-text{flex:1;margin:17px 0 22px;color:#4E575B;font-size:13px;line-height:1.85}
+.customer-review-person{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid #ECEDEB}
+.customer-review-person strong{font-size:12px;color:#202326}
+.customer-review-person span{font-size:10px;color:#858C8F}
+.home-review-grid .customer-review-card{min-height:205px}
+.home-testimonials .section-foot{display:flex;justify-content:center;margin-top:27px}
+.full-review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.full-review-grid .customer-review-card{min-height:205px;padding:25px 27px}
+.about-customer-reviews{scroll-margin-top:95px}
+@media(max-width:850px){
+ .customer-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reviews-overview{gap:20px}
+}
+@media(max-width:600px){
+ .customer-review-grid,.full-review-grid{grid-template-columns:1fr}
+ .reviews-overview{align-items:flex-start;flex-direction:column;gap:16px;padding:20px}
+ .reviews-source{border-left:0;border-top:1px solid #E4E5E2;padding:13px 0 0}
+ .customer-review-card,.full-review-grid .customer-review-card{min-height:0;padding:23px 21px}
+ .customer-review-text{margin:14px 0 18px}
+ .home-testimonials .section-foot .button{width:100%;justify-content:center}
+}
