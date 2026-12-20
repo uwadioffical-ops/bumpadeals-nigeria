@@ -191,5 +191,6 @@ export const pages = {
   products:{title:'Products & Solutions', description:'Explore Bumpadeals water treatment, filtration, pumping, electrical control and industrial equipment categories.', nav:'Products'},
   installations:{title:'Water Treatment Plant Installations', description:'View supplied photographs of water treatment plant equipment and installation work associated with Bumpadeals Nigeria Limited.', nav:'Installations'},
   quote:{title:'Request a Quote', description:'Send your product or project requirements to Bumpadeals Nigeria Limited for a quotation.', nav:'Request a Quote'},
-  contact:{title:'Contact Bumpadeals', description:'Contact Bumpadeals Nigeria Limited in Lagos by phone, WhatsApp or email.', nav:'Contact'}
+  contact:{title:'Contact Bumpadeals', description:'Contact Bumpadeals Nigeria Limited in Lagos by phone, WhatsApp, email or the website contact form.', nav:'Contact'},
+  booking:{title:'Book a Site Visit', description:'Request a consultation, site visit, installation or maintenance appointment with Bumpadeals Nigeria Limited.', nav:'Book a Visit'}
 };
