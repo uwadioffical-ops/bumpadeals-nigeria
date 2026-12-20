@@ -848,3 +848,17 @@ body{background:var(--page-ash)!important}
  .customer-review-text{margin:14px 0 18px}
  .home-testimonials .section-foot .button{width:100%;justify-content:center}
 }
+
+
+/* Consistent light-ash page canvas with clean white content surfaces */
+:root{--page-ash:#F2F3F2}
+html{background:var(--page-ash)}
+body,main{background:var(--page-ash)!important}
+.section-services,.section-installations,.home-testimonials,.about-customer-reviews,
+.booking-intro-band,.booking-section,.contact-enquiry-panel{background-color:var(--page-ash)!important}
+.service-card,.product-tile,.customer-review-card,.reviews-overview,.quote-form,
+.contact-form,.booking-form{background-color:#fff}
+.feature-section{background-color:#F2F3F2}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Performance: prioritize the first screen and keep versioned assets cached */
