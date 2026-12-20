@@ -90,7 +90,7 @@ function home() {
         <div class="hero-actions"><a class="button button-primary" href="products.html">Explore products ${arrow}</a><a class="button button-orange" href="quote.html">Request a quote ${arrow}</a></div>
         <div class="hero-proof"><div><b>01</b><span>Equipment<br>& components</span></div><div><b>02</b><span>Filtration<br>& treatment</span></div><div><b>03</b><span>Supply &<br>installation</span></div></div>
       </div>
-      <div class="hero-visual" data-reveal data-reveal-delay="120"><div class="hero-photo-frame"><img data-hero-image src="${slides[0].image}" alt="${slides[0].alt}"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span class="caption-dot"></span><span data-hero-tag>${slides[0].tag}</span></div><div class="hero-photo-coordinates">BUMPAD. / NG</div></div><div class="hero-side-note"><span>WATER. PROCESS. PERFORMANCE.</span><span class="vertical-line"></span><span>01—03</span></div><div class="hero-controls"><div class="hero-control-label">FEATURED SOLUTIONS</div><div class="hero-control-buttons">${slides.map((s,i)=>`<button class="hero-tab ${i===0?'selected':''}" data-slide="${i}" aria-label="Show ${s.tag.toLowerCase()} image"><span>0${i+1}</span><i></i></button>`).join('')}</div></div></div>
+      <div class="hero-visual" data-reveal data-reveal-delay="120"><div class="hero-photo-frame"><img data-hero-image src="${slides[0].image}" alt="${slides[0].alt}" loading="eager" fetchpriority="high" decoding="async"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span class="caption-dot"></span><span data-hero-tag>${slides[0].tag}</span></div><div class="hero-photo-coordinates">BUMPAD. / NG</div></div><div class="hero-side-note"><span>WATER. PROCESS. PERFORMANCE.</span><span class="vertical-line"></span><span>01—03</span></div><div class="hero-controls"><div class="hero-control-label">FEATURED SOLUTIONS</div><div class="hero-control-buttons">${slides.map((s,i)=>`<button class="hero-tab ${i===0?'selected':''}" data-slide="${i}" aria-label="Show ${s.tag.toLowerCase()} image"><span>0${i+1}</span><i></i></button>`).join('')}</div></div></div>
     </div><div class="hero-bottom-border"></div></section>
 
     <section class="intro-strip"><div class="container intro-strip-inner"><p><span class="strip-mark">B.</span><span>One partner for water treatment, pumping, filtration and industrial control requirements.</span></p><a href="about.html" class="text-link">Get to know us ${arrow}</a></div></section>
@@ -312,7 +312,7 @@ else if (page==='thankyou') markup = thankYouPage();
 else if (page==='product') { const c=categories.find(x=>x.id===document.body.dataset.category); markup = c ? productPage(c) : productsPage(); }
 else markup = home();
 
-markup = markup.replace(/src="(\/assets\/[^\"]+\.(?:jpe?g|png))"/gi,(_,src)=>`src="${optimized(src,1200,80)}"`);
+markup = markup.replace(/src="(\/assets\/[^\"]+\.(?:jpe?g|png))"/gi,(_,src)=>`src="${optimized(src,1200,76)}"`);
 document.getElementById('app').innerHTML = markup;
 document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
 
