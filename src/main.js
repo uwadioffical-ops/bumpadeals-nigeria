@@ -193,8 +193,11 @@ function itemPhoto(c,item,index) {
 }
 function catalogueItemCards(c) {
   return c.items.map((item,i)=>`<article class="catalogue-item-card" data-reveal data-reveal-delay="${(i%3)*55}">
-    <div class="catalogue-item-image"><img src="${asset(itemPhoto(c,item,i))}" alt="${esc(item[0])} — product photograph" loading="lazy" decoding="async"><span class="catalogue-item-number">${String(i+1).padStart(2,'0')}</span></div>
-    <div class="catalogue-item-content"><h3>${esc(item[0])}</h3><p>${esc(item[1])}</p>
+    <div class="catalogue-item-content">
+      <span class="catalogue-item-number">${String(i+1).padStart(2,'0')}</span>
+      <h3>${esc(item[0])}</h3>
+      <p>${esc(item[1])}</p>
+      <div class="catalogue-item-image"><img src="${asset(itemPhoto(c,item,i))}" alt="${esc(item[0])} — product and packaging photograph" loading="lazy" decoding="async"></div>
       <a class="catalogue-item-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
     </div>
   </article>`).join('');
