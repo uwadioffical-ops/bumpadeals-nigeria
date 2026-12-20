@@ -21,6 +21,7 @@ function header(active='') {
       <a class="nav-link ${active==='faqs'?'active':''}" href="faqs.html">FAQs</a>
       <a class="nav-link ${active==='installations'?'active':''}" href="installations.html">Installations</a>
       <a class="nav-link ${active==='contact'?'active':''}" href="contact.html">Contact</a>
+      <a class="nav-link ${active==='booking'?'active':''}" href="booking.html">Book a Visit</a>
       <a class="nav-quote" href="quote.html">Request a quote ${arrow}</a>
     </nav>
     <div class="header-tools"><a class="header-call" href="tel:${CONTACT.phoneHref}" aria-label="Call Bumpadeals on ${CONTACT.phone}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Call</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div>
@@ -29,11 +30,11 @@ function header(active='') {
 function footer() {
   return `<footer class="site-footer"><div class="container footer-main">
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited logo"></a><p>Reliable solutions for the supply, installation and maintenance of water treatment systems, pumping technologies and industrial equipment around Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
-    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="quote.html">Request a quote</a></div>
+    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="booking.html">Book a site visit</a><a href="quote.html">Request a quote</a></div>
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
     <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p>${CONTACT.address}</p><p class="footer-hours">${CONTACT.hours}</p>${CONTACT.cacNumber ? `<p class="footer-cac">CAC Registration No.: ${esc(CONTACT.cacNumber)}</p>` : ''}</div>
   </div><div class="container footer-bottom"><span>© <span data-year></span> Bumpadeals Nigeria Limited. All rights reserved.</span><span>Water treatment · Pumping · Industrial supply</span><a href="#top">Back to top ↑</a></div></footer>
-  <a class="floating-wa" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with Bumpadeals on WhatsApp"><svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.5 28l6.4-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.7 10.7c-.4-.8-.8-.8-1.1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 2.9 4.6 7.1 6.3 3.5 1.4 4.2 1.1 5 .9.8-.1 2.5-1 2.9-2 .4-1 .4-1.8.3-2-.1-.2-.4-.3-.9-.5l-2.9-1.4c-.4-.2-.7-.2-1 .2-.3.4-1.1 1.4-1.4 1.7-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.2-2.1-2.6-2.4-3-.2-.4 0-.6.2-.8l.7-.8c.2-.3.3-.5.5-.8.1-.3 0-.6 0-.8l-1.2-2.9Z" fill="currentColor"/></svg><span>WhatsApp</span></a>`;
+  <a class="floating-wa" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with Bumpadeals on WhatsApp"><svg class="wa-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 3.5C12.7 3.5 3.5 12.4 3.5 23.4c0 3.8 1.1 7.4 3.2 10.5L4.5 44l10.4-2.7c2.8 1.5 5.9 2.2 9.1 2.2 11.3 0 20.5-8.9 20.5-19.9S35.3 3.5 24 3.5Z"/><path fill="#167A55" d="M18.2 14.1c-.5-1.1-1.1-1.1-1.6-1.1h-1.3c-.5 0-1.2.2-1.8.8-.6.7-2.3 2.2-2.3 5.3s2.4 6.1 2.7 6.5c.3.4 4.5 7.1 11 9.7 5.4 2.1 6.5 1.7 7.7 1.6 1.2-.1 3.8-1.5 4.4-2.9.5-1.4.5-2.6.4-2.9-.2-.3-.6-.5-1.3-.8l-4.3-2.1c-.6-.3-1.1-.4-1.6.4-.5.7-1.8 2.1-2.2 2.6-.4.5-.8.6-1.5.2-.7-.3-2.9-1-5.5-3.2-2-1.7-3.3-3.8-3.7-4.5-.4-.7 0-1 .3-1.4.3-.3.7-.8 1-1.2.3-.4.4-.7.6-1.2.2-.5.1-.9 0-1.2l-1.9-4.6Z"/></svg><span>WhatsApp</span></a>`;
 }
 
 function ctaBand(title='Have a project or product requirement?', body='Tell us what you need and our team will help you identify the next step.', primary='Request a quote') {
@@ -174,6 +175,63 @@ function quotePage() {
   </div></section></main>${footer()}`;
 }
 
+function bookingPage() {
+  const states = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','Federal Capital Territory','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
+  const stateOptions = states.map(state => `<option value='${esc(state)}'>${esc(state)}</option>`).join('');
+  const categoryOptions = categories.map(category => `<option value='${esc(category.title)}'>${esc(category.title)}</option>`).join('');
+  return `${header('booking')}<main class='inner-page booking-page'><div class='inner-hero booking-hero'><div class='container inner-hero-content'>${breadcrumbs([{label:'Book a Visit'}])}<span class='eyebrow'>SITE VISITS · INSTALLATION · MAINTENANCE</span><h1>Arrange the<br><em>right support.</em></h1><p>Request a consultation, site visit, installation or maintenance appointment. Share your preferred date, time, location and the equipment or supplies involved.</p><div class='hero-actions'><a class='button button-orange' href='#booking-form'>Start a booking request ${arrow}</a><a class='button button-outline-light' href='contact.html'>Contact the team</a></div></div><div class='inner-hero-art'><img src='/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg' alt='Water treatment installation supplied by Bumpadeals' loading='lazy'></div></div>
+  <section class='section booking-section' id='booking-form'><div class='container booking-layout'><aside class='booking-intro'><span class='eyebrow'>BOOKING REQUEST</span><h2>Tell us what<br><em>needs attention.</em></h2><p>Use this form to request a suitable visit or service appointment. Include the products, equipment, materials or spare parts you may need so the team can prepare before contacting you.</p><div class='booking-steps'><article><b>01</b><div><strong>Choose the work</strong><span>Tell us whether this is a consultation, installation, maintenance or supply visit.</span></div></article><article><b>02</b><div><strong>Share site details</strong><span>Give the project location, water source, equipment details and supplies required.</span></div></article><article><b>03</b><div><strong>Request a date and time</strong><span>Choose your preferred slot. The Bumpadeals team will contact you to confirm availability.</span></div></article></div><div class='booking-help-card'><span class='eyebrow'>NEED HELP NOW?</span><a href='tel:${CONTACT.phoneHref}'>Call ${CONTACT.phone}</a><a href='https://wa.me/${CONTACT.whatsappHref}' target='_blank' rel='noopener'>WhatsApp ${CONTACT.whatsapp}</a><span>${CONTACT.hours}</span></div></aside>
+  <form class='quote-form booking-form' name='bumpadeals-booking' method='POST' action='thank-you.html' data-netlify='true' netlify-honeypot='bot-field'><input type='hidden' name='form-name' value='bumpadeals-booking'><p class='hidden-field'><label>Do not fill this out: <input name='bot-field'></label></p><div class='form-head'><span class='eyebrow'>YOUR BOOKING DETAILS</span><span class='form-required'>* Required fields</span></div>
+  <div class='form-section-heading'><span>01</span><div><strong>What should we arrange?</strong><small>Select the type of visit or work you need.</small></div></div><div class='form-grid'>
+    <label class='form-field'><span>Booking / service type *</span><select name='booking_type' required><option value=''>Choose a booking type</option><option>Consultation / site inspection</option><option>Water treatment system installation</option><option>Maintenance / repair visit</option><option>Equipment supply / delivery coordination</option><option>Technical discussion</option><option>Other service request</option></select></label>
+    <label class='form-field'><span>Project / site type *</span><select name='project_type' required><option value=''>Select site type</option><option>Residential home</option><option>Apartment / estate</option><option>Commercial building</option><option>Hotel / hospitality</option><option>Hospital / healthcare</option><option>School / institution</option><option>Factory / industrial facility</option><option>Other</option></select></label>
+    <label class='form-field'><span>Your full name *</span><input name='customer_name' type='text' autocomplete='name' required placeholder='Full name'></label>
+    <label class='form-field'><span>Company / organisation</span><input name='company' type='text' autocomplete='organization' placeholder='Company or organisation'></label>
+    <label class='form-field'><span>Phone / WhatsApp number *</span><input name='phone' type='tel' autocomplete='tel' required placeholder='e.g. 080…'></label>
+    <label class='form-field'><span>Email address *</span><input name='email' type='email' autocomplete='email' required placeholder='name@company.com'></label>
+    <label class='form-field'><span>Product / equipment category</span><select name='category_interest'><option value=''>Choose a category (optional)</option>${categoryOptions}<option>Other / not sure</option></select></label>
+    <label class='form-field'><span>Quantity, size or capacity</span><input name='quantity_capacity' type='text' placeholder='e.g. 2 units, 10,000 litres, 5 m³/hr'></label>
+    <label class='form-field'><span>Water source (where relevant)</span><select name='water_source'><option value=''>Select water source</option><option>Borehole</option><option>Well</option><option>Public / municipal supply</option><option>Surface water</option><option>Tanker supply</option><option>Not applicable</option><option>Not sure</option></select></label>
+    <label class='form-field'><span>Equipment brand / model / specifications</span><input name='equipment_specs' type='text' placeholder='Brand, model, capacity or any known details'></label>
+  </div>
+  <div class='form-section-heading'><span>02</span><div><strong>Supplies and materials required</strong><small>Select all that apply. You can describe anything else below.</small></div></div>
+  <div class='checkbox-grid'><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Water treatment equipment'><span>Water treatment equipment</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Filtration vessels, filters and cartridges'><span>Filtration vessels, filters and cartridges</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Treatment chemicals and filtration media'><span>Treatment chemicals and filtration media</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Pumps, pressure controls and float switches'><span>Pumps, pressure controls and float switches</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Electrical components and control systems'><span>Electrical components and control systems</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='FRP sectional water tank'><span>FRP sectional water tank</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Industrial equipment'><span>Industrial equipment</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Installation materials and fittings'><span>Installation materials and fittings</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Maintenance parts and replacement spares'><span>Maintenance parts and replacement spares</span></label><label class='checkbox-option'><input type='checkbox' name='supplies_needed' value='Site assessment only / not sure yet'><span>Site assessment only / not sure yet</span></label></div>
+  <div class='form-grid booking-followup-grid'><label class='form-field form-span'><span>Other supplies or materials needed</span><input name='other_supplies' type='text' placeholder='List any other items, chemicals, fittings or spare parts'></label></div>
+  <div class='form-section-heading'><span>03</span><div><strong>Where should we come?</strong><small>Provide the complete project or service location.</small></div></div><div class='form-grid'>
+    <label class='form-field form-span'><span>Full site address / nearest landmark *</span><input name='site_address' type='text' autocomplete='street-address' required placeholder='Street, building, area and nearest landmark'></label>
+    <label class='form-field'><span>City / town *</span><input name='location' type='text' required placeholder='City or town'></label>
+    <label class='form-field'><span>State *</span><select name='state' required><option value=''>Select a state</option>${stateOptions}</select></label>
+    <label class='form-field'><span>On-site contact person</span><input name='onsite_contact' type='text' placeholder='Name of the person we should ask for'></label>
+    <label class='form-field'><span>On-site contact phone</span><input name='onsite_phone' type='tel' placeholder='Optional alternative phone number'></label>
+    <label class='form-field form-span'><span>Access instructions / site directions</span><textarea name='site_access_notes' rows='2' placeholder='Gate instructions, building name, directions or access restrictions'></textarea></label>
+  </div>
+  <div class='form-section-heading'><span>04</span><div><strong>Your preferred date and time</strong><small>Requests are checked by the team before they are confirmed.</small></div></div><div class='form-grid'>
+    <label class='form-field'><span>Preferred date *</span><input name='preferred_date' type='date' required></label>
+    <label class='form-field'><span>Preferred time *</span><select name='preferred_time' required><option value=''>Choose a time slot</option><option>8:30am – 10:00am</option><option>10:00am – 12:00pm</option><option>12:00pm – 2:00pm</option><option>2:00pm – 4:00pm</option><option>4:00pm – 6:00pm</option></select></label>
+    <label class='form-field'><span>Alternative date</span><input name='alternative_date' type='date'></label>
+    <label class='form-field'><span>Alternative time</span><select name='alternative_time'><option value=''>No alternative</option><option>8:30am – 10:00am</option><option>10:00am – 12:00pm</option><option>12:00pm – 2:00pm</option><option>2:00pm – 4:00pm</option><option>4:00pm – 6:00pm</option></select></label>
+    <label class='form-field'><span>Best way for us to contact you *</span><select name='contact_preference' required><option value='whatsapp'>WhatsApp</option><option value='phone'>Phone call</option><option value='email'>Email</option></select></label>
+    <label class='form-field'><span>Anything else we should prepare?</span><input name='preparation_notes' type='text' placeholder='Any extra preparation or special instructions'></label>
+    <label class='form-field form-span'><span>Describe the project / work required *</span><textarea name='project_details' rows='5' required placeholder='Describe what you need done, the problem to solve, equipment involved, project size and any important details.'></textarea></label>
+  </div>
+  <label class='consent-check'><input type='checkbox' name='consent' value='I agree to be contacted about this booking request' required><span>I agree that Bumpadeals Nigeria Limited may contact me about this booking request.</span></label>
+  <button class='button button-primary submit-button' type='submit'>Submit booking request ${arrow}</button><p class='form-note'>This form sends a booking request to Bumpadeals. Your date and time are not reserved until the team contacts you and confirms availability. Website submissions are recorded, and you can continue the conversation through WhatsApp, phone or email after submitting.</p><p class='form-status' data-form-status role='status' aria-live='polite'></p><div class='form-next-actions' data-form-next-actions hidden></div>
+  </form></div></section></main>${footer()}`;
+}
+
+function contactEnquiryForm() {
+  return `<section class='section contact-enquiry-section'><div class='container contact-enquiry-layout'><div class='contact-enquiry-copy'><span class='eyebrow'>SEND A MESSAGE</span><h2>How can we<br><em>help you?</em></h2><p>Use the form for product questions, general information, quotations or service enquiries. The team can follow up using your preferred contact method.</p><div class='contact-enquiry-note'><strong>Prefer a direct conversation?</strong><span>Call ${CONTACT.phone} or message ${CONTACT.whatsapp} on WhatsApp.</span></div></div>
+  <form class='quote-form contact-form' name='bumpadeals-contact' method='POST' action='thank-you.html' data-netlify='true' netlify-honeypot='bot-field'><input type='hidden' name='form-name' value='bumpadeals-contact'><p class='hidden-field'><label>Do not fill this out: <input name='bot-field'></label></p><div class='form-head'><span class='eyebrow'>CONTACT ENQUIRY</span><span class='form-required'>* Required fields</span></div><div class='form-grid'>
+    <label class='form-field'><span>Your name *</span><input name='contact_name' type='text' autocomplete='name' required placeholder='Full name'></label>
+    <label class='form-field'><span>Company / organisation</span><input name='contact_company' type='text' autocomplete='organization' placeholder='Company name'></label>
+    <label class='form-field'><span>Phone / WhatsApp number *</span><input name='contact_phone' type='tel' autocomplete='tel' required placeholder='e.g. 080…'></label>
+    <label class='form-field'><span>Email address *</span><input name='contact_email' type='email' autocomplete='email' required placeholder='name@company.com'></label>
+    <label class='form-field form-span'><span>What is your message about? *</span><select name='contact_subject' required><option value=''>Select a topic</option><option>Product information</option><option>Quotation request</option><option>Installation / project enquiry</option><option>Maintenance / repair</option><option>Booking / site visit</option><option>Other</option></select></label>
+    <label class='form-field form-span'><span>Your message *</span><textarea name='contact_message' rows='5' required placeholder='Tell us what you need help with…'></textarea></label>
+    <label class='form-field form-span'><span>Preferred contact method *</span><select name='contact_preference' required><option value='whatsapp'>WhatsApp</option><option value='phone'>Phone call</option><option value='email'>Email</option></select></label>
+  </div><label class='consent-check'><input type='checkbox' name='contact_consent' value='I agree to be contacted about this message' required><span>I agree that Bumpadeals Nigeria Limited may contact me about this message.</span></label><button class='button button-primary submit-button' type='submit'>Send message ${arrow}</button><p class='form-note'>Your message is recorded through the website. You can also continue directly with the team using the contact option shown after submission.</p><p class='form-status' data-form-status role='status' aria-live='polite'></p><div class='form-next-actions' data-form-next-actions hidden></div></form></div></section>`;
+}
+
 function contactPage() {
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`;
   return `${header('contact')}<main class="inner-page"><div class="inner-hero contact-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Contact'}])}<span class="eyebrow">CONTACT BUMPADEALS</span><h1>Talk to the<br><em>right team.</em></h1><p>Reach Bumpadeals about water treatment equipment, pumping systems, filtration products, quotations, bookings and maintenance requests.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0055.jpg" alt="Water treatment equipment installation" loading="lazy"></div></div>
@@ -184,7 +242,7 @@ function contactPage() {
     <a class="contact-card" href="mailto:${CONTACT.email}"><span class="contact-icon">✉</span><span class="eyebrow">EMAIL</span><h3>${CONTACT.email}</h3><p>Send a product question, quotation request or booking enquiry.</p><b>Write an email ${arrow}</b></a>
     <a class="contact-card" href="${CONTACT.facebook}" target="_blank" rel="noopener"><span class="contact-icon facebook-mark">f</span><span class="eyebrow">FACEBOOK</span><h3>Bumpadeals Nig</h3><p>Visit the official Facebook page for updates and customer feedback.</p><b>Open Facebook page ${arrow}</b></a>
   </div>
-  <div class="address-card"><div class="address-copy"><span class="eyebrow">VISIT / SEND CORRESPONDENCE</span><h3>Our address</h3><p>${CONTACT.address}</p><p class="hours-card"><strong>Opening hours</strong><br>${CONTACT.hours}</p><a class="text-link" href="${mapUrl}" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a></div><div class="address-map"><iframe title="Map showing Bumpadeals Nigeria Limited in Coker, Lagos" src="https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="map-caption"><span>FIND US IN LAGOS</span><b>Coker · Coker Bus-Stop</b></div></div></div>
+  ${contactEnquiryForm()}<div class="address-card"><div class="address-copy"><span class="eyebrow">VISIT / SEND CORRESPONDENCE</span><h3>Our address</h3><p>${CONTACT.address}</p><p class="hours-card"><strong>Opening hours</strong><br>${CONTACT.hours}</p><a class="text-link" href="${mapUrl}" target="_blank" rel="noopener">Open in Google Maps ${arrow}</a></div><div class="address-map"><iframe title="Map showing Bumpadeals Nigeria Limited in Coker, Lagos" src="https://maps.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="map-caption"><span>FIND US IN LAGOS</span><b>Coker · Coker Bus-Stop</b></div></div></div>
   <div class="contact-bottom-note"><span class="eyebrow">BUSINESS HOURS</span><p>Monday to Saturday, 8:30am–6:00pm. Closed on Sundays. For a site visit or consultation, send a booking request and wait for the team to confirm the appointment.</p></div>
   <div class="review-invitation contact-review"><div><span class="eyebrow">CUSTOMER FEEDBACK</span><h2>Have you worked<br><em>with Bumpadeals?</em></h2><p>We welcome honest reviews from real customers. Reviews are not published on this website until they are verified and permission is given.</p></div><a class="button button-orange" href="${CONTACT.facebook}" target="_blank" rel="noopener">Leave feedback on Facebook ${arrow}</a></div>
   </div></section></main>${footer()}`;
@@ -203,6 +261,7 @@ else if (page==='services') markup = servicesPage();
 else if (page==='faqs') markup = faqsPage();
 else if (page==='installations') markup = installationsPage();
 else if (page==='quote') markup = quotePage();
+else if (page==='booking') markup = bookingPage();
 else if (page==='contact') markup = contactPage();
 else if (page==='thankyou') markup = thankYouPage();
 else if (page==='product') { const c=categories.find(x=>x.id===document.body.dataset.category); markup = c ? productPage(c) : productsPage(); }
@@ -278,36 +337,56 @@ if(gallery){
 
 
 // Quote / booking enquiry: capture the form, then offer prefilled WhatsApp and/or email.
-const quoteForm = document.querySelector('.quote-form');
-if (quoteForm) {
-  quoteForm.addEventListener('submit', async (event) => {
+function attachEnquiryForm(formSelector, formName, intro, fields) {
+  const form = document.querySelector(formSelector);
+  if (!form) return;
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const formData = new FormData(quoteForm);
-    const status = quoteForm.querySelector('[data-form-status]');
-    const actions = quoteForm.querySelector('[data-form-next-actions]');
-    const submit = quoteForm.querySelector('[type="submit"]');
-    const preference = String(formData.get('contact_preference') || 'both');
-    const fields = [['Enquiry type','enquiry_type'],['Name','name'],['Company','company'],['Phone / WhatsApp','phone'],['Email','email'],['Product / category','product_category'],['Quantity / size','quantity'],['Site address','site_address'],['City / town','location'],['State','state'],['Preferred date','preferred_date'],['Preferred time','preferred_time'],['Details','details'],['Additional message','message']];
-    const message = ['Hello Bumpadeals, I am sending an enquiry from your website.','',...fields.map(([label,key]) => `${label}: ${String(formData.get(key) || 'Not provided')}`)].join('\n');
+    if (!form.reportValidity()) return;
+    const formData = new FormData(form);
+    const status = form.querySelector('[data-form-status]');
+    const actions = form.querySelector('[data-form-next-actions]');
+    const submit = form.querySelector('[type="submit"]');
+    const preference = String(formData.get('contact_preference') || 'whatsapp');
+    const lines = fields.map(([label, key]) => {
+      const values = formData.getAll(key).map(value => String(value).trim()).filter(Boolean);
+      return `${label}: ${values.length ? values.join(', ') : 'Not provided'}`;
+    });
+    const message = [`Hello Bumpadeals, ${intro}`, '', ...lines].join('\n');
     const whatsappHref = waLink(message);
-    const subject = `Bumpadeals website enquiry — ${String(formData.get('enquiry_type') || 'Enquiry')}`;
+    const subject = `Bumpadeals website — ${intro}`;
+    const emailAddress = String(formData.get('email') || formData.get('contact_email') || '');
     const emailHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-    const params = new URLSearchParams(formData);
-    params.set('form-name','bumpadeals-quote');
+    const params = new URLSearchParams();
+    for (const [key, value] of formData.entries()) {
+      if (key === 'bot-field' || value instanceof File) continue;
+      params.append(key, String(value));
+    }
+    params.set('form-name', formName);
     submit.disabled = true;
-    status.textContent = 'Recording your enquiry…';
+    status.textContent = 'Sending your details to the website…';
     let stored = false;
     try {
-      const response = await fetch('/', {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()});
-      if (!response.ok) throw new Error('Form capture was not confirmed.');
+      const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() });
+      if (!response.ok) throw new Error('The website did not confirm receipt.');
       stored = true;
     } catch (error) { stored = false; }
-    status.textContent = stored ? 'Your enquiry has been recorded by the website. Open the selected app below and tap Send to deliver it to Bumpadeals.' : 'The website could not confirm that the enquiry was stored. You can still send it directly using the selected app below.';
+    status.textContent = stored ? 'Your details have been recorded. Use one of the buttons below to contact the Bumpadeals team and continue your request.' : 'The website could not confirm that your details were stored. You can still contact the team directly using the buttons below.';
     const buttons = [];
-    if (preference === 'whatsapp' || preference === 'both') buttons.push(`<a class="button button-primary" href="${whatsappHref}" target="_blank" rel="noopener">Open WhatsApp and send ${arrow}</a>`);
-    if (preference === 'email' || preference === 'both') buttons.push(`<a class="button button-orange" href="${emailHref}">Open email draft ${arrow}</a>`);
+    if (preference === 'whatsapp' || preference === 'both') buttons.push(`<a class='button button-primary' href='${whatsappHref}' target='_blank' rel='noopener'>Continue on WhatsApp ${arrow}</a>`);
+    if (preference === 'email' || preference === 'both') buttons.push(`<a class='button button-orange' href='${emailHref}'>Open email draft ${arrow}</a>`);
+    if (preference === 'phone' || preference === 'call') buttons.push(`<a class='button button-primary' href='tel:${CONTACT.phoneHref}'>Call Bumpadeals ${arrow}</a>`);
+    if (!buttons.length) buttons.push(`<a class='button button-primary' href='${whatsappHref}' target='_blank' rel='noopener'>Continue on WhatsApp ${arrow}</a>`);
     actions.innerHTML = buttons.join('');
     actions.hidden = false;
     submit.disabled = false;
   });
 }
+
+attachEnquiryForm('.quote-form:not(.booking-form):not(.contact-form)', 'bumpadeals-quote', 'I am sending a product or project enquiry from your website.', [['Enquiry type','enquiry_type'],['Name','name'],['Company','company'],['Phone / WhatsApp','phone'],['Email','email'],['Product / category','product_category'],['Quantity / size','quantity'],['Site address','site_address'],['City / town','location'],['State','state'],['Preferred date','preferred_date'],['Preferred time','preferred_time'],['Details','details'],['Additional message','message']]);
+attachEnquiryForm('.booking-form', 'bumpadeals-booking', 'I am requesting a site visit or service booking from your website.', [['Booking type','booking_type'],['Project / site type','project_type'],['Name','customer_name'],['Company','company'],['Phone / WhatsApp','phone'],['Email','email'],['Product / equipment category','category_interest'],['Quantity / size / capacity','quantity_capacity'],['Water source','water_source'],['Equipment brand / model / specifications','equipment_specs'],['Supplies and materials required','supplies_needed'],['Other supplies','other_supplies'],['Site address','site_address'],['City / town','location'],['State','state'],['On-site contact person','onsite_contact'],['On-site contact phone','onsite_phone'],['Site access instructions','site_access_notes'],['Preferred date','preferred_date'],['Preferred time','preferred_time'],['Alternative date','alternative_date'],['Alternative time','alternative_time'],['Extra preparation notes','preparation_notes'],['Project / work details','project_details']]);
+attachEnquiryForm('.contact-form', 'bumpadeals-contact', 'I am sending a contact message from your website.', [['Name','contact_name'],['Company','contact_company'],['Phone / WhatsApp','contact_phone'],['Email','contact_email'],['Subject','contact_subject'],['Message','contact_message']]);
+
+const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+document.querySelectorAll('input[type="date"]').forEach(input => { input.min = localToday; });
+
