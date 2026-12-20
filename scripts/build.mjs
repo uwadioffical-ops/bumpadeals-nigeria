@@ -26,7 +26,11 @@ const org = {
 };
 function shell({file,page,category='',title,description}) {
   const canonicalTitle = `${title} | Bumpadeals Nigeria Limited`;
-  const hiddenQuoteForm = page==='quote' ? `<form name="bumpadeals-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="bumpadeals-quote"><input name="bot-field"><input name="name"><input name="company"><input name="email"><input name="phone"><input name="product_category"><input name="quantity"><input name="location"><input name="preferred_date"><input name="enquiry_type"><input name="contact_preference"><textarea name="details"></textarea><textarea name="message"></textarea><input name="consent"></form>` : '';
+  const hiddenForms = ({
+    quote: `<form name='bumpadeals-quote' method='POST' data-netlify='true' netlify-honeypot='bot-field' hidden><input type='hidden' name='form-name' value='bumpadeals-quote'><input name='bot-field'><input name='enquiry_type'><input name='name'><input name='company'><input name='phone'><input name='email'><input name='product_category'><input name='quantity'><input name='site_address'><input name='location'><input name='state'><input name='preferred_date'><input name='preferred_time'><input name='contact_preference'><textarea name='details'></textarea><textarea name='message'></textarea><input name='consent'></form>`,
+    booking: `<form name='bumpadeals-booking' method='POST' data-netlify='true' netlify-honeypot='bot-field' hidden><input type='hidden' name='form-name' value='bumpadeals-booking'><input name='bot-field'><input name='booking_type'><input name='project_type'><input name='customer_name'><input name='company'><input name='phone'><input name='email'><input name='category_interest'><input name='quantity_capacity'><input name='water_source'><input name='equipment_specs'><input name='supplies_needed'><input name='other_supplies'><input name='site_address'><input name='location'><input name='state'><input name='onsite_contact'><input name='onsite_phone'><input name='site_access_notes'><input name='preferred_date'><input name='preferred_time'><input name='alternative_date'><input name='alternative_time'><input name='contact_preference'><input name='preparation_notes'><textarea name='project_details'></textarea><input name='consent'></form>`,
+    contact: `<form name='bumpadeals-contact' method='POST' data-netlify='true' netlify-honeypot='bot-field' hidden><input type='hidden' name='form-name' value='bumpadeals-contact'><input name='bot-field'><input name='contact_name'><input name='contact_company'><input name='contact_phone'><input name='contact_email'><input name='contact_subject'><textarea name='contact_message'></textarea><input name='contact_preference'><input name='contact_consent'></form>`
+  })[page] || ''
   return `<!doctype html>
 <html lang="en-NG">
 <head>
@@ -47,7 +51,7 @@ function shell({file,page,category='',title,description}) {
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
   <div id="app"><div class="boot-screen"><img src="/assets/brand/bumpadeals-logo.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
-  ${hiddenQuoteForm}
+  ${hiddenForms}
   <script type="module" src="/main.js?v=bumpa-brand-20261219"></script>
 </body>
 </html>`;
@@ -60,6 +64,7 @@ const routes = [
   {file:'products.html',page:'products',title:pages.products.title,description:pages.products.description},
   {file:'installations.html',page:'installations',title:pages.installations.title,description:pages.installations.description},
   {file:'quote.html',page:'quote',title:pages.quote.title,description:pages.quote.description},
+  {file:'booking.html',page:'booking',title:pages.booking.title,description:pages.booking.description},
   {file:'contact.html',page:'contact',title:pages.contact.title,description:pages.contact.description},
   {file:'thank-you.html',page:'thankyou',title:'Thank You',description:'Your enquiry has been submitted to Bumpadeals Nigeria Limited.'},
   ...categories.map(cat=>({file:`${cat.slug}.html`,page:'product',category:cat.id,title:cat.title,description:cat.meta}))
