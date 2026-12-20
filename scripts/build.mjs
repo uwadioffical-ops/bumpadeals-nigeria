@@ -46,13 +46,15 @@ function shell({file,page,category='',title,description}) {
   <meta property="og:image" content="/assets/brand/bumpadeals-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/bumpadeals-logo-transparent.svg">
-  <link rel="stylesheet" href="/styles.css?v=bumpa-final-refresh-20261219">
+  ${page==='home'?`<link rel="preload" as="image" fetchpriority="high" href="/.netlify/images?url=%2Fassets%2Fwater-treatment-plant-installations%2FIMG-20261117-WA0053.jpg&w=1200&q=76&fm=webp">`:``}
+  <link rel="stylesheet" href="/styles.css?v=bumpa-ash-speed-20261220">
   <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
   <div id="app"><div class="boot-screen"><img src="/assets/brand/bumpadeals-logo.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
   ${hiddenForms}
-  <script type="module" src="/main.js?v=bumpa-brand-20261219"></script>
+  <link rel="modulepreload" href="/main.js?v=bumpa-speed-20261220">
+  <script type="module" src="/main.js?v=bumpa-speed-20261220"></script>
 </body>
 </html>`;
 }
