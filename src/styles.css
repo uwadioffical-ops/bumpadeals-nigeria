@@ -886,3 +886,16 @@ body,main{background:var(--page-ash)!important}
 @media(max-width:560px){.catalogue-item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.catalogue-item-image{height:165px}.catalogue-item-image img{padding:8px}.catalogue-item-content{padding:14px 12px}.catalogue-item-content h3{font-size:13px}.catalogue-item-content p{font-size:10px;line-height:1.6}.catalogue-item-link{font-size:9px}}
 @media(max-width:360px){.catalogue-item-grid{grid-template-columns:1fr}.catalogue-item-image{height:220px}.catalogue-item-content{padding:17px}}
 @media(prefers-reduced-motion:reduce){.catalogue-item-card,.catalogue-item-link b{transition:none!important}}
+
+
+/* Match the supplied catalogue document: product name and description first, photograph below */
+.catalogue-item-content{position:relative;padding:19px 19px 18px}
+.catalogue-item-number{position:static;align-self:flex-start;display:inline-grid;place-items:center;margin:0 0 13px;min-width:32px;height:27px;padding:0 7px;background:#202326;color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em}
+.catalogue-item-content h3{margin:0 0 9px}
+.catalogue-item-content p{margin:0 0 16px}
+.catalogue-item-image{height:220px;margin:0 0 16px;background:#F7F8F6;border:1px solid #ECEEEC}
+.catalogue-item-image img{width:100%;height:100%;object-fit:contain;padding:12px}
+.catalogue-item-link{margin-top:auto}
+@media(max-width:900px){.catalogue-item-content{padding:16px}.catalogue-item-image{height:195px}}
+@media(max-width:560px){.catalogue-item-content{padding:13px 12px}.catalogue-item-image{height:158px}.catalogue-item-image img{padding:7px}}
+@media(max-width:360px){.catalogue-item-content{padding:17px}.catalogue-item-image{height:215px}}
