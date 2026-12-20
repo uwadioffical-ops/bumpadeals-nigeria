@@ -761,3 +761,54 @@ body{background:#E7E9EB;color:#17191C}
 @media(max-width:900px){.booking-layout,.contact-enquiry-layout{grid-template-columns:1fr;gap:25px}.booking-intro{position:static}.booking-steps{margin:19px 0}.booking-help-card{max-width:520px}}
 @media(max-width:700px){.checkbox-grid{grid-template-columns:1fr}.form-section-heading{padding-top:19px}.contact-enquiry-copy h2,.booking-intro h2{font-size:40px}.form-next-actions{flex-direction:column}.form-next-actions .button{width:100%}}
 @media(max-width:380px){.floating-wa span{display:inline!important}.floating-wa{width:auto!important;height:auto!important;min-height:50px!important;padding:8px 13px!important;gap:8px!important;font-size:11px!important}.wa-icon{width:28px!important;height:28px!important;flex-basis:28px!important}}
+
+
+/* Homepage customer feedback and consistent ash/white surfaces */
+:root{--page-ash:#F4F4F2}
+body{background:var(--page-ash)!important}
+.section-services,.section-installations,.booking-intro-band,.booking-section,
+.contact-enquiry-panel,.home-testimonials{background-color:var(--page-ash)!important}
+.service-card,.product-tile,.testimonial-empty-card,.review-status{background:#fff!important}
+.testimonial-empty-card{max-width:940px;margin:0 auto;display:grid;grid-template-columns:112px minmax(0,1fr);gap:30px;align-items:center;padding:clamp(25px,4.2vw,46px);background:#fff;border:1px solid #E2E4E1;border-left:4px solid #F28C00;box-shadow:0 14px 38px rgba(23,19,19,.055)}
+.testimonial-quote-mark{font-family:Georgia,serif;font-size:132px;line-height:.7;color:#A80F19;opacity:.9;text-align:center}
+.testimonial-empty-copy h3{font-family:Georgia,serif;font-size:clamp(25px,3vw,34px);font-weight:500;line-height:1.2;margin:10px 0 12px;color:#202326}
+.testimonial-empty-copy p{max-width:660px;margin:0 0 22px;color:#687178;font-size:13px;line-height:1.85}
+.testimonial-empty-copy .button{display:inline-flex}
+@media(max-width:600px){
+  .testimonial-empty-card{grid-template-columns:1fr;gap:12px;padding:25px 21px}
+  .testimonial-quote-mark{text-align:left;font-size:86px}
+  .testimonial-empty-copy h3{font-size:27px}
+  .testimonial-empty-copy .button{width:100%;justify-content:center}
+}
+
+/* Keep WhatsApp clear of the fixed Netlify badge/browser overlays on every screen */
+.floating-wa{
+  position:fixed!important;
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  z-index:2147483647!important;
+  right:max(16px,env(safe-area-inset-right))!important;
+  bottom:max(92px,calc(env(safe-area-inset-bottom) + 92px))!important;
+  min-height:54px!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:calc(100vw - 28px)!important;
+  padding:10px 18px!important;
+  gap:10px!important;
+  white-space:nowrap!important;
+  transform:translateZ(0)!important;
+  animation:none!important;
+}
+.floating-wa span{display:inline!important}
+.floating-wa:hover,.floating-wa:focus-visible{transform:translateY(-2px)!important}
+@media(max-width:600px){
+  .floating-wa{
+    right:14px!important;
+    bottom:max(92px,calc(env(safe-area-inset-bottom) + 92px))!important;
+    padding:9px 14px!important;
+    min-height:50px!important;
+  }
+  .wa-icon{width:29px!important;height:29px!important;flex-basis:29px!important}
+}
