@@ -746,7 +746,7 @@ body{background:#E7E9EB;color:#17191C}
 .checkbox-option:has(input:checked){border-color:#F28C00;background:#3A3329}
 .booking-form .form-grid{gap:15px 14px}
 .booking-form .form-field textarea{min-height:100px}
-.contact-enquiry-section{padding-top:clamp(55px,7vw,82px);padding-bottom:clamp(55px,7vw,82px);background:#ECEEEF}
+.contact-enquiry-panel{padding:clamp(24px,4vw,42px);margin:52px 0;background:#ECEEEF}
 .contact-enquiry-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(28px,5vw,64px);align-items:start}
 .contact-enquiry-copy{padding-top:12px}
 .contact-enquiry-note{display:flex;flex-direction:column;gap:7px;margin-top:28px;padding:19px;background:#202326;color:#fff;border-left:3px solid #F28C00}
