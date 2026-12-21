@@ -899,3 +899,30 @@ body,main{background:var(--page-ash)!important}
 @media(max-width:900px){.catalogue-item-content{padding:16px}.catalogue-item-image{height:195px}}
 @media(max-width:560px){.catalogue-item-content{padding:13px 12px}.catalogue-item-image{height:158px}.catalogue-item-image img{padding:7px}}
 @media(max-width:360px){.catalogue-item-content{padding:17px}.catalogue-item-image{height:215px}}
+
+
+/* High-visibility CAC registration — homepage and footer */
+.cac-registration-strip{display:block!important;background:#E8ECE9!important;border-top:1px solid #C8D2CC!important;border-bottom:2px solid #167A55!important;padding:22px 18px!important}
+.cac-registration-inner{display:flex;align-items:center;justify-content:center;gap:15px;max-width:1240px;margin:0 auto;text-align:center}
+.cac-registration-check,.footer-cac-seal{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#167A55;color:#fff;font-size:22px;font-weight:900;box-shadow:0 3px 10px rgba(22,122,85,.2)}
+.cac-registration-copy{display:flex;flex-direction:column;gap:3px}
+.cac-registration-copy strong{color:#173D30;font-size:clamp(13px,1.5vw,17px);font-weight:900;letter-spacing:.075em;line-height:1.35}
+.cac-registration-copy>span{color:#37443E;font-size:clamp(12px,1.25vw,14px);font-weight:700;line-height:1.5}
+.cac-registration-copy b{color:#126344;font-size:1.08em;font-weight:900;white-space:nowrap}
+.footer-cac-registration{display:block!important;background:#E8ECE9!important;border-top:3px solid #167A55!important;border-bottom:1px solid #C8D2CC!important;padding:23px 18px!important}
+.footer-cac-registration-inner{display:flex;align-items:center;justify-content:center;gap:13px;text-align:center}
+.footer-cac-registration-inner>div{display:flex;flex-direction:column;gap:2px}
+.footer-cac-registration-inner strong{color:#173D30;font-size:13px;font-weight:900;letter-spacing:.09em}
+.footer-cac-registration-inner span:not(.footer-cac-seal){color:#37443E;font-size:12px;font-weight:800;letter-spacing:.04em}
+.footer-cac-registration-inner b{color:#126344;font-size:18px;font-weight:900;letter-spacing:.04em}
+@media(max-width:520px){
+ .cac-registration-strip{padding:18px 14px!important}
+ .cac-registration-inner{gap:10px}
+ .cac-registration-check,.footer-cac-seal{flex-basis:32px;width:32px;height:32px;font-size:18px}
+ .cac-registration-copy strong{font-size:12px;letter-spacing:.045em}
+ .cac-registration-copy>span{font-size:11px}
+ .footer-cac-registration{padding:20px 14px!important}
+ .footer-cac-registration-inner strong{font-size:12px}
+ .footer-cac-registration-inner span:not(.footer-cac-seal){font-size:10px}
+ .footer-cac-registration-inner b{font-size:17px}
+}
