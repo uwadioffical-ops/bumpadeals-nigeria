@@ -64,7 +64,7 @@ function footer() {
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited logo"></a><p>Reliable solutions for the supply, installation and maintenance of water treatment systems, pumping technologies and industrial equipment around Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
     <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Image gallery</a><a href="index.html#booking-request">Book a site visit</a><a href="index.html#contact-request">Contact form</a><a href="quote.html">Request a quote</a></div>
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
-    <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p>${CONTACT.address}</p><p class="footer-hours">${CONTACT.hours}</p></div>
+    <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p><a href="https://maps.app.goo.gl/ofQfGEanxBbHepP26" target="_blank" rel="noopener">${CONTACT.address} · Get directions ↗</a></p><p class="footer-hours">${CONTACT.hours}</p></div>
   </div><div class="footer-cac-registration" aria-label="Company CAC registration"><div class="container footer-cac-registration-inner"><span class="footer-cac-seal" aria-hidden="true">✓</span><div><strong>CAC REGISTERED COMPANY</strong><span>BUMPADEALS NIGERIA LIMITED</span><b>RC ${esc(CONTACT.cacNumber)}</b></div></div></div><div class="container footer-bottom"><span class="footer-cac">© <span data-year></span> Bumpadeals Nigeria Limited</span><span>Water treatment · Pumping · Industrial supply</span><a href="#top">Back to top ↑</a></div></footer>
   <a class="floating-wa" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with Bumpadeals on WhatsApp"><svg class="wa-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 3.5C12.7 3.5 3.5 12.4 3.5 23.4c0 3.8 1.1 7.4 3.2 10.5L4.5 44l10.4-2.7c2.8 1.5 5.9 2.2 9.1 2.2 11.3 0 20.5-8.9 20.5-19.9S35.3 3.5 24 3.5Z"/><path fill="#167A55" d="M18.2 14.1c-.5-1.1-1.1-1.1-1.6-1.1h-1.3c-.5 0-1.2.2-1.8.8-.6.7-2.3 2.2-2.3 5.3s2.4 6.1 2.7 6.5c.3.4 4.5 7.1 11 9.7 5.4 2.1 6.5 1.7 7.7 1.6 1.2-.1 3.8-1.5 4.4-2.9.5-1.4.5-2.6.4-2.9-.2-.3-.6-.5-1.3-.8l-4.3-2.1c-.6-.3-1.1-.4-1.6.4-.5.7-1.8 2.1-2.2 2.6-.4.5-.8.6-1.5.2-.7-.3-2.9-1-5.5-3.2-2-1.7-3.3-3.8-3.7-4.5-.4-.7 0-1 .3-1.4.3-.3.7-.8 1-1.2.3-.4.4-.7.6-1.2.2-.5.1-.9 0-1.2l-1.9-4.6Z"/></svg><span>WhatsApp</span></a>`;
 }
@@ -200,8 +200,84 @@ const productImageMap = {
     '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0153.jpg'
   ]
 };
-function itemPhoto(c,item,index) {
-  return item[2] || (productImageMap[c.id] || [])[index] || c.image;
+const productExtraImageMap = {
+  "chemicals": [
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0080.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0083.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0085.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0102.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0104.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0117.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0118.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0119.jpg",
+    "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0160.jpg"
+  ],
+  "equipment": [
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0137.jpg",
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0141.jpg",
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0143.jpg",
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0145.jpg"
+  ],
+  "pumps": [
+    "/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0013.jpg",
+    "/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0014.jpg",
+    "/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0017.jpg",
+    "/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0019.jpg",
+    "/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0021.jpg"
+  ],
+  "dosing": [
+    "/assets/dosing-pump/IMG-20261117-WA0086.jpg",
+    "/assets/dosing-pump/IMG-20261117-WA0088.jpg",
+    "/assets/dosing-pump/IMG-20261117-WA0090.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0089.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0092.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0093.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0097.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0108.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0156.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0157.jpg",
+    "/assets/electric-motor-stirrer-mixer/IMG-20261117-WA0158.jpg"
+  ],
+  "electrical": [
+    "/assets/electrical-components-for-control-system/IMG-20261117-WA0123.jpg"
+  ],
+  "vfds": [
+    "/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0073.jpg",
+    "/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0078.jpg"
+  ],
+  "soft": [
+    "/assets/soft-starters/IMG-20261117-WA0005.jpg",
+    "/assets/soft-starters/IMG-20261117-WA0009.jpg",
+    "/assets/soft-starters/IMG-20261117-WA0010.jpg"
+  ],
+  "frp": [
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0098.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0099.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0101.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0111.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0115.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0116.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0120.jpg",
+    "/assets/frp-sectional-panel-tank/IMG-20261117-WA0121.jpg"
+  ],
+  "compressors": [
+    "/assets/industrial-air-compressor/IMG-20261117-WA0134.jpg",
+    "/assets/industrial-air-compressor/IMG-20261117-WA0147.jpg",
+    "/assets/industrial-air-compressor/IMG-20261117-WA0152.jpg"
+  ],
+  "fob": [
+    "/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0094.jpg",
+    "/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0112.jpg",
+    "/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0154.jpg"
+  ]
+};
+
+function itemPhotos(c,item,index) {
+  const primary = item[2] || (productImageMap[c.id] || [])[index] || c.image;
+  const extras = productExtraImageMap[c.id] || [];
+  const itemCount = c.items.length;
+  const assigned = extras.filter((_,n)=>n % itemCount === index);
+  return [primary, ...assigned].filter((src,i,arr)=>src && arr.indexOf(src)===i);
 }
 function catalogueItemCards(c) {
   return `<div class="product-item-list">${c.items.map((item,i)=>`<article class="product-listing-card" data-reveal data-reveal-delay="${(i%2)*55}">
@@ -211,9 +287,9 @@ function catalogueItemCards(c) {
       <p>${esc(item[1])}</p>
       <a class="product-listing-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
     </div>
-    <figure class="product-listing-photo">
-      <img src="${asset(itemPhoto(c,item,i))}" alt="${esc(item[0])} — product photograph" loading="lazy" decoding="async">
-    </figure>
+    <div class="product-listing-gallery" aria-label="Product photographs">
+      ${itemPhotos(c,item,i).map((src,n)=>`<img src="${asset(src)}" alt="${esc(item[0])} — supplied product photograph ${n+1}" loading="lazy" decoding="async">`).join('')}
+    </div>
   </article>`).join('')}</div>`;
 }
 
@@ -375,7 +451,7 @@ function contactEnquiryForm() {
 }
 
 function contactPage() {
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`;
+  const mapUrl = 'https://maps.app.goo.gl/ofQfGEanxBbHepP26';
   return `${header('contact')}<main class="inner-page"><div class="inner-hero contact-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Contact'}])}<span class="eyebrow">CONTACT BUMPADEALS</span><h1>Talk to the<br><em>right team.</em></h1><p>Reach Bumpadeals about water treatment equipment, pumping systems, filtration products, quotations, bookings and maintenance requests.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0055.jpg" alt="Water treatment equipment installation" loading="lazy"></div></div>
   <section class="section contact-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">REACH OUR TEAM</span><h2>Choose how to<br><em>get in touch.</em></h2></div><p>All the contact options below are clickable. Phone links open your device dialler; WhatsApp opens a chat with the business number; email opens a new message.</p></div>
   <div class="contact-cards">
