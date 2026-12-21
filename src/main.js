@@ -51,7 +51,7 @@ function header(active='') {
       <a class="nav-link ${active==='services'?'active':''}" href="services.html">Services</a>
       <div class="nav-dropdown ${active==='products'?'active':''}"><a class="nav-link" href="products.html" aria-haspopup="true">Products <span class="chevron">⌄</span></a><div class="dropdown-panel"><div class="dropdown-heading"><span>OUR RANGE</span><a href="products.html">Explore all products ${arrow}</a></div><div class="dropdown-grid">${productLinks}</div></div></div>
       <a class="nav-link ${active==='faqs'?'active':''}" href="faqs.html">FAQs</a>
-      <a class="nav-link ${active==='installations'?'active':''}" href="installations.html">Installations</a>
+      <a class="nav-link ${active==='installations'?'active':''}" href="installations.html">Gallery</a>
       <a class="nav-link" href="contact.html">Contact</a>
       <a class="nav-link" href="booking.html">Book a Visit</a>
       <a class="nav-quote" href="quote.html">Request a quote ${arrow}</a>
@@ -62,7 +62,7 @@ function header(active='') {
 function footer() {
   return `<footer class="site-footer"><div class="container footer-main">
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited logo"></a><p>Reliable solutions for the supply, installation and maintenance of water treatment systems, pumping technologies and industrial equipment around Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
-    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Installations</a><a href="index.html#booking-request">Book a site visit</a><a href="index.html#contact-request">Contact form</a><a href="quote.html">Request a quote</a></div>
+    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Gallery</a><a href="index.html#booking-request">Book a site visit</a><a href="index.html#contact-request">Contact form</a><a href="quote.html">Request a quote</a></div>
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
     <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p>${CONTACT.address}</p><p class="footer-hours">${CONTACT.hours}</p></div>
   </div><div class="container footer-bottom"><span>© <span data-year></span> Bumpadeals Nigeria Limited · RC ${esc(CONTACT.cacNumber)}</span><span>Water treatment · Pumping · Industrial supply</span><a href="#top">Back to top ↑</a></div></footer>
@@ -95,6 +95,16 @@ function home() {
     <section class="intro-strip"><div class="container intro-strip-inner"><p><span class="strip-mark">B.</span><span>One partner for water treatment, pumping, filtration and industrial control requirements.</span></p><a href="about.html" class="text-link">Get to know us ${arrow}</a></div></section>
 
     <section class="feature-section home-range-intro"><div class="feature-image" data-reveal><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg" alt="Water treatment plant installation with filtration vessels" loading="lazy"><div class="feature-image-label"><span>PRODUCTS & PROJECT SUPPORT</span><b>From selection to site</b></div></div><div class="feature-copy" data-reveal><span class="eyebrow">EXPLORE THE CATALOGUE</span><h2>Find the right<br><em>product for your system.</em></h2><p>Browse the product categories, then open a category to see the individual products, their names, descriptions and photographs. Each listing helps you identify what you need before making an enquiry.</p><div class="feature-points"><div><span>01</span><div><b>Browse product categories</b><p>Choose water treatment chemicals, equipment, pumps, filtration or industrial components.</p></div></div><div><span>02</span><div><b>See the actual products</b><p>Review product names, packaging and photographs on each category page.</p></div></div><div><span>03</span><div><b>Enquire with confidence</b><p>Ask about the exact product you have selected or request a project quotation.</p></div></div></div><a class="button button-primary" href="products.html">Browse all products ${arrow}</a></div></section>
+
+    <section class="section section-installations home-installation-gallery"><div class="container">
+      <div class="section-heading" data-reveal><div><span class="eyebrow">OUR WORK IN PICTURES</span><h2>See our work<br><em>in the field.</em></h2></div><p>Take a closer look at water-treatment installations, equipment and components through photographs supplied by Bumpadeals.</p></div>
+      <div class="installation-preview">
+        <a class="install-main" href="installations.html" aria-label="View the full installation gallery"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0023.jpg" alt="Water treatment plant installation" loading="lazy"><span class="install-label">WATER TREATMENT SYSTEMS</span></a>
+        <a href="installations.html" aria-label="View equipment and component photographs"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0025.jpg" alt="Water treatment equipment and components" loading="lazy"><span class="install-label">EQUIPMENT & COMPONENTS</span></a>
+        <a href="installations.html" aria-label="View more project photographs"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg" alt="Water treatment system equipment" loading="lazy"><span class="install-label">PROJECT PHOTOGRAPHY</span></a>
+      </div>
+      <div class="section-foot"><a class="button button-outline-dark" href="installations.html">Explore the full gallery →</a></div>
+    </div></section>
 
     ${ctaBand('Need a product or project quotation?','Tell us what you are looking for and share any quantity or application details you have.','Request a quotation')}
   </main>${footer()}`;
