@@ -204,15 +204,17 @@ function itemPhoto(c,item,index) {
   return item[2] || (productImageMap[c.id] || [])[index] || c.image;
 }
 function catalogueItemCards(c) {
-  return c.items.map((item,i)=>`<article class="catalogue-item-card" data-reveal data-reveal-delay="${(i%3)*55}">
-    <div class="catalogue-item-content">
-      <span class="catalogue-item-number">${String(i+1).padStart(2,'0')}</span>
+  return `<div class="product-item-list">${c.items.map((item,i)=>`<article class="product-listing-card" data-reveal data-reveal-delay="${(i%2)*55}">
+    <div class="product-listing-copy">
+      <span class="product-listing-number">PRODUCT ${String(i+1).padStart(2,'0')}</span>
       <h3>${esc(item[0])}</h3>
       <p>${esc(item[1])}</p>
-      <div class="catalogue-item-image"><img src="${asset(itemPhoto(c,item,i))}" alt="${esc(item[0])} — product and packaging photograph" loading="lazy" decoding="async"></div>
-      <a class="catalogue-item-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
+      <a class="product-listing-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
     </div>
-  </article>`).join('');
+    <figure class="product-listing-photo">
+      <img src="${asset(itemPhoto(c,item,i))}" alt="${esc(item[0])} — product photograph" loading="lazy" decoding="async">
+    </figure>
+  </article>`).join('')}</div>`;
 }
 
 function productsPage() {
@@ -224,7 +226,7 @@ function productPage(c) {
   const cards = catalogueItemCards(c);
   const chips = c.benefits.map(x=>`<li>${esc(x)}</li>`).join('');
   return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${asset(c.image)}" alt="${esc(c.title)} — product range at Bumpadeals Nigeria Limited" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
-  <section class="section product-catalogue-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">PRODUCT CATALOGUE</span><h2>See the products<br><em>in this category.</em></h2></div><p>Each listing includes a product name, description and photograph to help you recognise the item and its packaging before you enquire. Contact us to confirm the current brand, pack size, model and availability.</p></div><div class="catalogue-item-grid">${cards}</div></div></section>
+  <section class="section product-catalogue-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">PRODUCT CATALOGUE</span><h2>See the products<br><em>in this category.</em></h2></div><p>Each listing includes a product name, description and photograph to help you recognise the item and its packaging before you enquire. Contact us to confirm the current brand, pack size, model and availability.</p></div><div class="product-item-list-wrap">${cards}</div></div></section>
   <section class="section product-details-section"><div class="container"><div class="detail-layout detail-layout-visual"><aside class="detail-aside"><span class="eyebrow">APPLICATIONS & BENEFITS</span><h3>Designed around<br>the requirement.</h3><ul class="check-list">${chips}</ul>${c.note?`<div class="technical-note"><b>Selection note</b><p>${esc(c.note)}</p></div>`:''}<a class="button button-primary button-full" href="quote.html?product=${encodeURIComponent(c.title)}">Ask about this range ${arrow}</a><p class="aside-small">Need a model, size or technical detail confirmed? Send the specification you have and our team can review the enquiry.</p></aside></div></div></section>
   ${c.fob?`<section class="fob-spec-section"><div class="container fob-spec-layout"><div><span class="eyebrow light-eyebrow">F.O.B FILTER CARTRIDGE RANGE</span><h2>One product family.<br><em>Multiple filtration needs.</em></h2><p>F.O.B standard and Jumbo string-wound cartridges are listed in the supplied product information in the following formats.</p></div><div class="micron-grid"><div><b>0.5</b><span>MICRON</span></div><div><b>1</b><span>MICRON</span></div><div><b>5</b><span>MICRON</span></div><div class="micron-size"><b>10″ / 20″</b><span>STANDARD & JUMBO</span></div></div></div></section>`:''}
   <section class="related-section section"><div class="container"><div class="section-heading compact-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>Related product<br><em>categories.</em></h2></div><a href="products.html" class="text-link">All products ${arrow}</a></div><div class="related-grid">${categories.filter(x=>x.id!==c.id).slice(0,3).map(productCard).join('')}</div></div></section>
