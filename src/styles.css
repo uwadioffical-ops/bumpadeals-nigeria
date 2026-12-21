@@ -926,3 +926,31 @@ body,main{background:var(--page-ash)!important}
  .footer-cac-registration-inner span:not(.footer-cac-seal){font-size:10px}
  .footer-cac-registration-inner b{font-size:17px}
 }
+
+
+/* Individual product entries — one complete product per row on every category page */
+.product-item-list{display:flex;flex-direction:column;gap:22px;width:100%;max-width:1100px;margin:0 auto}
+.product-listing-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);align-items:stretch;min-width:0;overflow:hidden;background:#fff;border:1px solid #DDE1E2;box-shadow:0 9px 28px rgba(25,31,33,.055)}
+.product-listing-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(22px,3.5vw,40px)}
+.product-listing-number{display:inline-flex;align-items:center;justify-content:center;min-height:30px;margin:0 0 17px;padding:5px 11px;background:#850D14;color:#fff;font-size:10px;font-weight:900;letter-spacing:.11em}
+.product-listing-copy h3{margin:0 0 12px;color:#202326;font-size:clamp(20px,2.3vw,27px);line-height:1.25;overflow-wrap:anywhere}
+.product-listing-copy p{max-width:610px;margin:0 0 23px;color:#586168;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.product-listing-link{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;margin-top:auto;padding:12px 0 0;border-top:1px solid #E4E7E7;color:#9B111B;font-size:12px;font-weight:900;text-decoration:none}
+.product-listing-link b{font-size:20px;line-height:1}
+.product-listing-link:hover{color:#D17A00}
+.product-listing-photo{display:flex;align-items:center;justify-content:center;min-width:0;min-height:290px;margin:0;background:#F1F3F2;border-left:1px solid #E1E5E4}
+.product-listing-photo img{display:block;width:100%;height:100%;min-height:290px;max-height:410px;object-fit:contain;padding:22px}
+.product-item-list-wrap{width:100%;min-width:0}
+@media(max-width:700px){
+ .product-item-list{gap:16px}
+ .product-listing-card{grid-template-columns:minmax(0,1fr)}
+ .product-listing-copy{padding:21px 18px 18px}
+ .product-listing-copy h3{font-size:20px}
+ .product-listing-copy p{font-size:14px;line-height:1.75;margin-bottom:18px}
+ .product-listing-photo{min-height:230px;border-left:0;border-top:1px solid #E1E5E4}
+ .product-listing-photo img{height:230px;min-height:230px;max-height:290px;padding:15px}
+}
+@media(max-width:360px){
+ .product-listing-copy{padding:18px 15px 16px}
+ .product-listing-photo,.product-listing-photo img{min-height:205px;height:205px}
+}
