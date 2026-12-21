@@ -7,7 +7,7 @@ export const CONTACT = {
   address: 'No. 3, Alhaja Owoniran Street, Coker, Coker Bus-Stop, Lagos, Nigeria',
   facebook: 'https://www.facebook.com/profile.php?id=61582443601767',
   hours: 'Monday to Saturday, 8:30am to 6:00pm; Sunday: Closed',
-  cacNumber: ''
+  cacNumber: '1174405'
 };
 
 export const categories = [
