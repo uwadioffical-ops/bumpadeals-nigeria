@@ -62,7 +62,7 @@ function header(active='') {
 function footer() {
   return `<footer class="site-footer"><div class="container footer-main">
     <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="/assets/brand/bumpadeals-logo-transparent.svg" alt="Bumpadeals Nigeria Limited logo"></a><p>Reliable solutions for the supply, installation and maintenance of water treatment systems, pumping technologies and industrial equipment around Nigeria.</p><a class="footer-whatsapp" href="${waLink()}" target="_blank" rel="noopener">Talk to our team ${arrow}</a></div>
-    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Gallery</a><a href="index.html#booking-request">Book a site visit</a><a href="index.html#contact-request">Contact form</a><a href="quote.html">Request a quote</a></div>
+    <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="about.html">About us</a><a href="services.html">Services</a><a href="faqs.html">FAQs</a><a href="products.html">Products & solutions</a><a href="installations.html">Image gallery</a><a href="index.html#booking-request">Book a site visit</a><a href="index.html#contact-request">Contact form</a><a href="quote.html">Request a quote</a></div>
     <div class="footer-col"><span class="footer-label">PRODUCTS</span><a href="water-treatment-equipment.html">Treatment equipment</a><a href="water-treatment-chemicals.html">Chemicals & media</a><a href="water-pumps.html">Pumps & controls</a><a href="fob-filter-cartridges.html">F.O.B Filters</a></div>
     <div class="footer-col footer-contact"><span class="footer-label">GET IN TOUCH</span><a href="tel:${CONTACT.phoneHref}">Call: ${CONTACT.phone}</a><a href="https://wa.me/${CONTACT.whatsappHref}" target="_blank" rel="noopener">WhatsApp: ${CONTACT.whatsapp}</a><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook: Bumpadeals Nig</a><p>${CONTACT.address}</p><p class="footer-hours">${CONTACT.hours}</p></div>
   </div><div class="container footer-bottom"><span>© <span data-year></span> Bumpadeals Nigeria Limited · RC ${esc(CONTACT.cacNumber)}</span><span>Water treatment · Pumping · Industrial supply</span><a href="#top">Back to top ↑</a></div></footer>
@@ -79,14 +79,15 @@ function home() {
   const slides = [
     {eyebrow:'ENGINEERED FOR WATER SYSTEMS', title:'Engineering better<br><em>water systems.</em>', copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg', alt:'Bumpadeals water treatment equipment and installation', tag:'TREATMENT SYSTEMS'},
     {eyebrow:'PUMPING & PROCESS CONTROL', title:'Control flow.<br><em>Keep systems moving.</em>', copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.', image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg', alt:'Water pump equipment', tag:'PUMPING SOLUTIONS'},
-    {eyebrow:'FILTRATION MEDIA & COMPONENTS', title:'The right components<br><em>make the difference.</em>', copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.', image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg', alt:'F.O.B string wound sediment filter cartridges', tag:'FILTRATION PRODUCTS'}
+    {eyebrow:'FILTRATION MEDIA & COMPONENTS', title:'The right components<br><em>make the difference.</em>', copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.', image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg', alt:'F.O.B string wound sediment filter cartridges', tag:'FILTRATION PRODUCTS'},
+    {eyebrow:'PROJECTS & INSTALLATIONS', title:'Explore our<br><em>image gallery.</em>', copy:'Browse photographs of water treatment systems, filtration equipment and installation work supplied by Bumpadeals.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg', alt:'Water treatment plant and filtration equipment shown in the Bumpadeals image gallery', tag:'PROJECT IMAGE GALLERY', primaryLabel:'View image gallery', primaryHref:'installations.html'}
   ];
   return `${header('home')}
   <main>
     <section class="hero-home"><div class="hero-grid-lines"></div><div class="container hero-home-inner">
-      <div class="hero-copy" data-reveal><div class="hero-overline"><span class="eyebrow" data-hero-eyebrow>${slides[0].eyebrow}</span><span class="overline-rule"></span><span class="overline-index">01 / 03</span></div>
+      <div class="hero-copy" data-reveal><div class="hero-overline"><span class="eyebrow" data-hero-eyebrow>${slides[0].eyebrow}</span><span class="overline-rule"></span><span class="overline-index">01 / 04</span></div>
         <h1 data-hero-title>${slides[0].title}</h1><p class="hero-lede" data-hero-copy>${slides[0].copy}</p>
-        <div class="hero-actions"><a class="button button-primary" href="products.html">Explore products ${arrow}</a><a class="button button-orange" href="quote.html">Request a quote ${arrow}</a></div>
+        <div class="hero-actions"><a class="button button-primary" data-hero-primary href="products.html">Explore products ${arrow}</a><a class="button button-orange" href="quote.html">Request a quote ${arrow}</a></div>
         <div class="hero-proof"><div><b>01</b><span>Equipment<br>& components</span></div><div><b>02</b><span>Filtration<br>& treatment</span></div><div><b>03</b><span>Supply &<br>installation</span></div></div>
       </div>
       <div class="hero-visual" data-reveal data-reveal-delay="120"><div class="hero-photo-frame"><img data-hero-image src="${slides[0].image}" alt="${slides[0].alt}" loading="eager" fetchpriority="high" decoding="async"><div class="hero-photo-shade"></div><div class="hero-photo-caption"><span class="caption-dot"></span><span data-hero-tag>${slides[0].tag}</span></div><div class="hero-photo-coordinates">BUMPADEALS / NG</div></div><div class="hero-side-note"><span>WATER. PROCESS. PERFORMANCE.</span><span class="vertical-line"></span><span>01—03</span></div><div class="hero-controls"><div class="hero-control-label">FEATURED SOLUTIONS</div><div class="hero-control-buttons">${slides.map((s,i)=>`<button class="hero-tab ${i===0?'selected':''}" data-slide="${i}" aria-label="Show ${s.tag.toLowerCase()} image"><span>0${i+1}</span><i></i></button>`).join('')}</div></div></div>
@@ -270,7 +271,7 @@ function faqsPage() {
 }
 
 function installationsPage() {
-  return `${header('installations')}<main class="inner-page"><div class="inner-hero gallery-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Installations'}])}<span class="eyebrow">PROJECT & EQUIPMENT PHOTOGRAPHY</span><h1>Water treatment<br><em>in the field.</em></h1><p>A gallery of supplied photographs showing water treatment equipment, filtration assemblies, plant components and installation scenes.</p><div class="inner-hero-meta"><span>Original supplied photographs</span><span>Equipment & system views</span></div></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg" alt="Water treatment installation" loading="lazy"></div></div><section class="section gallery-section"><div class="container"><div class="gallery-heading"><div><span class="eyebrow">INSTALLATION GALLERY</span><h2>Equipment and<br><em>site views.</em></h2></div><p>Photographs are displayed as supplied. Specific project locations, client identities and technical performance details are not stated where they were not provided.</p></div><div class="gallery-grid" id="installation-gallery"><div class="gallery-loading">Loading installation photographs…</div></div></div></section>${ctaBand('Planning a water treatment installation?','Share the project location, water source, intended capacity and any available design information.')}</main>${footer()}`;
+  return `${header('installations')}<main class="inner-page"><div class="inner-hero gallery-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'Installations'}])}<span class="eyebrow">PROJECT & EQUIPMENT PHOTOGRAPHY</span><h1>Project image<br><em>gallery.</em></h1><p>A gallery of supplied photographs showing water treatment equipment, filtration assemblies, plant components and installation scenes.</p><div class="inner-hero-meta"><span>Original supplied photographs</span><span>Equipment & system views</span></div></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg" alt="Water treatment installation" loading="lazy"></div></div><section class="section gallery-section"><div class="container"><div class="gallery-heading"><div><span class="eyebrow">INSTALLATION GALLERY</span><h2>Equipment and<br><em>site views.</em></h2></div><p>Photographs are displayed as supplied. Specific project locations, client identities and technical performance details are not stated where they were not provided.</p></div><div class="gallery-grid" id="installation-gallery"><div class="gallery-loading">Loading installation photographs…</div></div></div></section>${ctaBand('Planning a water treatment installation?','Share the project location, water source, intended capacity and any available design information.')}</main>${footer()}`;
 }
 
 function quotePage() {
@@ -438,7 +439,8 @@ if (!reduced && 'IntersectionObserver' in window) {
 const slideData = [
   {eyebrow:'ENGINEERED FOR WATER SYSTEMS',title:'Engineering better<br><em>water systems.</em>',copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg',alt:'Bumpadeals water treatment equipment and installation',tag:'TREATMENT SYSTEMS'},
   {eyebrow:'PUMPING & PROCESS CONTROL',title:'Control flow.<br><em>Keep systems moving.</em>',copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.',image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg',alt:'Water pump equipment',tag:'PUMPING SOLUTIONS'},
-  {eyebrow:'FILTRATION MEDIA & COMPONENTS',title:'The right components<br><em>make the difference.</em>',copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.',image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',alt:'F.O.B string wound sediment filter cartridges',tag:'FILTRATION PRODUCTS'}
+  {eyebrow:'FILTRATION MEDIA & COMPONENTS',title:'The right components<br><em>make the difference.</em>',copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.',image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',alt:'F.O.B string wound sediment filter cartridges',tag:'FILTRATION PRODUCTS'},
+  {eyebrow:'PROJECTS & INSTALLATIONS',title:'Explore our<br><em>image gallery.</em>',copy:'Browse photographs of water treatment systems, filtration equipment and installation work supplied by Bumpadeals.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg',alt:'Water treatment plant and filtration equipment shown in the Bumpadeals image gallery',tag:'PROJECT IMAGE GALLERY',primaryLabel:'View image gallery',primaryHref:'installations.html'}
 ];
 const heroImage=document.querySelector('[data-hero-image]');
 if(heroImage){
@@ -453,7 +455,12 @@ if(heroImage){
       document.querySelector('[data-hero-copy]').textContent=s.copy;
       document.querySelector('[data-hero-eyebrow]').textContent=s.eyebrow;
       document.querySelector('[data-hero-tag]').textContent=s.tag;
-      document.querySelector('.overline-index').textContent=`0${idx+1} / 03`;
+      document.querySelector('.overline-index').textContent=`${String(idx+1).padStart(2,'0')} / ${String(slideData.length).padStart(2,'0')}`;
+      const primaryAction=document.querySelector('[data-hero-primary]');
+      if(primaryAction){
+        primaryAction.href=s.primaryHref || 'products.html';
+        primaryAction.innerHTML=`${s.primaryLabel || 'Explore products'} ${arrow}`;
+      }
       heroImage.classList.remove('image-leaving'); document.querySelector('[data-hero-title]').classList.remove('copy-changing');
     },360);
     tabs.forEach((t,i)=>t.classList.toggle('selected',i===idx));
@@ -462,15 +469,28 @@ if(heroImage){
   if(!reduced){let start=Date.now();setInterval(()=>{if(Date.now()-start>5400){setSlide((active+1)%slideData.length);start=Date.now();}},5800);tabs.forEach(t=>t.addEventListener('click',()=>{start=Date.now();}));}
 }
 
-// Populate the installation gallery from the original supplied photographs.
+// Populate the image gallery from the supplied photographs, with a local fallback.
 const gallery=document.getElementById('installation-gallery');
 if(gallery){
-  fetch('/assets-manifest.json').then(r=>r.json()).then(files=>{
-    const imgs=files.filter(x=>x.startsWith('/assets/water-treatment-plant-installations/')).sort();
-    gallery.innerHTML=imgs.map((src,i)=>`<a class="gallery-item" href="${src}" target="_blank" rel="noopener" data-reveal><img src="${optimized(src,720,78)}" alt="Original Bumpadeals water treatment installation photograph ${i+1}" loading="lazy"><span class="gallery-item-index">${String(i+1).padStart(2,'0')}</span><span class="gallery-item-zoom">↗</span></a>`).join('');
+  const fallbackInstallationImages=[
+    '/assets/water-treatment-plant-installations/IMG-20261117-WA0023.jpg',
+    '/assets/water-treatment-plant-installations/IMG-20261117-WA0025.jpg',
+    '/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg',
+    '/assets/water-treatment-plant-installations/IMG-20261117-WA0038.jpg',
+    '/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg',
+    '/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg'
+  ];
+  const renderInstallationGallery=(files)=>{
+    const manifestImages=Array.isArray(files)?files.filter(x=>typeof x==='string' && x.startsWith('/assets/water-treatment-plant-installations/')).sort():[];
+    const imgs=manifestImages.length?manifestImages:fallbackInstallationImages;
+    gallery.innerHTML=imgs.map((src,i)=>`<a class="gallery-item" href="${src}" target="_blank" rel="noopener" data-reveal><img src="${optimized(src,720,78)}" alt="Bumpadeals water treatment project photograph ${i+1}" loading="lazy" decoding="async"><span class="gallery-item-index">${String(i+1).padStart(2,'0')}</span><span class="gallery-item-zoom">↗</span></a>`).join('');
     if(!reduced && 'IntersectionObserver' in window){const ob=new IntersectionObserver((entries,o)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');o.unobserve(e.target);}}),{threshold:.08});gallery.querySelectorAll('[data-reveal]').forEach(el=>ob.observe(el));}
     else gallery.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('is-visible'));
-  }).catch(()=>gallery.innerHTML='<p class="gallery-loading">The gallery could not be loaded. Please contact us for installation photographs.</p>');
+  };
+  fetch('/assets-manifest.json',{cache:'no-cache'})
+    .then(response=>{if(!response.ok)throw new Error('Image manifest unavailable');return response.json();})
+    .then(renderInstallationGallery)
+    .catch(()=>renderInstallationGallery(fallbackInstallationImages));
 }
 
 
