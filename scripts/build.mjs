@@ -47,14 +47,14 @@ function shell({file,page,category='',title,description}) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/bumpadeals-logo-transparent.svg">
   ${page==='home'?`<link rel="preload" as="image" fetchpriority="high" href="/.netlify/images?url=%2Fassets%2Fwater-treatment-plant-installations%2FIMG-20261117-WA0053.jpg&w=1200&q=76&fm=webp">`:``}
-  <link rel="stylesheet" href="/styles.css?v=bumpa-all-product-photos-location-20261221">
+  <link rel="stylesheet" href="/styles.css?v=bumpa-complete-product-photo-refresh-20261222">
   <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
   <div id="app"><div class="boot-screen"><img src="/assets/brand/bumpadeals-logo.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
   ${hiddenForms}
-  <link rel="modulepreload" href="/main.js?v=bumpa-all-product-photos-location-20261221">
-  <script type="module" src="/main.js?v=bumpa-all-product-photos-location-20261221"></script>
+  <link rel="modulepreload" href="/main.js?v=bumpa-complete-product-photo-refresh-20261222">
+  <script type="module" src="/main.js?v=bumpa-complete-product-photo-refresh-20261222"></script>
 </body>
 </html>`;
 }
