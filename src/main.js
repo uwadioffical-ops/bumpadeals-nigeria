@@ -1,6 +1,10 @@
 import { CONTACT, categories, pages } from './data.js';
 
-const asset = (path) => path || '/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg';
+const CATALOGUE_ASSET_VERSION = '20261222';
+const asset = (path) => {
+  const src = path || '/assets/water-treatment-plant-installations/IMG-20261117-WA0026.jpg';
+  return `${src}${src.includes('?') ? '&' : '?'}v=${CATALOGUE_ASSET_VERSION}`;
+};
 const optimized = (src, width=1200, quality=80) => `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&q=${quality}&fm=webp`;
 const waLink = (text='Hello Bumpadeals, I would like to make an enquiry.') => `https://wa.me/${CONTACT.whatsappHref}?text=${encodeURIComponent(text)}`;
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
