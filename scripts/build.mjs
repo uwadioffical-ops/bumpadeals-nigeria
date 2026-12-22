@@ -1,12 +1,91 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
+import { inflateRawSync } from 'node:zlib';
 import { categories, pages, CONTACT } from '../src/data.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, {recursive:true, force:true});
 fs.mkdirSync(dist, {recursive:true});
 fs.cpSync(path.join(root,'public'), path.join(dist), {recursive:true});
+
+// Extract every embedded product photograph from the ten supplier DOCX catalogues.
+// Exact byte-for-byte duplicates of photographs already in the uploaded product folders
+// are not copied twice; all other embedded images are published under their own category.
+const docxPhotoManifest = Object.create(null);
+const imageExtensions = /\\.(jpg|jpeg|png|webp|gif|bmp|tif|tiff)$/i;
+const docxCategory = (filename) => {
+  const n = filename.toLowerCase();
+  if (n.includes('water treatment chemicals')) return 'chemicals';
+  if (n.includes('water treatment equipment')) return 'equipment';
+  if (n.includes('water pumps')) return 'pumps';
+  if (n.includes('dosing pumps')) return 'dosing';
+  if (n.includes('electrical components')) return 'electrical';
+  if (n.includes('variable frequency drives')) return 'vfds';
+  if (n.includes('soft starters')) return 'soft';
+  if (n.includes('frp sectional')) return 'frp';
+  if (n.includes('industrial air compressors')) return 'compressors';
+  if (n.includes('f.o.b filter')) return 'fob';
+  return null;
+};
+const existingPhotoHashes = new Set();
+function hashExistingPhotos(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir,{withFileTypes:true})) {
+    const abs = path.join(dir,entry.name);
+    if (entry.isDirectory()) hashExistingPhotos(abs);
+    else if (imageExtensions.test(entry.name)) existingPhotoHashes.add(crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex'));
+  }
+}
+hashExistingPhotos(path.join(dist,'assets'));
+function extractDocxMedia(docxPath, category) {
+  const zip = fs.readFileSync(docxPath);
+  const eocdSignature = Buffer.from([0x50,0x4b,0x05,0x06]);
+  const eocd = zip.lastIndexOf(eocdSignature);
+  if (eocd < 0) throw new Error(`Invalid DOCX archive: ${path.basename(docxPath)}`);
+  const entryCount = zip.readUInt16LE(eocd + 10);
+  let offset = zip.readUInt32LE(eocd + 16);
+  for (let i=0; i<entryCount; i++) {
+    if (zip.readUInt32LE(offset) !== 0x02014b50) throw new Error(`Invalid DOCX directory in ${path.basename(docxPath)}`);
+    const method = zip.readUInt16LE(offset + 10);
+    const compressedSize = zip.readUInt32LE(offset + 20);
+    const uncompressedSize = zip.readUInt32LE(offset + 24);
+    const nameLength = zip.readUInt16LE(offset + 28);
+    const extraLength = zip.readUInt16LE(offset + 30);
+    const commentLength = zip.readUInt16LE(offset + 32);
+    const localHeaderOffset = zip.readUInt32LE(offset + 42);
+    const entryName = zip.toString('utf8', offset + 46, offset + 46 + nameLength);
+    offset += 46 + nameLength + extraLength + commentLength;
+    if (!entryName.startsWith('word/media/') || !imageExtensions.test(entryName)) continue;
+    if (zip.readUInt32LE(localHeaderOffset) !== 0x04034b50) throw new Error(`Invalid media header in ${path.basename(docxPath)}`);
+    const localNameLength = zip.readUInt16LE(localHeaderOffset + 26);
+    const localExtraLength = zip.readUInt16LE(localHeaderOffset + 28);
+    const dataStart = localHeaderOffset + 30 + localNameLength + localExtraLength;
+    const compressed = zip.subarray(dataStart, dataStart + compressedSize);
+    const imageData = method === 0 ? Buffer.from(compressed) : method === 8 ? inflateRawSync(compressed) : null;
+    if (!imageData) throw new Error(`Unsupported DOCX image compression method ${method} in ${entryName}`);
+    if (imageData.length !== uncompressedSize) throw new Error(`DOCX image size mismatch in ${entryName}`);
+    const digest = crypto.createHash('sha256').update(imageData).digest('hex');
+    if (existingPhotoHashes.has(digest)) continue;
+    const imageName = path.basename(entryName);
+    const outputDir = path.join(dist,'assets','docx-product-images',category);
+    fs.mkdirSync(outputDir,{recursive:true});
+    fs.writeFileSync(path.join(outputDir,imageName),imageData);
+    const src = `/assets/docx-product-images/${category}/${imageName}`;
+    if (!docxPhotoManifest[category]) docxPhotoManifest[category] = [];
+    docxPhotoManifest[category].push({name:imageName,src});
+  }
+}
+const docsDir = path.join(root,'docs');
+if (fs.existsSync(docsDir)) {
+  for (const filename of fs.readdirSync(docsDir).filter(name=>name.toLowerCase().endsWith('.docx')).sort()) {
+    const category = docxCategory(filename);
+    if (category) extractDocxMedia(path.join(docsDir,filename),category);
+  }
+}
+for (const photos of Object.values(docxPhotoManifest)) photos.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+const extractedDocxPhotoCount = Object.values(docxPhotoManifest).reduce((total,photos)=>total+photos.length,0);
 const allAssets=[];
 function scan(dir, base='') {
   for (const ent of fs.readdirSync(dir,{withFileTypes:true})) {
@@ -53,6 +132,7 @@ function shell({file,page,category='',title,description}) {
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
   <div id="app"><div class="boot-screen"><img src="/assets/brand/bumpadeals-logo.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
   ${hiddenForms}
+  <script>window.BUMPADEALS_DOCX_PHOTOS = ${JSON.stringify(docxPhotoManifest)};</script>
   <link rel="modulepreload" href="/main.js?v=bumpa-complete-product-photo-refresh-20261222">
   <script type="module" src="/main.js?v=bumpa-complete-product-photo-refresh-20261222"></script>
 </body>
@@ -76,5 +156,5 @@ fs.copyFileSync(path.join(root,'src','main.js'),path.join(dist,'main.js'));
 fs.copyFileSync(path.join(root,'src','data.js'),path.join(dist,'data.js'));
 fs.copyFileSync(path.join(root,'src','styles.css'),path.join(dist,'styles.css'));
 fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\n');
-console.log(`Built ${routes.length} HTML pages and ${allAssets.length} original image assets.`);
+console.log(`Built ${routes.length} HTML pages, ${allAssets.length} image assets and ${extractedDocxPhotoCount} unique DOCX-embedded product images.`);
 console.log(`Output: ${dist}`);
