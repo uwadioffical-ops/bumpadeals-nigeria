@@ -983,3 +983,17 @@ body,main{background:var(--page-ash)!important}
 .map-pin-link:hover{color:#fff;background:#650910}
 @media(max-width:900px){.category-extra-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-extra-photo-grid img{height:165px}}
 @media(max-width:560px){.category-extra-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-extra-photo-grid figure{padding:7px}.category-extra-photo-grid img{height:135px}.category-extra-photo-grid figcaption{font-size:8px}.map-pin-link{top:auto;right:12px;bottom:75px;left:12px;justify-content:center;font-size:11px}.map-caption a{font-size:10px}}
+
+
+/* 22 Dec 2026: put real product photographs first on phones, so no product appears as text-only. */
+@media(max-width:700px){
+  .product-listing-card{display:flex;flex-direction:column}
+  .product-listing-gallery{order:0;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-left:0;border-top:0}
+  .product-listing-copy{order:1}
+  .product-listing-gallery img:first-child{height:245px}
+  .product-listing-gallery img{height:145px}
+}
+@media(max-width:360px){
+  .product-listing-gallery img:first-child{height:210px}
+  .product-listing-gallery img{height:125px}
+}
