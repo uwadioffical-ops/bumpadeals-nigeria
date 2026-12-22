@@ -14,7 +14,7 @@ fs.cpSync(path.join(root,'public'), path.join(dist), {recursive:true});
 // Exact byte-for-byte duplicates of photographs already in the uploaded product folders
 // are not copied twice; all other embedded images are published under their own category.
 const docxPhotoManifest = Object.create(null);
-const imageExtensions = /\\.(jpg|jpeg|png|webp|gif|bmp|tif|tiff)$/i;
+const imageExtensions = /\.(jpg|jpeg|png|webp|gif|bmp|tif|tiff)$/i;
 const docxCategory = (filename) => {
   const n = filename.toLowerCase();
   if (n.includes('water treatment chemicals')) return 'chemicals';
