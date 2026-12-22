@@ -338,20 +338,84 @@ const productItemExtraImageMap = {
   }
 };
 
+const productItemDocxImageMap = {
+  chemicals: {
+    0: ['image1.jpeg'],
+    1: ['image3.png','image2.png'],
+    2: ['image4.png','image5.png'],
+    3: ['image7.png','image6.png'],
+    4: ['image2.jpeg','image3.jpeg','image4.jpeg','image5.jpeg','image6.jpeg','image7.jpeg'],
+    5: ['image8.png','image8.jpeg'],
+    6: ['image9.jpeg'],
+    7: ['image9.png'],
+    8: ['image10.png','image11.png'],
+    9: ['image12.png','image13.png'],
+    10: ['image14.png','image15.png']
+  },
+  equipment: {
+    0: ['image1.jpeg'],
+    1: ['image2.jpeg','image3.jpeg'],
+    2: ['image4.jpeg'],
+    3: ['image5.jpeg'],
+    4: ['image2.png','image3.png'],
+    5: ['image4.png','image5.png'],
+    6: ['image6.png','image6.jpeg'],
+    7: ['image7.png','image7.jpeg'],
+    8: ['image8.jpeg','image8.png'],
+    9: ['image9.png'],
+    10: ['image10.png'],
+    11: ['image11.png','image12.png']
+  },
+  pumps: {
+    0: ['image1.png'],
+    1: ['image2.png'],
+    2: ['image3.png','image4.png','image5.png'],
+    3: ['image6.png','image2.jpeg','image7.png'],
+    4: ['image8.png'],
+    5: ['image3.jpeg','image4.jpeg','image5.jpeg'],
+    6: ['image9.png']
+  },
+  dosing: {
+    0: ['image1.png','image2.png','image3.png','image2.jpeg'],
+    1: ['image3.jpeg','image4.jpeg','image5.jpeg','image6.jpeg']
+  },
+  electrical: {
+    0: ['image1.jpeg'],
+    1: ['image2.png'],
+    2: ['image2.jpeg','image3.jpeg'],
+    3: ['image4.jpeg','image5.jpeg'],
+    4: ['image3.png'],
+    5: ['image6.jpeg'],
+    6: ['image4.png','image5.png'],
+    7: ['image6.png'],
+    8: ['image7.jpeg','image8.jpeg','image9.jpeg'],
+    9: ['image10.jpeg','image11.jpeg'],
+    10: ['image12.jpeg']
+  },
+  compressors: {
+    0: ['image1.jpeg','image2.jpeg','image3.jpeg','image4.jpeg']
+  }
+};
+
 function itemPhotos(c,item,index) {
   const primary = item[2] || (productImageMap[c.id] || [])[index] || c.image;
   const extras = (productItemExtraImageMap[c.id] || {})[index] || [];
-  return [primary, ...extras].filter((src,i,arr)=>src && arr.indexOf(src)===i);
+  const docxImages = window.BUMPADEALS_DOCX_PHOTOS?.[c.id] || [];
+  const docxNames = (productItemDocxImageMap[c.id] || {})[index] || [];
+  const docxExtras = docxNames.map(name => docxImages.find(photo => photo.name === name)?.src).filter(Boolean);
+  return [...docxExtras, primary, ...extras].filter((src,i,arr)=>src && arr.indexOf(src)===i);
 }
 
 function categoryExtraPhotoGallery(c) {
   const assigned = new Set(c.items.flatMap((item,i)=>itemPhotos(c,item,i)));
-  const remaining = [...new Set((productCategoryExtraImageMap[c.id] || []).filter(src=>!assigned.has(src)))];
+  const documentPhotos = (window.BUMPADEALS_DOCX_PHOTOS?.[c.id] || []).map(photo=>photo.src);
+  const allPhotos = [...(productCategoryExtraImageMap[c.id] || []), ...documentPhotos];
+  const remaining = [...new Set(allPhotos.filter(src=>!assigned.has(src)))];
   if (!remaining.length) return '';
   return `<section class="section category-extra-photo-section"><div class="container">
-    <div class="section-heading"><div><span class="eyebrow">MORE SUPPLIED PHOTOGRAPHS</span><h2>Additional product<br><em>and stock images.</em></h2></div>
-      <p>These additional photographs are from the original Bumpadeals product folders. They are kept in this category rather than being assigned to a product they may not depict.</p></div>
-    <div class="category-extra-photo-grid">${remaining.map((src,i)=>`<figure><img src="${asset(src)}" alt="${esc(c.title)} — additional supplied photograph ${i+1}" loading="lazy" decoding="async"><figcaption>SUPPLIED PHOTO ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('')}</div>
+    <div class="section-heading"><div><span class="eyebrow">ALL SUPPLIED CATEGORY PHOTOS</span><h2>More product<br><em>and stock images.</em></h2></div>
+      <p>This gallery includes the remaining photographs from the supplied product folders and the original product documents. Where a document does not identify a photograph against one exact product name, the image stays in its correct product category rather than being given an unsupported label.</p></div>
+    <div class="category-extra-photo-grid">${remaining.map((src,i)=>`<figure><img src="${asset(src)}" alt="${esc(c.title)} — supplied category photograph ${i+1}" loading="lazy" decoding="async"><figcaption>SUPPLIED CATEGORY PHOTO ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('')}</div>
   </div></section>`;
 }
 function catalogueItemCards(c) {
