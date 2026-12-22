@@ -116,7 +116,7 @@ function home() {
   </main>${footer()}`;
 }
 function productCard(c,i) {
-  return `<a class="product-tile" href="${productUrl(c)}" data-reveal data-reveal-delay="${(i%3)*70}"><div class="product-tile-image"><img src="${asset(c.image)}" alt="${esc(c.title)}" loading="lazy"><span class="tile-index">0${i+1}</span><span class="tile-arrow">↗</span></div><div class="product-tile-content"><span class="eyebrow">${esc(c.eyebrow)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="card-link">View details <b>→</b></span></div></a>`;
+  return `<a class="product-tile" href="${productUrl(c)}" data-reveal data-reveal-delay="${(i%3)*70}"><div class="product-tile-image"><img src="${optimized(asset(c.image),640,74)}" alt="${esc(c.title)}" loading="lazy"><span class="tile-index">0${i+1}</span><span class="tile-arrow">↗</span></div><div class="product-tile-content"><span class="eyebrow">${esc(c.eyebrow)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="card-link">View details <b>→</b></span></div></a>`;
 }
 
 const productImageMap = {
@@ -415,7 +415,7 @@ function categoryExtraPhotoGallery(c) {
   return `<section class="section category-extra-photo-section"><div class="container">
     <div class="section-heading"><div><span class="eyebrow">ALL SUPPLIED CATEGORY PHOTOS</span><h2>More product<br><em>and stock images.</em></h2></div>
       <p>This gallery includes the remaining photographs from the supplied product folders and the original product documents. Where a document does not identify a photograph against one exact product name, the image stays in its correct product category rather than being given an unsupported label.</p></div>
-    <div class="category-extra-photo-grid">${remaining.map((src,i)=>`<figure><img src="${asset(src)}" alt="${esc(c.title)} — supplied category photograph ${i+1}" loading="lazy" decoding="async"><figcaption>SUPPLIED CATEGORY PHOTO ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('')}</div>
+    <div class="category-extra-photo-grid">${remaining.map((src,i)=>`<figure><img src="${optimized(asset(src),800,72)}" alt="${esc(c.title)} — supplied category photograph ${i+1}" loading="lazy" decoding="async"><figcaption>SUPPLIED CATEGORY PHOTO ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('')}</div>
   </div></section>`;
 }
 function catalogueItemCards(c) {
@@ -427,7 +427,7 @@ function catalogueItemCards(c) {
       <a class="product-listing-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
     </div>
     <div class="product-listing-gallery" aria-label="Product photographs">
-      ${itemPhotos(c,item,i).map((src,n)=>`<img src="${asset(src)}" alt="${esc(item[0])} — supplied product photograph ${n+1}" loading="lazy" decoding="async">`).join('')}
+      ${itemPhotos(c,item,i).map((src,n)=>`<img src="${optimized(asset(src),800,72)}" alt="${esc(item[0])} — supplied product photograph ${n+1}" loading="lazy" decoding="async">`).join('')}
     </div>
   </article>`).join('')}</div>`;
 }
@@ -440,7 +440,7 @@ function productsPage() {
 function productPage(c) {
   const cards = catalogueItemCards(c);
   const chips = c.benefits.map(x=>`<li>${esc(x)}</li>`).join('');
-  return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${asset(c.image)}" alt="${esc(c.title)} — product range at Bumpadeals Nigeria Limited" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
+  return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${optimized(asset(c.image),640,74)}" alt="${esc(c.title)} — product range at Bumpadeals Nigeria Limited" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
   <section class="section product-catalogue-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">PRODUCT CATALOGUE</span><h2>See the products<br><em>in this category.</em></h2></div><p>Each listing includes a product name, description and photograph to help you recognise the item and its packaging before you enquire. Contact us to confirm the current brand, pack size, model and availability.</p></div><div class="product-item-list-wrap">${cards}</div></div></section>
   ${categoryExtraPhotoGallery(c)}
   <section class="section product-details-section"><div class="container"><div class="detail-layout detail-layout-visual"><aside class="detail-aside"><span class="eyebrow">APPLICATIONS & BENEFITS</span><h3>Designed around<br>the requirement.</h3><ul class="check-list">${chips}</ul>${c.note?`<div class="technical-note"><b>Selection note</b><p>${esc(c.note)}</p></div>`:''}<a class="button button-primary button-full" href="quote.html?product=${encodeURIComponent(c.title)}">Ask about this range ${arrow}</a><p class="aside-small">Need a model, size or technical detail confirmed? Send the specification you have and our team can review the enquiry.</p></aside></div></div></section>
