@@ -135,15 +135,15 @@ const productImageMap = {
   ],
   equipment: [
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0138.jpg',
-    '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0139.jpg',
-    '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0144.jpg',
+    null,
+    null,
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0133.jpg',
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0146.jpg',
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0140.jpg',
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0135.jpg',
-    '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0150.jpg',
+    null,
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0148.jpg',
-    '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0142.jpg',
+    null,
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0149.jpg',
     '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0151.jpg'
   ],
@@ -166,10 +166,10 @@ const productImageMap = {
     '/assets/electrical-components-for-control-system/IMG-20261117-WA0122.jpg',
     '/assets/electrical-components-for-control-system/IMG-20261117-WA0131.jpg',
     '/assets/electrical-components-for-control-system/IMG-20261117-WA0128.jpg',
-    '/assets/electrical-components-for-control-system/IMG-20261117-WA0129.jpg',
-    '/assets/electrical-components-for-control-system/IMG-20261117-WA0124.jpg',
     '/assets/electrical-components-for-control-system/IMG-20261117-WA0130.jpg',
-    '/assets/electrical-components-for-control-system/IMG-20261117-WA0129.jpg',
+    '/assets/electrical-components-for-control-system/IMG-20261117-WA0124.jpg',
+    null,
+    null,
     '/assets/electrical-components-for-control-system/IMG-20261117-WA0126.jpg',
     '/assets/electrical-components-for-control-system/IMG-20261117-WA0127.jpg'
   ],
@@ -177,14 +177,14 @@ const productImageMap = {
     '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0074.jpg',
     '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0072.jpg',
     '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0075.jpg',
-    '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0077.jpg',
+    null,
     '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0076.jpg'
   ],
   soft: [
-    '/assets/soft-starters/IMG-20261117-WA0012.jpg',
     '/assets/soft-starters/IMG-20261117-WA0006.jpg',
     '/assets/soft-starters/IMG-20261117-WA0008.jpg',
-    '/assets/soft-starters/IMG-20261117-WA0011.jpg',
+    '/assets/soft-starters/IMG-20261117-WA0005.jpg',
+    '/assets/soft-starters/IMG-20261117-WA0012.jpg',
     '/assets/soft-starters/IMG-20261117-WA0007.jpg'
   ],
   frp: [
@@ -200,8 +200,8 @@ const productImageMap = {
     '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',
     '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0096.jpg',
     '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0155.jpg',
-    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0091.jpg',
-    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0153.jpg'
+    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0153.jpg',
+    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0112.jpg'
   ]
 };
 const productCategoryExtraImageMap = {
@@ -219,8 +219,9 @@ const productCategoryExtraImageMap = {
   "equipment": [
     "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0137.jpg",
     "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0141.jpg",
-    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0143.jpg",
-    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0145.jpg"
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0139.jpg",
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0144.jpg",
+    "/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0150.jpg"
   ],
   "pumps": [
     "/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0013.jpg",
@@ -247,7 +248,8 @@ const productCategoryExtraImageMap = {
   ],
   "vfds": [
     "/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0073.jpg",
-    "/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0078.jpg"
+    "/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0078.jpg",
+    "/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0077.jpg"
   ],
   "soft": [
     "/assets/soft-starters/IMG-20261117-WA0005.jpg",
@@ -290,7 +292,12 @@ const productItemExtraImageMap = {
     10: ['/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0083.jpg']
   },
   equipment: {
+    4: ['/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0142.jpg'],
     5: ['/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0141.jpg'],
+    7: [
+      '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0143.jpg',
+      '/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0145.jpg'
+    ],
     11: ['/assets/water-treatment-equipment-and-parts/IMG-20261117-WA0137.jpg']
   },
   pumps: {
@@ -322,7 +329,11 @@ const productItemExtraImageMap = {
     ]
   },
   electrical: {
-    6: ['/assets/electrical-components-for-control-system/IMG-20261117-WA0123.jpg']
+    6: ['/assets/electrical-components-for-control-system/IMG-20261117-WA0123.jpg'],
+    9: ['/assets/electrical-components-for-control-system/IMG-20261117-WA0129.jpg']
+  },
+  soft: {
+    4: ['/assets/soft-starters/IMG-20261117-WA0011.jpg']
   },
   compressors: {
     0: [
@@ -334,7 +345,7 @@ const productItemExtraImageMap = {
   fob: {
     0: ['/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0094.jpg'],
     1: ['/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0154.jpg'],
-    4: ['/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0112.jpg']
+    2: ['/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0091.jpg']
   }
 };
 
@@ -398,11 +409,12 @@ const productItemDocxImageMap = {
 };
 
 function itemPhotos(c,item,index) {
-  const primary = item[2] || (productImageMap[c.id] || [])[index] || c.image;
   const extras = (productItemExtraImageMap[c.id] || {})[index] || [];
   const docxImages = window.BUMPADEALS_DOCX_PHOTOS?.[c.id] || [];
   const docxNames = (productItemDocxImageMap[c.id] || {})[index] || [];
   const docxExtras = docxNames.map(name => docxImages.find(photo => photo.name === name)?.src).filter(Boolean);
+  const mappedPrimary = (productImageMap[c.id] || [])[index];
+  const primary = item[2] || mappedPrimary || (docxExtras.length ? null : c.image);
   return [...docxExtras, primary, ...extras].filter((src,i,arr)=>src && arr.indexOf(src)===i);
 }
 
