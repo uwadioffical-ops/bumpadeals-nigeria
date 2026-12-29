@@ -526,7 +526,6 @@ function renderFullProductCopy(copy) {
 function catalogueItemCards(c) {
   return `<div class="product-item-list">${c.items.map((item,i)=>`<article class="product-listing-card" data-reveal data-reveal-delay="${(i%2)*55}">
     <div class="product-listing-copy">
-      <span class="product-listing-number">PRODUCT ${String(i+1).padStart(2,'0')}</span>
       <h3>${esc(item[0])}</h3>
       ${c.fullCopy ? renderFullProductCopy(c.fullCopy) : `<p>${esc(item[1])}</p>`}
       <a class="product-listing-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
