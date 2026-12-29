@@ -487,12 +487,48 @@ function categoryExtraPhotoGallery(c) {
     <div class="category-extra-photo-grid">${remaining.map((src,i)=>`<figure><img src="${optimized(asset(src),800,72)}" alt="${esc(c.title)} — supplied category photograph ${i+1}" loading="lazy" decoding="async"><figcaption>SUPPLIED CATEGORY PHOTO ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('')}</div>
   </div></section>`;
 }
+function renderFullProductCopy(copy) {
+  if (!copy) return '';
+  const headingLabels = new Set([
+    'Key Benefits','Available Options','Available Product Range','Applications',
+    'Our Services','Why Choose F.O.B Filters'
+  ]);
+  const lines = String(copy).split(/\r?\n/);
+  const out = [];
+  let list = [];
+  const flushList = () => {
+    if (list.length) {
+      out.push(`<ul class="product-full-copy-list">${list.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`);
+      list = [];
+    }
+  };
+  lines.forEach((raw,index) => {
+    const line = raw.trim();
+    if (!line) { flushList(); return; }
+    if (line.startsWith('- ')) { list.push(line.slice(2)); return; }
+    flushList();
+    if (headingLabels.has(line)) {
+      out.push(`<h4>${esc(line)}</h4>`);
+    } else if (/^(NEED |WHOLESALE & DISTRIBUTOR OPPORTUNITIES|ORDER F\.O\.B FILTER CARTRIDGES TODAY)/.test(line)) {
+      out.push(`<h4 class="product-full-copy-callout">${esc(line)}</h4>`);
+    } else if (index === 0) {
+      out.push(`<p class="product-full-copy-tagline">${esc(line)}</p>`);
+    } else if (/^(Variable Frequency Drives \(VFD\) for Motors & Water Pumps|Soft Starters for Electric Motors & Water Pumps|FRP Sectional Panel Water Storage Tanks|Industrial Air Compressors for Commercial & Industrial Applications|F\.O\.B String Wound Sediment Filter Cartridges|Proudly Manufactured by Bumpadeals Nigeria Limited\.)$/.test(line)) {
+      out.push(`<p class="product-full-copy-subtitle">${esc(line)}</p>`);
+    } else {
+      out.push(`<p>${esc(line)}</p>`);
+    }
+  });
+  flushList();
+  return `<div class="product-full-copy">${out.join('')}</div>`;
+}
+
 function catalogueItemCards(c) {
   return `<div class="product-item-list">${c.items.map((item,i)=>`<article class="product-listing-card" data-reveal data-reveal-delay="${(i%2)*55}">
     <div class="product-listing-copy">
       <span class="product-listing-number">PRODUCT ${String(i+1).padStart(2,'0')}</span>
       <h3>${esc(item[0])}</h3>
-      <p>${esc(item[1])}</p>
+      ${c.fullCopy ? renderFullProductCopy(c.fullCopy) : `<p>${esc(item[1])}</p>`}
       <a class="product-listing-link" href="${waLink(`Hello Bumpadeals, please share availability, packaging and quotation details for: ${item[0]}.`)}" target="_blank" rel="noopener">Enquire about this product <b>↗</b></a>
     </div>
     <div class="product-listing-gallery" aria-label="Product photographs">
