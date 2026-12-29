@@ -997,3 +997,19 @@ body,main{background:var(--page-ash)!important}
   .product-listing-gallery img:first-child{height:210px}
   .product-listing-gallery img{height:125px}
 }
+
+
+/* Full supplier descriptions for single product ranges with size / capacity variations. */
+.product-full-copy{width:100%;max-width:680px;margin:0 0 24px;color:#586168;font-size:14px;line-height:1.78}
+.product-full-copy p{max-width:none;margin:0 0 12px;color:#586168;font-size:14px;line-height:1.78}
+.product-full-copy .product-full-copy-tagline{margin:0 0 14px;color:#850D14;font-size:13px;font-weight:900;letter-spacing:.025em}
+.product-full-copy .product-full-copy-subtitle{margin:0 0 12px;color:#25292B;font-size:14px;font-weight:800}
+.product-full-copy h4{margin:18px 0 8px;color:#272B2D;font-size:13px;font-weight:900;letter-spacing:.035em}
+.product-full-copy .product-full-copy-callout{margin-top:21px;color:#850D14;font-size:13px;letter-spacing:.025em}
+.product-full-copy-list{display:grid;gap:7px;margin:0 0 14px;padding-left:20px}
+.product-full-copy-list li{padding-left:3px;color:#586168;font-size:14px;line-height:1.7}
+.product-full-copy-list li::marker{color:#850D14}
+@media(max-width:700px){
+  .product-full-copy,.product-full-copy p,.product-full-copy-list li{font-size:13px;line-height:1.72}
+  .product-full-copy h4{margin-top:16px}
+}
