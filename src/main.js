@@ -873,3 +873,5 @@ attachEnquiryForm('.contact-form', 'bumpadeals-contact', 'I am sending a contact
 const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 document.querySelectorAll('input[type="date"]').forEach(input => { input.min = localToday; });
 
+
+// Owner catalogue corrections: one listing per product; variants and supplied images stay grouped.
