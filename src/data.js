@@ -59,7 +59,7 @@ export const categories = [
   {
     id:'pumps', slug:'water-pumps', title:'Water Pumps, Pressure Controls & Float Switches', short:'Pumps & controls', eyebrow:'PUMPING SYSTEMS',
     description:'Pumping equipment and automatic controls for water supply, pressure management and tank-level control.',
-    image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg',
+    image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0013.jpg',
     intro:'Pumping equipment and automatic control devices for moving water, improving pressure and managing water levels in residential, commercial, agricultural and industrial systems.',
     items:[
       ['Surface Water Pumps','For transferring water from storage tanks, shallow sources and reservoirs.'],
@@ -111,13 +111,28 @@ export const categories = [
     description:'Motor speed and torque control for pumps and industrial machinery.',
     image:'/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0072.jpg',
     intro:'Variable Frequency Drives regulate motor speed by adjusting the frequency and voltage supplied to an electric motor. This allows equipment to operate according to demand rather than continuously running at full speed.',
-    items:[
-      ['Energy Efficiency','Can reduce electricity use in suitable variable-speed applications, particularly pumps and fans.'],
-      ['Precise Speed Control','Allows motor speed to be adjusted to match operating requirements.'],
-      ['Smooth Starting & Stopping','Can reduce mechanical shock, pressure surges and stress on connected equipment.'],
-      ['Motor Protection','Provides protective functions against overloads and selected electrical faults, depending on model.'],
-      ['Automatic Operation','Can integrate with pressure sensors, float switches and automation systems.']
-    ],
+    items:[['Variable Frequency Drives (VFDs)','']],
+    fullCopy:`Smart Motor Control. Energy Efficiency. Reliable Performance.
+
+Variable Frequency Drives (VFD) for Motors & Water Pumps
+
+At Bumpadeals Nigeria Limited, we supply reliable Variable Frequency Drives (VFDs) designed to control the speed, torque, and operation of electric motors for improved efficiency and performance.
+VFDs regulate motor speed by adjusting the frequency and voltage supplied to the motor, allowing equipment to operate according to actual demand rather than running continuously at full speed.
+
+Key Benefits
+- Energy Efficiency: Reduces electricity consumption in suitable variable-speed applications, especially pumps and fans.
+- Precise Speed Control: Allows smooth adjustment of motor speed to match operating requirements.
+- Smooth Starting & Stopping: Minimises mechanical shock, pressure surges, and stress on connected equipment.
+- Motor Protection: Provides protective functions against overloads and selected electrical faults, depending on the model.
+- Automatic Operation: Supports integration with pressure sensors, float switches, and automation systems for intelligent equipment control.
+
+Applications
+Ideal for water treatment plants, borehole pumps, booster pumping systems, industrial motors, conveyors, mixers, compressors, and other variable-speed machinery.
+
+NEED A VFD FOR YOUR MOTOR OR PUMP?
+Whether you want to reduce energy consumption, maintain constant water pressure, automate motor operations, or upgrade an existing control system, Bumpadeals Nigeria Limited can help you select a suitable VFD based on your motor specifications and application.
+Contact us for product specifications, available capacities, technical guidance, and competitive quotations.
+Bumpadeals Nigeria Limited — Smarter Motor Control. Better Energy Efficiency.`,
     benefits:['Borehole and booster pumping','Water treatment and industrial motors','Conveyors, mixers and compressors'],
     meta:'Variable frequency drives for water pumps, industrial motors and automation systems in Nigeria.'
   },
@@ -126,13 +141,34 @@ export const categories = [
     description:'Controlled motor starting and stopping to reduce electrical and mechanical stress.',
     image:'/assets/soft-starters/IMG-20261117-WA0012.jpg',
     intro:'Motor soft starters gradually increase voltage during startup to reduce starting current and minimise mechanical shock on pumps, motors and connected equipment.',
-    items:[
-      ['1 kW — Single Phase','Listed in the supplied product information.'],
-      ['2 kW — Single Phase','Listed in the supplied product information.'],
-      ['4 kW — Three Phase','Listed in the supplied product information.'],
-      ['7 kW — Three Phase','Listed in the supplied product information.'],
-      ['Heat Sink & Cooling Fan','Cooling components identified in the supplied product information.']
-    ],
+    items:[['Soft Starters','']],
+    fullCopy:`Smooth Motor Starting. Reduced Electrical Stress. Improved Equipment Protection.
+
+Soft Starters for Electric Motors & Water Pumps
+
+At Bumpadeals Nigeria Limited, we supply reliable motor soft starters designed to provide smooth, controlled starting and stopping of electric motors, helping reduce mechanical stress and sudden electrical current surges.
+Soft starters gradually increase the voltage supplied to a motor during startup, reducing starting current and minimizing mechanical shock on connected equipment.
+
+Available Options
+- 1kW Single Phase
+- 2kW Single Phase
+- 4kW 3-phase
+- 7kW 3-phase
+- Heat Sink and Cooling Fan
+
+Key Benefits
+- Smooth Motor Starting: Reduces sudden mechanical stress on pumps, motors, and connected equipment.
+- Reduced Starting Current: Helps minimise electrical disturbances during motor startup.
+- Equipment Protection: Reduces wear on motor-driven mechanical components.
+- Controlled Stopping: Supports gradual motor shutdown on models equipped with soft-stop functionality.
+- Improved System Reliability: Helps reduce startup-related stress and maintenance requirements.
+
+Applications
+Ideal for water pumps, borehole pumping systems, water treatment plants, compressors, conveyors, and industrial machinery.
+
+NEED A SOFT STARTER FOR YOUR MOTOR OR PUMP?
+Whether you are installing a new motor control system or upgrading an existing installation, Bumpadeals Nigeria Limited can help you select a suitable soft starter based on your motor specifications and operating requirements.
+Bumpadeals Nigeria Limited — Reliable Motor Control & Protection Solutions.`,
     benefits:['Smooth motor starting','Reduced starting current','Reduced startup-related mechanical stress','Applications include pumps, treatment plants, compressors and conveyors'],
     note:'Confirm motor rating, phase, supply and operating requirements before selecting a soft starter. Soft-stop functionality depends on the model.',
     meta:'Electric motor soft starters for water pumps, compressors and industrial machinery in Nigeria.'
@@ -142,14 +178,33 @@ export const categories = [
     description:'Modular fiberglass-reinforced plastic water storage tanks with supply and installation support.',
     image:'/assets/frp-sectional-panel-tank/IMG-20261117-WA0107.jpg',
     intro:'Fiberglass Reinforced Plastic (FRP) sectional panel tanks provide modular water storage for residential estates, hotels, hospitals, schools, commercial buildings and industrial facilities.',
-    items:[
-      ['Corrosion Resistance','Fiberglass construction does not rust and offers resistance to suitable environmental conditions.'],
-      ['Modular Design','Interlocking panels allow tank dimensions and capacity to be configured for a project.'],
-      ['Durable Construction','Strong, lightweight panels designed for long-term performance.'],
-      ['Hygienic Water Storage','Smooth, non-rusting internal surfaces support cleaner storage when properly maintained.'],
-      ['Installation Support','Prefabricated panels simplify transportation and on-site assembly.'],
-      ['Maintenance & Repair','Supply, capacity selection, installation, maintenance and repair services are described in the supplied company information.']
-    ],
+    items:[['FRP Sectional Panel Water Tanks','']],
+    fullCopy:`Durable Water Storage. Corrosion Resistance. Long-Lasting Performance.
+
+FRP Sectional Panel Water Storage Tanks
+
+At Bumpadeals Nigeria Limited, we supply and install high-quality Fiberglass Reinforced Plastic (FRP) Sectional Panel Tanks designed for safe, durable, and efficient water storage.
+Our modular water tanks offer a practical alternative to conventional steel and concrete tanks, providing flexible storage capacities for residential estates, hotels, hospitals, schools, commercial buildings, and industrial facilities.
+
+Key Benefits
+- Corrosion Resistant: Fiberglass construction eliminates rusting and offers excellent resistance to suitable environmental conditions.
+- Modular Design: Interlocking panels allow flexible tank sizes and capacities to meet specific storage requirements.
+- Durable Construction: Strong, lightweight panels designed for reliable, long-term performance.
+- Hygienic Water Storage: Smooth, non-rusting internal surfaces support cleaner water storage and easier maintenance when properly maintained.
+- Easy Installation: Prefabricated panels simplify transportation, on-site assembly, and installation.
+- Low Maintenance: Designed to minimise corrosion-related maintenance and repair costs.
+- Versatile Applications: Suitable for ground-level, elevated, and indoor installations, subject to appropriate structural support.
+
+Applications
+Ideal for residential estates, apartment complexes, hotels, hospitals, schools, factories, commercial buildings, and centralized water supply systems.
+
+Our Services
+We provide FRP sectional panel tank supply, capacity selection, professional installation, maintenance, and repair services tailored to your water storage requirements.
+
+NEED A RELIABLE WATER STORAGE SOLUTION?
+Whether you are installing a new water storage system or replacing an existing steel or concrete tank, Bumpadeals Nigeria Limited offers durable FRP sectional panel tanks designed to meet your project's requirements.
+Contact us for available tank sizes, storage capacities, technical specifications, installation services, and competitive quotations.
+Bumpadeals Nigeria Limited — Reliable Water Storage. Built for Long-Term Performance.`,
     benefits:['Residential estates and apartment complexes','Hotels, hospitals and schools','Factories and centralised water supply systems'],
     note:'Tank sizing and installation must account for required storage volume, structural support and site conditions. Request a project-specific assessment.',
     meta:'FRP sectional panel water tanks supply, installation, maintenance and repair in Nigeria.'
@@ -159,9 +214,36 @@ export const categories = [
     description:'Industrial air compressor options for plant and workshop applications.',
     image:'/assets/industrial-air-compressor/IMG-20261117-WA0136.jpg',
     intro:'Bumpadeals supplies industrial air compressors for industrial and operational applications. Confirm the required air demand and operating conditions with the team so an appropriate unit can be identified.',
-    items:[
-      ['Industrial Air Compressors','Discuss the application, required air delivery, pressure, duty cycle and installation environment with Bumpadeals before selection.']
-    ],
+    items:[['Industrial Air Compressors','']],
+    fullCopy:`Powerful Performance. Reliable Air Supply. Built for Industrial Applications.
+
+Industrial Air Compressors for Commercial & Industrial Applications
+
+At Bumpadeals Nigeria Limited, we supply reliable industrial air compressors designed to deliver consistent compressed air for workshops, manufacturing facilities, engineering operations, and industrial applications across Nigeria.
+Our air compressors are available in different motor capacities, tank sizes, and pressure ratings to meet various operational requirements.
+
+Key Benefits
+- Powerful Performance: Delivers compressed air for pneumatic tools, machinery, and industrial equipment.
+- Durable Construction: Designed for demanding working environments and regular operation.
+- Efficient Air Storage: Equipped with air receiver tanks to maintain compressed air reserves and support stable operation.
+- Automatic Pressure Control: Starts and stops the compressor automatically to maintain the required tank pressure.
+- Equipment Protection: Incorporates pressure safety devices and motor protection features, depending on the model.
+- Versatile Applications: Suitable for workshops, factories, construction sites, and engineering facilities.
+
+Available Options
+- 2HP Air Compressors — 24L Tank Capacity
+- 2HP Air Compressors — 50L Tank Capacity
+- 2HP Air Compressors — 100L Tank Capacity
+- 3HP Air Compressors — 150L Tank Capacity
+- Other specifications and capacities subject to availability.
+
+Applications
+Ideal for automotive workshops, tyre inflation, spray painting, pneumatic tools, fabrication workshops, manufacturing equipment, and industrial maintenance operations.
+
+NEED A RELIABLE INDUSTRIAL AIR COMPRESSOR?
+Whether you are setting up a new workshop, expanding your production facility, or replacing an existing compressor, Bumpadeals Nigeria Limited can help you select a suitable air compressor for your operational needs.
+Contact us for available models, technical specifications, bulk purchases, and competitive quotations.
+Bumpadeals Nigeria Limited — Reliable Equipment. Powerful Industrial Solutions.`,
     benefits:['Industrial and workshop use','Application-led equipment selection','Product details and quotations on request'],
     note:'Specific compressor capacities, pressure ratings and technical specifications were not supplied in the available product information. Ask for the current model details before ordering.',
     meta:'Industrial air compressors and equipment supply in Nigeria. Contact Bumpadeals for model details and quotations.'
@@ -171,13 +253,39 @@ export const categories = [
     description:'Locally manufactured polypropylene string-wound sediment filter cartridges.',
     image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',
     intro:'F.O.B FILTERS is a Bumpadeals Nigeria Limited product range of polypropylene string-wound sediment filter cartridges for residential, commercial and industrial filtration applications.',
-    items:[
-      ['100% Polypropylene Yarn','Designed to capture sand, rust, dirt, silt and suspended particles in compatible filtration systems.'],
-      ['0.5, 1 and 5 Micron','Micron ratings listed in the supplied product information.'],
-      ['10-inch and 20-inch Standard','Standard string-wound cartridges in the sizes and micron ratings listed above.'],
-      ['Jumbo 10-inch and 20-inch','Jumbo string-wound cartridge options.'],
-      ['Wholesale & Distributor Enquiries','Bulk purchase orders, wholesale partnerships and distributor enquiries are welcome.']
-    ],
+    items:[['F.O.B String Wound Sediment Filter Cartridges','']],
+    fullCopy:`Pure Water. Better Life.
+
+F.O.B String Wound Sediment Filter Cartridges
+Proudly Manufactured by Bumpadeals Nigeria Limited.
+
+Introducing F.O.B FILTERS, our premium range of polypropylene string wound sediment filter cartridges, designed for effective water filtration in residential, commercial, and industrial applications.
+Manufactured using 100% polypropylene yarn, F.O.B Filter Cartridges are designed to trap sand, rust, dirt, silt, and suspended particles, helping deliver cleaner water while protecting pumps, membranes, and other water treatment equipment.
+
+Why Choose F.O.B Filters?
+- Effective Sediment Removal: Captures suspended particles, rust, sand, and other impurities.
+- 100% Polypropylene Material: Durable, chemical-resistant filtration material suitable for compatible water treatment applications.
+- Multiple Micron Ratings: Available in 0.5, 1, and 5 microns to meet different filtration requirements.
+- Multiple Sizes: Available in 10-inch and 20-inch standard cartridges, including Jumbo options.
+- Reliable Filtration Performance: Designed for consistent sediment filtration and equipment protection.
+- Affordable Quality: Locally manufactured to provide dependable filtration solutions at competitive prices.
+
+Available Product Range
+- Standard String Wound Cartridges: 10-inch — 0.5, 1 & 5 Micron; 20-inch — 0.5, 1 & 5 Micron.
+- Jumbo String Wound Cartridges: 10-inch Jumbo; 20-inch Jumbo.
+
+Applications
+Ideal for borehole water treatment, domestic filtration systems, residential estates, commercial water treatment plants, industrial filtration, and reverse osmosis pretreatment.
+
+WHOLESALE & DISTRIBUTOR OPPORTUNITIES — PARTNER WITH F.O.B FILTERS
+Are you a water treatment equipment dealer, filtration contractor, distributor, or wholesale supplier?
+We welcome bulk purchase orders, wholesale partnerships, and distributor enquiries from businesses across Nigeria.
+Partner with us for locally manufactured filter cartridges, competitive bulk pricing, and dependable supply arrangements.
+
+ORDER F.O.B FILTER CARTRIDGES TODAY
+Whether you need replacement cartridges for your home, regular supplies for water treatment projects, or wholesale quantities for resale, F.O.B FILTERS has a filtration solution for your needs.
+F.O.B FILTERS — Pure Water. Better Life.
+A Product of Bumpadeals Nigeria Limited.`,
     benefits:['Borehole water treatment','Domestic and commercial filtration','Industrial filtration and RO pretreatment','Wholesale and distributor enquiries'],
     fob:true,
     meta:'F.O.B polypropylene string wound filter cartridges manufactured in Nigeria. 0.5, 1 and 5 micron; 10-inch, 20-inch and Jumbo sizes.'
