@@ -82,7 +82,8 @@ function breadcrumbs(items) { return `<div class="breadcrumbs"><a href="index.ht
 function home() {
   const slides = [
     {eyebrow:'ENGINEERED FOR WATER SYSTEMS', title:'Engineering better<br><em>water systems.</em>', copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg', alt:'Bumpadeals water treatment equipment and installation', tag:'TREATMENT SYSTEMS'},
-    {eyebrow:'PUMPING & PROCESS CONTROL', title:'Control flow.<br><em>Keep systems moving.</em>', copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.', image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg', alt:'Water pump equipment', tag:'PUMPING SOLUTIONS'},
+    {eyebrow:'PUMPING & PROCESS CONTROL', title:'Control flow.<br><em>Keep systems moving.</em>', copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.', image:categoryMainImage(categories.find(c=>c.id==='pumps')), alt:'Bumpadeals water pump for pressure-control systems', tag:'PUMPING SOLUTIONS'},
+    {eyebrow:'ELECTRICAL CONTROL & PROTECTION', title:'Built for dependable<br><em>system control.</em>', copy:'Electrical panels and industrial control components for pumping, water treatment and automation systems.', image:categoryMainImage(categories.find(c=>c.id==='electrical')), alt:'Assembled electrical control panel supplied by Bumpadeals', tag:'ELECTRICAL CONTROL PANELS'},
     {eyebrow:'FILTRATION MEDIA & COMPONENTS', title:'The right components<br><em>make the difference.</em>', copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.', image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg', alt:'F.O.B string wound sediment filter cartridges', tag:'FILTRATION PRODUCTS'},
     {eyebrow:'PROJECTS & INSTALLATIONS', title:'Explore our<br><em>image gallery.</em>', copy:'Browse photographs of water treatment systems, filtration equipment and installation work supplied by Bumpadeals.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg', alt:'Water treatment plant and filtration equipment shown in the Bumpadeals image gallery', tag:'PROJECT IMAGE GALLERY', primaryLabel:'View image gallery', primaryHref:'installations.html'},
     {eyebrow:'CORPORATE AFFAIRS COMMISSION', title:'A CAC registered<br><em>Nigerian company.</em>', copy:'Bumpadeals Nigeria Limited is registered with the Corporate Affairs Commission. Registration number: RC 1174405.', image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg', alt:'Bumpadeals water treatment equipment representing its registered Nigerian business', tag:'CAC REGISTERED · RC 1174405', primaryLabel:'About Bumpadeals', primaryHref:'about.html'}
@@ -115,8 +116,21 @@ function home() {
     ${ctaBand('Need a product or project quotation?','Tell us what you are looking for and share any quantity or application details you have.','Request a quotation')}
   </main>${footer()}`;
 }
+function categoryMainImage(c) {
+  const docs = window.BUMPADEALS_DOCX_PHOTOS || {};
+  if (c.id === 'pumps') {
+    return docs.pumps?.find(photo => photo.name === 'image1.png')?.src
+      || '/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0013.jpg';
+  }
+  if (c.id === 'electrical') {
+    return docs.electrical?.find(photo => photo.name === 'image12.jpeg')?.src
+      || '/assets/electrical-components-for-control-system/IMG-20261117-WA0127.jpg';
+  }
+  return c.image;
+}
+
 function productCard(c,i) {
-  return `<a class="product-tile" href="${productUrl(c)}" data-reveal data-reveal-delay="${(i%3)*70}"><div class="product-tile-image"><img src="${optimized(asset(c.image),640,74)}" alt="${esc(c.title)}" loading="lazy"><span class="tile-index">0${i+1}</span><span class="tile-arrow">↗</span></div><div class="product-tile-content"><span class="eyebrow">${esc(c.eyebrow)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="card-link">View details <b>→</b></span></div></a>`;
+  return `<a class="product-tile" href="${productUrl(c)}" data-reveal data-reveal-delay="${(i%3)*70}"><div class="product-tile-image"><img src="${optimized(asset(categoryMainImage(c)),640,74)}" alt="${esc(c.title)}" loading="lazy"><span class="tile-index">0${i+1}</span><span class="tile-arrow">↗</span></div><div class="product-tile-content"><span class="eyebrow">${esc(c.eyebrow)}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="card-link">View details <b>→</b></span></div></a>`;
 }
 
 const productImageMap = {
@@ -428,12 +442,12 @@ const productItemDocxImageMap = {
     0: ['image1.jpeg'],
     1: ['image2.png'],
     2: ['image2.jpeg','image3.jpeg'],
-    3: ['image4.jpeg','image5.jpeg'],
+    3: ['image4.jpeg','image5.jpeg','image8.jpeg'],
     4: ['image3.png'],
     5: ['image6.jpeg'],
     6: ['image4.png','image5.png'],
     7: ['image6.png'],
-    8: ['image7.jpeg','image8.jpeg','image9.jpeg'],
+    8: ['image7.jpeg','image9.jpeg'],
     9: ['image10.jpeg','image11.jpeg'],
     10: ['image12.jpeg']
   },
@@ -495,11 +509,11 @@ function productsPage() {
 function productPage(c) {
   const cards = catalogueItemCards(c);
   const chips = c.benefits.map(x=>`<li>${esc(x)}</li>`).join('');
-  return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${optimized(asset(c.image),640,74)}" alt="${esc(c.title)} — product range at Bumpadeals Nigeria Limited" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
-  <section class="section product-catalogue-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">PRODUCT CATALOGUE</span><h2>See the products<br><em>in this category.</em></h2></div><p>Each listing includes a product name, description and photograph to help you recognise the item and its packaging before you enquire. Contact us to confirm the current brand, pack size, model and availability.</p></div><div class="product-item-list-wrap">${cards}</div></div></section>
+  return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${optimized(asset(categoryMainImage(c)),640,74)}" alt="${esc(c.title)} — product range at Bumpadeals Nigeria Limited" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
+  <section class="section product-catalogue-section"><div class="container"><div class="product-item-list-wrap">${cards}</div></div></section>
   ${categoryExtraPhotoGallery(c)}
   <section class="section product-details-section"><div class="container"><div class="detail-layout detail-layout-visual"><aside class="detail-aside"><span class="eyebrow">APPLICATIONS & BENEFITS</span><h3>Designed around<br>the requirement.</h3><ul class="check-list">${chips}</ul>${c.note?`<div class="technical-note"><b>Selection note</b><p>${esc(c.note)}</p></div>`:''}<a class="button button-primary button-full" href="quote.html?product=${encodeURIComponent(c.title)}">Ask about this range ${arrow}</a><p class="aside-small">Need a model, size or technical detail confirmed? Send the specification you have and our team can review the enquiry.</p></aside></div></div></section>
-  ${c.fob?`<section class="fob-spec-section"><div class="container fob-spec-layout"><div><span class="eyebrow light-eyebrow">F.O.B FILTER CARTRIDGE RANGE</span><h2>One product family.<br><em>Multiple filtration needs.</em></h2><p>F.O.B standard and Jumbo string-wound cartridges are listed in the supplied product information in the following formats.</p></div><div class="micron-grid"><div><b>0.5</b><span>MICRON</span></div><div><b>1</b><span>MICRON</span></div><div><b>5</b><span>MICRON</span></div><div class="micron-size"><b>10″ / 20″</b><span>STANDARD & JUMBO</span></div></div></div></section>`:''}
+
   <section class="related-section section"><div class="container"><div class="section-heading compact-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>Related product<br><em>categories.</em></h2></div><a href="products.html" class="text-link">All products ${arrow}</a></div><div class="related-grid">${categories.filter(x=>x.id!==c.id).slice(0,3).map(productCard).join('')}</div></div></section>
   ${ctaBand('Need help specifying this equipment?','Share your application, quantities and any available model information.','Request a quotation')}</main>${footer()}`;
 }
@@ -712,7 +726,8 @@ if (!reduced && 'IntersectionObserver' in window) {
 // Cinematic home hero: original photographs transition between authored content states.
 const slideData = [
   {eyebrow:'ENGINEERED FOR WATER SYSTEMS',title:'Engineering better<br><em>water systems.</em>',copy:'Water treatment equipment, filtration products and industrial components for the systems people rely on.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg',alt:'Bumpadeals water treatment equipment and installation',tag:'TREATMENT SYSTEMS'},
-  {eyebrow:'PUMPING & PROCESS CONTROL',title:'Control flow.<br><em>Keep systems moving.</em>',copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.',image:'/assets/water-pumps,-pressure-control-and-float-switch/IMG-20261117-WA0022.jpg',alt:'Water pump equipment',tag:'PUMPING SOLUTIONS'},
+  {eyebrow:'PUMPING & PROCESS CONTROL',title:'Control flow.<br><em>Keep systems moving.</em>',copy:'Pumps, pressure controls and motor-control equipment for dependable water movement and process operation.',image:categoryMainImage(categories.find(c=>c.id==='pumps')),alt:'Bumpadeals water pump for pressure-control systems',tag:'PUMPING SOLUTIONS'},
+  {eyebrow:'ELECTRICAL CONTROL & PROTECTION',title:'Built for dependable<br><em>system control.</em>',copy:'Electrical panels and industrial control components for pumping, water treatment and automation systems.',image:categoryMainImage(categories.find(c=>c.id==='electrical')),alt:'Assembled electrical control panel supplied by Bumpadeals',tag:'ELECTRICAL CONTROL PANELS'},
   {eyebrow:'FILTRATION MEDIA & COMPONENTS',title:'The right components<br><em>make the difference.</em>',copy:'Explore filtration media, filter cartridges and replacement components for water treatment applications.',image:'/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',alt:'F.O.B string wound sediment filter cartridges',tag:'FILTRATION PRODUCTS'},
   {eyebrow:'PROJECTS & INSTALLATIONS',title:'Explore our<br><em>image gallery.</em>',copy:'Browse photographs of water treatment systems, filtration equipment and installation work supplied by Bumpadeals.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0042.jpg',alt:'Water treatment plant and filtration equipment shown in the Bumpadeals image gallery',tag:'PROJECT IMAGE GALLERY',primaryLabel:'View image gallery',primaryHref:'installations.html'},
   {eyebrow:'CORPORATE AFFAIRS COMMISSION',title:'A CAC registered<br><em>Nigerian company.</em>',copy:'Bumpadeals Nigeria Limited is registered with the Corporate Affairs Commission. Registration number: RC 1174405.',image:'/assets/water-treatment-plant-installations/IMG-20261117-WA0053.jpg',alt:'Bumpadeals water treatment equipment representing its registered Nigerian business',tag:'CAC REGISTERED · RC 1174405',primaryLabel:'About Bumpadeals',primaryHref:'about.html'}
