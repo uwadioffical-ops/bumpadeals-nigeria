@@ -204,6 +204,40 @@ const productImageMap = {
     '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0112.jpg'
   ]
 };
+const singleProductPhotoMap = {
+  vfds: [
+    '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0072.jpg','/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0073.jpg',
+    '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0074.jpg','/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0075.jpg',
+    '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0076.jpg','/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0077.jpg',
+    '/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0078.jpg'
+  ],
+  soft: [
+    '/assets/soft-starters/IMG-20261117-WA0005.jpg','/assets/soft-starters/IMG-20261117-WA0006.jpg',
+    '/assets/soft-starters/IMG-20261117-WA0007.jpg','/assets/soft-starters/IMG-20261117-WA0008.jpg',
+    '/assets/soft-starters/IMG-20261117-WA0009.jpg','/assets/soft-starters/IMG-20261117-WA0010.jpg',
+    '/assets/soft-starters/IMG-20261117-WA0011.jpg','/assets/soft-starters/IMG-20261117-WA0012.jpg'
+  ],
+  frp: [
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0098.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0099.jpg',
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0101.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0103.jpg',
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0105.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0106.jpg',
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0107.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0109.jpg',
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0111.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0114.jpg',
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0115.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0116.jpg',
+    '/assets/frp-sectional-panel-tank/IMG-20261117-WA0120.jpg','/assets/frp-sectional-panel-tank/IMG-20261117-WA0121.jpg'
+  ],
+  compressors: [
+    '/assets/industrial-air-compressor/IMG-20261117-WA0134.jpg','/assets/industrial-air-compressor/IMG-20261117-WA0136.jpg',
+    '/assets/industrial-air-compressor/IMG-20261117-WA0147.jpg','/assets/industrial-air-compressor/IMG-20261117-WA0152.jpg'
+  ],
+  fob: [
+    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0091.jpg','/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0094.jpg',
+    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0096.jpg','/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0110.jpg',
+    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0112.jpg','/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0153.jpg',
+    '/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0154.jpg','/assets/f.o.b-water-filter-cartridges/IMG-20261117-WA0155.jpg'
+  ]
+};
+
 const productCategoryExtraImageMap = {
   "chemicals": [
     "/assets/chemicals-and-media-for-water-treatment-plant/IMG-20261117-WA0080.jpg",
@@ -413,6 +447,15 @@ function itemPhotos(c,item,index) {
   const docxImages = window.BUMPADEALS_DOCX_PHOTOS?.[c.id] || [];
   const docxNames = (productItemDocxImageMap[c.id] || {})[index] || [];
   const docxExtras = docxNames.map(name => docxImages.find(photo => photo.name === name)?.src).filter(Boolean);
+
+  // Size / capacity variants of one product stay together in one listing.
+  if (singleProductPhotoMap[c.id]) {
+    const mapped = productImageMap[c.id] || [];
+    const categoryExtras = productCategoryExtraImageMap[c.id] || [];
+    return [...mapped, ...singleProductPhotoMap[c.id], ...docxImages.map(photo => photo.src), ...categoryExtras]
+      .filter((src,i,arr)=>src && arr.indexOf(src)===i);
+  }
+
   const mappedPrimary = (productImageMap[c.id] || [])[index];
   const primary = item[2] || mappedPrimary || (docxExtras.length ? null : c.image);
   return [...docxExtras, primary, ...extras].filter((src,i,arr)=>src && arr.indexOf(src)===i);
