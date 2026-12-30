@@ -107,14 +107,14 @@ export const categories = [
     meta:'Electrical control panel components, contactors, overload relays, breakers, voltage monitors and control panels in Nigeria.'
   },
   {
-    id:'vfds', slug:'variable-frequency-drives', title:'Variable Frequency Drives (VFDs)', short:'Variable frequency drives', eyebrow:'MOTOR SPEED CONTROL',
+    id:'vfds', slug:'variable-frequency-drives', title:'Variable Frequency Drives (VFDs)', seoTitle:'Variable Frequency Drives (VFD) for Water Pumps & Industrial Motors in Nigeria', short:'Variable frequency drives', eyebrow:'MOTOR SPEED CONTROL',
     description:'Motor speed and torque control for pumps and industrial machinery.',
     image:'/assets/variable-frequency-drive-(vfd)/IMG-20261117-WA0072.jpg',
     intro:'Variable Frequency Drives regulate motor speed by adjusting the frequency and voltage supplied to an electric motor. This allows equipment to operate according to demand rather than continuously running at full speed.',
     items:[['Variable Frequency Drives (VFDs)','']],
     fullCopy:`Smart Motor Control. Energy Efficiency. Reliable Performance.
 
-Variable Frequency Drives (VFD) for Motors & Water Pumps
+Variable Frequency Drives (VFDs) for Water Pumps & Industrial Motors
 
 At Bumpadeals Nigeria Limited, we supply reliable Variable Frequency Drives (VFDs) designed to control the speed, torque, and operation of electric motors for improved efficiency and performance.
 VFDs regulate motor speed by adjusting the frequency and voltage supplied to the motor, allowing equipment to operate according to actual demand rather than running continuously at full speed.
@@ -131,10 +131,11 @@ Ideal for water treatment plants, borehole pumps, booster pumping systems, indus
 
 NEED A VFD FOR YOUR MOTOR OR PUMP?
 Whether you want to reduce energy consumption, maintain constant water pressure, automate motor operations, or upgrade an existing control system, Bumpadeals Nigeria Limited can help you select a suitable VFD based on your motor specifications and application.
-Contact us for product specifications, available capacities, technical guidance, and competitive quotations.
-Bumpadeals Nigeria Limited — Smarter Motor Control. Better Energy Efficiency.`,
+
+Available from 0.75kW - 630kW.`,
+    closingLine:'Bumpadeals Nigeria Limited — Smarter Motor Control. Better Energy Efficiency.',
     benefits:['Borehole and booster pumping','Water treatment and industrial motors','Conveyors, mixers and compressors'],
-    meta:'Variable frequency drives for water pumps, industrial motors and automation systems in Nigeria.'
+    meta:'Buy Variable Frequency Drives (VFDs) for water pumps, industrial motors, and automation systems in Nigeria. Energy-efficient motor speed control solutions from Bumpadeals Nigeria Limited.'
   },
   {
     id:'soft', slug:'soft-starters', title:'Soft Starters', short:'Soft starters', eyebrow:'MOTOR STARTING',
