@@ -515,7 +515,7 @@ function renderFullProductCopy(copy) {
       out.push(`<h4 class="product-full-copy-callout">${esc(line)}</h4>`);
     } else if (index === 0) {
       out.push(`<p class="product-full-copy-tagline">${esc(line)}</p>`);
-    } else if (/^(Variable Frequency Drives \(VFD\) for Motors & Water Pumps|Soft Starters for Electric Motors & Water Pumps|FRP Sectional Panel Water Storage Tanks|Industrial Air Compressors for Commercial & Industrial Applications|F\.O\.B String Wound Sediment Filter Cartridges|Proudly Manufactured by Bumpadeals Nigeria Limited\.)$/.test(line)) {
+    } else if (/^(Variable Frequency Drives \(VFD\) for Motors & Water Pumps|Variable Frequency Drives \(VFDs\) for Water Pumps & Industrial Motors|Soft Starters for Electric Motors & Water Pumps|FRP Sectional Panel Water Storage Tanks|Industrial Air Compressors for Commercial & Industrial Applications|F\.O\.B String Wound Sediment Filter Cartridges|Proudly Manufactured by Bumpadeals Nigeria Limited\.)$/.test(line)) {
       out.push(`<p class="product-full-copy-subtitle">${esc(line)}</p>`);
     } else {
       out.push(`<p>${esc(line)}</p>`);
