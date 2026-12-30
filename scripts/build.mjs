@@ -126,15 +126,15 @@ function shell({file,page,category='',title,description}) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/bumpadeals-logo-transparent.svg">
   ${page==='home'?`<link rel="preload" as="image" fetchpriority="high" href="/.netlify/images?url=%2Fassets%2Fwater-treatment-plant-installations%2FIMG-20261117-WA0053.jpg&w=1200&q=76&fm=webp">`:``}
-  <link rel="stylesheet" href="/styles.css?v=bumpa-owner-catalogue-corrections-20261229">
+  <link rel="stylesheet" href="/styles.css?v=bumpa-product-writeups-gallery-seo-20261230">
   <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-page="${page}" ${category?`data-category="${category}"`:''}>
   <div id="app"><div class="boot-screen"><img src="/assets/brand/bumpadeals-logo.jpg" alt="Bumpadeals"><span>Preparing your experience…</span></div></div>
   ${hiddenForms}
   <script>window.BUMPADEALS_DOCX_PHOTOS = ${JSON.stringify(docxPhotoManifest)};</script>
-  <link rel="modulepreload" href="/main.js?v=bumpa-owner-catalogue-corrections-20261229">
-  <script type="module" src="/main.js?v=bumpa-owner-catalogue-corrections-20261229"></script>
+  <link rel="modulepreload" href="/main.js?v=bumpa-product-writeups-gallery-seo-20261230">
+  <script type="module" src="/main.js?v=bumpa-product-writeups-gallery-seo-20261230"></script>
 </body>
 </html>`;
 }
@@ -149,7 +149,7 @@ const routes = [
   {file:'booking.html',page:'booking',title:pages.booking.title,description:pages.booking.description},
   {file:'contact.html',page:'contact',title:pages.contact.title,description:pages.contact.description},
   {file:'thank-you.html',page:'thankyou',title:'Thank You',description:'Your enquiry has been submitted to Bumpadeals Nigeria Limited.'},
-  ...categories.map(cat=>({file:`${cat.slug}.html`,page:'product',category:cat.id,title:cat.title,description:cat.meta}))
+  ...categories.map(cat=>({file:`${cat.slug}.html`,page:'product',category:cat.id,title:cat.seoTitle || cat.title,description:cat.meta}))
 ];
 for(const route of routes) fs.writeFileSync(path.join(dist,route.file),shell(route));
 fs.copyFileSync(path.join(root,'src','main.js'),path.join(dist,'main.js'));
