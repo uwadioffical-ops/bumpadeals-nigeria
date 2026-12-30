@@ -1045,3 +1045,30 @@ body,main{background:var(--page-ash)!important}
   .single-product-gallery-grid img{height:166px}
 }
 @media(max-width:360px){.single-product-gallery-grid img{height:140px}}
+
+
+/* Descriptive product-photo cards for the VFD-to-filter-cartridge pages. */
+.single-product-gallery-grid{display:flex;flex-direction:column;gap:18px}
+.single-product-gallery-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);align-items:stretch;min-width:0;overflow:hidden;background:#fff;border:1px solid #DDE1E2;box-shadow:0 9px 28px rgba(25,31,33,.055)}
+.single-product-gallery-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(22px,3.5vw,40px)}
+.single-product-gallery-copy .eyebrow{margin-bottom:14px}
+.single-product-gallery-copy h3{margin:0 0 12px;color:#202326;font-size:clamp(19px,2.2vw,25px);line-height:1.28;overflow-wrap:anywhere}
+.single-product-gallery-copy p{max-width:610px;margin:0 0 22px;color:#586168;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.single-product-gallery-link{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;margin-top:auto;padding:12px 0 0;border-top:1px solid #E4E7E7;color:#9B111B;font-size:11px;font-weight:900;text-decoration:none}
+.single-product-gallery-link b{font-size:20px;line-height:1}
+.single-product-gallery-link:hover{color:#D17A00}
+.single-product-gallery-photo{display:flex;align-items:center;justify-content:center;min-width:0;min-height:270px;margin:0;padding:12px;background:#F1F3F2;border-left:1px solid #E1E5E4}
+.single-product-gallery-photo img{display:block;width:100%;height:100%;min-height:270px;max-height:390px;object-fit:contain;background:#fff;border:1px solid #E0E4E3;padding:12px}
+@media(max-width:700px){
+  .single-product-gallery-grid{gap:15px}
+  .single-product-gallery-card{grid-template-columns:minmax(0,1fr)}
+  .single-product-gallery-copy{padding:21px 18px 18px}
+  .single-product-gallery-copy h3{font-size:20px}
+  .single-product-gallery-copy p{font-size:14px;line-height:1.75;margin-bottom:18px}
+  .single-product-gallery-photo{min-height:220px;border-left:0;border-top:1px solid #E1E5E4;padding:10px}
+  .single-product-gallery-photo img{height:220px;min-height:220px;max-height:290px;padding:10px}
+}
+@media(max-width:360px){
+  .single-product-gallery-copy{padding:18px 15px 16px}
+  .single-product-gallery-photo,.single-product-gallery-photo img{min-height:200px;height:200px}
+}
