@@ -509,6 +509,8 @@ function renderFullProductCopy(copy) {
     flushList();
     if (headingLabels.has(line)) {
       out.push(`<h4>${esc(line)}</h4>`);
+    } else if (/^Available from 0\.75kW - 630kW\.?$/i.test(line)) {
+      out.push(`<p class='product-full-copy-capacity'>${esc(line)}</p>`);
     } else if (/^(NEED |WHOLESALE & DISTRIBUTOR OPPORTUNITIES|ORDER F\.O\.B FILTER CARTRIDGES TODAY)/.test(line)) {
       out.push(`<h4 class="product-full-copy-callout">${esc(line)}</h4>`);
     } else if (index === 0) {
@@ -541,16 +543,62 @@ function productsPage() {
   <section class="section products-overview"><div class="container"><div class="section-heading"><div><span class="eyebrow">BROWSE BY REQUIREMENT</span><h2>Find the right<br><em>product category.</em></h2></div><p>Product specifications, model availability and technical suitability should be confirmed for each application. Send an enquiry to discuss your requirements.</p></div><div class="products-grid">${categories.map(productCard).join('')}</div></div></section>${ctaBand()}</main>${footer()}`;
 }
 
-function productPage(c) {
-  const cards = catalogueItemCards(c);
-  const chips = c.benefits.map(x=>`<li>${esc(x)}</li>`).join('');
-  return `${header('products')}<main class="inner-page product-detail"><div class="product-hero"><div class="container product-hero-grid">${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class="product-hero-copy"><span class="eyebrow">${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p><div class="hero-actions"><a class="button button-primary" href="quote.html?product=${encodeURIComponent(c.title)}">Request product quote ${arrow}</a><a class="text-link" href="${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}" target="_blank" rel="noopener">WhatsApp enquiry ${arrow}</a></div></div><div class="product-hero-image"><img src="${optimized(asset(categoryMainImage(c)),640,74)}" alt="${esc(c.title)} — product range at Bumpadeals Nigeria Limited" fetchpriority="high"><div class="product-image-index"><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
-  <section class="section product-catalogue-section"><div class="container"><div class="product-item-list-wrap">${cards}</div></div></section>
-  ${categoryExtraPhotoGallery(c)}
-  <section class="section product-details-section"><div class="container"><div class="detail-layout detail-layout-visual"><aside class="detail-aside"><span class="eyebrow">APPLICATIONS & BENEFITS</span><h3>Designed around<br>the requirement.</h3><ul class="check-list">${chips}</ul>${c.note?`<div class="technical-note"><b>Selection note</b><p>${esc(c.note)}</p></div>`:''}<a class="button button-primary button-full" href="quote.html?product=${encodeURIComponent(c.title)}">Ask about this range ${arrow}</a><p class="aside-small">Need a model, size or technical detail confirmed? Send the specification you have and our team can review the enquiry.</p></aside></div></div></section>
+const singleProductWriteupPageIds = new Set(['vfds','soft','frp','compressors','fob']);
 
-  <section class="related-section section"><div class="container"><div class="section-heading compact-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>Related product<br><em>categories.</em></h2></div><a href="products.html" class="text-link">All products ${arrow}</a></div><div class="related-grid">${categories.filter(x=>x.id!==c.id).slice(0,3).map(productCard).join('')}</div></div></section>
-  ${ctaBand('Need help specifying this equipment?','Share your application, quantities and any available model information.','Request a quotation')}</main>${footer()}`;
+function singleProductGalleryPhotos(c) {
+  const assigned = c.items.flatMap((item,i)=>itemPhotos(c,item,i));
+  const documentPhotos = (window.BUMPADEALS_DOCX_PHOTOS?.[c.id] || []).map(photo=>photo.src);
+  const categoryPhotos = productCategoryExtraImageMap[c.id] || [];
+  return [...assigned, ...documentPhotos, ...categoryPhotos]
+    .filter((src,i,all)=>src && src !== categoryMainImage(c) && all.indexOf(src)===i);
+}
+
+function singleProductWriteup(c) {
+  const whatsappMessage = c.id === 'vfds'
+    ? 'Hello Bumpadeals, I need a VFD for my motor or pump. Please help me select a suitable VFD for my application.'
+    : `Hello Bumpadeals, I would like to enquire about ${c.title}. Please share the available options and quotation details.`;
+  return `<section class='section single-product-writeup-section'><div class='container'>
+    <article class='single-product-writeup'>
+      ${renderFullProductCopy(c.fullCopy)}
+      <div class='single-product-contact-actions'>
+        <a class='button button-primary' href='quote.html?product=${encodeURIComponent(c.title)}'>REQUEST A QUOTE ${arrow}</a>
+        <a class='button single-product-whatsapp-button' href='${waLink(whatsappMessage)}' target='_blank' rel='noopener'>CHAT ON WHATSAPP ${arrow}</a>
+      </div>
+      ${c.closingLine ? `<p class='single-product-closing-line'>${esc(c.closingLine)}</p>` : ''}
+    </article>
+  </div></section>`;
+}
+
+function singleProductImageGallery(c) {
+  const images = singleProductGalleryPhotos(c);
+  if (!images.length) return '';
+  return `<section class='section single-product-gallery-section' aria-label='Product image gallery'>
+    <div class='container'>
+      <div class='section-heading'>
+        <div><span class='eyebrow'>PRODUCT PHOTOGRAPHS</span><h2>Product image<br><em>gallery.</em></h2></div>
+        <p>Photographs supplied for this product range, gathered into one gallery below the product information.</p>
+      </div>
+      <div class='single-product-gallery-grid'>
+        ${images.map((src,i)=>`<figure><img src='${optimized(asset(src),900,74)}' alt='${esc(c.short)} — supplied product photograph ${i+1}' loading='lazy' decoding='async'></figure>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function productPage(c) {
+  const isSingleProductWriteupPage = singleProductWriteupPageIds.has(c.id);
+  const cards = isSingleProductWriteupPage ? '' : catalogueItemCards(c);
+  const chips = c.benefits.map(x=>`<li>${esc(x)}</li>`).join('');
+  const heroActions = isSingleProductWriteupPage ? '' : `<div class='hero-actions'><a class='button button-primary' href='quote.html?product=${encodeURIComponent(c.title)}'>Request product quote ${arrow}</a><a class='text-link' href='${waLink(`Hello Bumpadeals, I would like to enquire about ${c.title}.`)}' target='_blank' rel='noopener'>WhatsApp enquiry ${arrow}</a></div>`;
+  const pageContent = isSingleProductWriteupPage
+    ? `${singleProductWriteup(c)}${singleProductImageGallery(c)}`
+    : `<section class='section product-catalogue-section'><div class='container'><div class='product-item-list-wrap'>${cards}</div></div></section>
+      ${categoryExtraPhotoGallery(c)}
+      <section class='section product-details-section'><div class='container'><div class='detail-layout detail-layout-visual'><aside class='detail-aside'><span class='eyebrow'>APPLICATIONS & BENEFITS</span><h3>Designed around<br>the requirement.</h3><ul class='check-list'>${chips}</ul>${c.note?`<div class='technical-note'><b>Selection note</b><p>${esc(c.note)}</p></div>`:''}<a class='button button-primary button-full' href='quote.html?product=${encodeURIComponent(c.title)}'>Ask about this range ${arrow}</a><p class='aside-small'>Need a model, size or technical detail confirmed? Send the specification you have and our team can review the enquiry.</p></aside></div></div></section>
+      <section class='related-section section'><div class='container'><div class='section-heading compact-heading'><div><span class='eyebrow'>KEEP EXPLORING</span><h2>Related product<br><em>categories.</em></h2></div><a href='products.html' class='text-link'>All products ${arrow}</a></div><div class='related-grid'>${categories.filter(x=>x.id!==c.id).slice(0,3).map(productCard).join('')}</div></div></section>
+      ${ctaBand('Need help specifying this equipment?','Share your application, quantities and any available model information.','Request a quotation')}`;
+  return `${header('products')}<main class='inner-page product-detail'><div class='product-hero'><div class='container product-hero-grid'>${breadcrumbs([{label:'Products',href:'products.html'},{label:c.short}])}<div class='product-hero-copy'><span class='eyebrow'>${esc(c.eyebrow)}</span><h1>${esc(c.title).replace(' & ', ' &<br>')}</h1><p>${esc(c.intro)}</p>${heroActions}</div><div class='product-hero-image'><img src='${optimized(asset(categoryMainImage(c)),640,74)}' alt='${esc(c.title)} — product range at Bumpadeals Nigeria Limited' fetchpriority='high'><div class='product-image-index'><span>PRODUCT CATEGORY</span><b>${String(categories.indexOf(c)+1).padStart(2,'0')} / 10</b></div></div></div></div>
+  ${pageContent}</main>${footer()}`;
 }
 function aboutPage() {
   return `${header('about')}<main class="inner-page"><div class="inner-hero about-hero"><div class="container inner-hero-content">${breadcrumbs([{label:'About Us'}])}<span class="eyebrow">ABOUT BUMPADEALS NIGERIA LIMITED</span><h1>Practical supply for<br><em>essential systems.</em></h1><p>Bumpadeals Nigeria Limited is a forward-thinking company dedicated to providing reliable and innovative solutions to supply, installation, and maintenance of advanced water treatment systems, pumping technologies, and industrial equipment around Nigeria.</p></div><div class="inner-hero-art"><img src="/assets/water-treatment-plant-installations/IMG-20261117-WA0040.jpg" alt="Water treatment plant equipment" loading="lazy"></div></div>
