@@ -150,7 +150,7 @@ Soft Starters for Electric Motors & Water Pumps
 At Bumpadeals Nigeria Limited, we supply reliable motor soft starters designed to provide smooth, controlled starting and stopping of electric motors, helping reduce mechanical stress and sudden electrical current surges.
 Soft starters gradually increase the voltage supplied to a motor during startup, reducing starting current and minimizing mechanical shock on connected equipment.
 
-Available Options
+Available in:
 - 1kW Single Phase
 - 2kW Single Phase
 - 4kW 3-phase
@@ -232,6 +232,8 @@ Key Benefits
 - Versatile Applications: Suitable for workshops, factories, construction sites, and engineering facilities.
 
 Available Options
+We supply air compressors in different configurations, including:
+
 - 2HP Air Compressors — 24L Tank Capacity
 - 2HP Air Compressors — 50L Tank Capacity
 - 2HP Air Compressors — 100L Tank Capacity
