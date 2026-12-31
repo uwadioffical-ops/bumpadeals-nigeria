@@ -1,4 +1,4 @@
-import { CONTACT, categories, pages } from './data.js';
+import { CONTACT, categories, pages } from './data.js?v=bumpa-writeup-before-gallery-20261231';
 
 const CATALOGUE_ASSET_VERSION = '20261222';
 const asset = (path) => {
