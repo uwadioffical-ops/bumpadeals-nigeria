@@ -490,8 +490,9 @@ function categoryExtraPhotoGallery(c) {
 function renderFullProductCopy(copy) {
   if (!copy) return '';
   const headingLabels = new Set([
-    'Key Benefits','Available Options','Available Product Range','Applications',
-    'Our Services','Why Choose F.O.B Filters'
+    'Key Benefits','Available Options','Available in:','Available Product Range',
+    'Standard String Wound Cartridges','Jumbo String Wound Cartridges',
+    'Applications','Our Services','Why Choose F.O.B Filters','Partner With F.O.B Filters'
   ]);
   const lines = String(copy).split(/\r?\n/);
   const out = [];
@@ -502,20 +503,31 @@ function renderFullProductCopy(copy) {
       list = [];
     }
   };
+  const actionButtons = (actions) => `<div class="single-product-contact-actions single-product-inline-actions">${actions.map(action=>`<a class="button ${action.secondary ? 'single-product-whatsapp-button' : 'button-primary'}" href="${action.href}" ${action.external ? 'target="_blank" rel="noopener"' : ''}>${esc(action.label)} ${arrow}</a>`).join('')}</div>`;
   lines.forEach((raw,index) => {
     const line = raw.trim();
     if (!line) { flushList(); return; }
     if (line.startsWith('- ')) { list.push(line.slice(2)); return; }
     flushList();
-    if (headingLabels.has(line)) {
+    if (line === '[BECOME A DISTRIBUTOR] | [REQUEST WHOLESALE PRICING]') {
+      out.push(actionButtons([
+        {label:'BECOME A DISTRIBUTOR',href:waLink('Hello Bumpadeals, I would like to become a F.O.B FILTERS distributor.'),secondary:false,external:true},
+        {label:'REQUEST WHOLESALE PRICING',href:waLink('Hello Bumpadeals, please share wholesale pricing for F.O.B string wound filter cartridges.'),secondary:true,external:true}
+      ]));
+    } else if (line === '[REQUEST A QUOTE] | [ORDER VIA WHATSAPP]') {
+      out.push(actionButtons([
+        {label:'REQUEST A QUOTE',href:`quote.html?product=${encodeURIComponent('F.O.B FILTERS — String Wound Cartridges')}`,secondary:false,external:false},
+        {label:'ORDER VIA WHATSAPP',href:waLink('Hello Bumpadeals, I would like to order F.O.B filter cartridges. Please share availability and pricing.'),secondary:true,external:true}
+      ]));
+    } else if (headingLabels.has(line)) {
       out.push(`<h4>${esc(line)}</h4>`);
-    } else if (/^Available from 0\.75kW - 630kW\.?$/i.test(line)) {
+    } else if (/^Available from 0\\.75kW - 630kW\\.?$/i.test(line)) {
       out.push(`<p class='product-full-copy-capacity'>${esc(line)}</p>`);
-    } else if (/^(NEED |WHOLESALE & DISTRIBUTOR OPPORTUNITIES|ORDER F\.O\.B FILTER CARTRIDGES TODAY)/.test(line)) {
+    } else if (/^(NEED |WHOLESALE & DISTRIBUTOR OPPORTUNITIES|ORDER F\\.O\\.B FILTER CARTRIDGES TODAY)/.test(line)) {
       out.push(`<h4 class="product-full-copy-callout">${esc(line)}</h4>`);
     } else if (index === 0) {
       out.push(`<p class="product-full-copy-tagline">${esc(line)}</p>`);
-    } else if (/^(Variable Frequency Drives \(VFD\) for Motors & Water Pumps|Variable Frequency Drives \(VFDs\) for Water Pumps & Industrial Motors|Soft Starters for Electric Motors & Water Pumps|FRP Sectional Panel Water Storage Tanks|Industrial Air Compressors for Commercial & Industrial Applications|F\.O\.B String Wound Sediment Filter Cartridges|Proudly Manufactured by Bumpadeals Nigeria Limited\.)$/.test(line)) {
+    } else if (/^(Variable Frequency Drives \\(VFD\\) for Motors & Water Pumps|Variable Frequency Drives \\(VFDs\\) for Water Pumps & Industrial Motors|Soft Starters for Electric Motors & Water Pumps|FRP Sectional Panel Water Storage Tanks|Industrial Air Compressors for Commercial & Industrial Applications|F\\.O\\.B String Wound Sediment Filter Cartridges|Proudly Manufactured by Bumpadeals Nigeria Limited\\.)$/.test(line)) {
       out.push(`<p class="product-full-copy-subtitle">${esc(line)}</p>`);
     } else {
       out.push(`<p>${esc(line)}</p>`);
@@ -545,164 +557,6 @@ function productsPage() {
 
 const singleProductWriteupPageIds = new Set(['vfds','soft','frp','compressors','fob']);
 
-const singleProductGalleryDetails = {
-  "vfds": {
-    "IMG-20261117-WA0073.jpg": {
-      "title": "M-Driver Variable Frequency Drive — Digital Control Unit",
-      "description": "A variable frequency drive with a digital display and keypad for adjusting motor speed and monitoring operating settings. The VFD changes the frequency and voltage supplied to an electric motor so the equipment can run in line with demand."
-    },
-    "IMG-20261117-WA0074.jpg": {
-      "title": "VFD Control Panel Assembly",
-      "description": "An installed control-panel arrangement showing M-Driver drives alongside switching and electrical protection components. It illustrates how a VFD can be incorporated into a motor-control installation."
-    },
-    "IMG-20261117-WA0075.jpg": {
-      "title": "VFD-Controlled Motor Starting — Illustration",
-      "description": "This illustration compares across-the-line starting with VFD-controlled starting and highlights reduced mechanical shock on the motor and connected equipment."
-    },
-    "IMG-20261117-WA0076.jpg": {
-      "title": "M-Driver VFD — 220V Connection Diagram",
-      "description": "The supplier diagram shows a single-phase 220V input connected to an M-Driver VFD and a three-phase 220V AC motor. An output reactor is also shown as an optional component."
-    },
-    "IMG-20261117-WA0077.jpg": {
-      "title": "Motor Control Panel Enclosure",
-      "description": "A control enclosure with start and stop push buttons, indicator lights and a selector control. The photograph shows the operator-facing controls used in a motor-control installation."
-    },
-    "IMG-20261117-WA0078.jpg": {
-      "title": "M-Driver Frequency Inverter for Constant-Pressure Water Supply",
-      "description": "A group of M-Driver inverter units shown in a constant-pressure water supply setting. The supplier image identifies an available range from 0.75kW to 630kW."
-    }
-  },
-  "soft": {
-    "IMG-20261117-WA0005.jpg": {
-      "title": "Three-Phase Solid-State Relay Module",
-      "description": "A solid-state switching module with separate input and output terminals. This is one of the electrical modules shown in the supplied soft-starter product photographs."
-    },
-    "IMG-20261117-WA0006.jpg": {
-      "title": "SSR-20WA-R1 — 1kW Single-Phase Soft Starter",
-      "description": "The supplier label identifies this module as a 1kW single-phase soft starter, with 220–380VAC input and adjustment connections for start time and starting voltage."
-    },
-    "IMG-20261117-WA0007.jpg": {
-      "title": "Soft Starter Heat-Sink and Cooling Fan Options",
-      "description": "The diagram presents S1, DS1 and S2-120 radiator-and-fan configurations, with their illustrated dimensions. Heat sink and cooling fan options are included in the supplied product range."
-    },
-    "IMG-20261117-WA0008.jpg": {
-      "title": "SSR-20WA-R1 Soft Starter — Terminal View",
-      "description": "An angled product view of the soft-starter module, showing the input and output power terminals together with its small control connectors."
-    },
-    "IMG-20261117-WA0009.jpg": {
-      "title": "Single-Phase Soft Starter — Adjustable Start Controls",
-      "description": "The labelled diagram identifies the input and output connections, soft-start/stop switch, adjustable start time from 0–30 seconds and adjustable start voltage from 0–50% Ue."
-    },
-    "IMG-20261117-WA0010.jpg": {
-      "title": "Single-Phase Motor Soft Starter — Wiring Diagram",
-      "description": "The supplier diagram shows a single-phase 220–380V AC input passing through a breaker to the motor soft starter and then to a single-phase electric motor."
-    },
-    "IMG-20261117-WA0011.jpg": {
-      "title": "Soft Starter Cooling Assembly with Fan and Temperature Sensor",
-      "description": "This diagram identifies the fan power supply and temperature-sensor connections. It notes fan supply arrangements for single-phase AC220V and three-phase AC380V soft-starter applications."
-    }
-  },
-  "frp": {
-    "IMG-20261117-WA0098.jpg": {
-      "title": "Elevated FRP Sectional Tank Installation",
-      "description": "A modular FRP tank positioned above an elevated steel support structure, with a platform and ladder visible around the installation."
-    },
-    "IMG-20261117-WA0099.jpg": {
-      "title": "Rectangular FRP Sectional Panel Water Tank",
-      "description": "A large rectangular storage tank assembled from bolted sectional panels and shown on a prepared ground-level base."
-    },
-    "IMG-20261117-WA0101.jpg": {
-      "title": "FRP Tank Panel Sections",
-      "description": "A close view of the modular tank panels, showing the repeated fixing points used when the sections are joined to form the storage tank."
-    },
-    "IMG-20261117-WA0103.jpg": {
-      "title": "FRP Tank Top Panel and Access Opening",
-      "description": "This photograph focuses on the upper tank panel and its raised circular opening, a visible access feature on the sectional tank."
-    },
-    "IMG-20261117-WA0105.jpg": {
-      "title": "Elevated FRP Water Tank with Access Structure",
-      "description": "A sectional water tank installed high above ground on a steel tower, with access ladders and working platforms around the tank."
-    },
-    "IMG-20261117-WA0106.jpg": {
-      "title": "FRP Tank Panels with Pipe Connection Points",
-      "description": "A side view of the sectional tank showing flanged connection points fitted through the tank panels for connection to site pipework."
-    },
-    "IMG-20261117-WA0109.jpg": {
-      "title": "Tall Rectangular FRP Sectional Tank",
-      "description": "A tall modular tank assembled from multiple bolted panels and photographed during an installation in a confined site area."
-    },
-    "IMG-20261117-WA0111.jpg": {
-      "title": "FRP Sectional Panel Tank Assembly",
-      "description": "A completed rectangular tank showing the joined panel sections and its supporting base arrangement."
-    },
-    "IMG-20261117-WA0114.jpg": {
-      "title": "FRP Water Tank with External Access Ladder",
-      "description": "A full-height view of a sectional water tank with a fixed external ladder positioned against the tank for access."
-    },
-    "IMG-20261117-WA0115.jpg": {
-      "title": "FRP Sectional Tank Panels Ready for Assembly",
-      "description": "Individual tank panels are arranged in stacks before assembly, illustrating the modular construction used for sectional water storage."
-    },
-    "IMG-20261117-WA0116.jpg": {
-      "title": "Large Indoor FRP Sectional Water Tank",
-      "description": "A large modular tank installed inside a building, with multiple panel sections joined to form one storage unit."
-    },
-    "IMG-20261117-WA0120.jpg": {
-      "title": "Indoor FRP Water Storage Tank Installation",
-      "description": "A large indoor sectional tank shown in its installation space, with site pipework and connection points visible alongside the tank."
-    },
-    "IMG-20261117-WA0121.jpg": {
-      "title": "FRP Sectional Tank with External Pipework",
-      "description": "The photograph shows a panel tank connected to visible red-painted site pipework, valves and fittings around the storage installation."
-    }
-  },
-  "compressors": {
-    "IMG-20261117-WA0134.jpg": {
-      "title": "Air Compressor Pump Head Assembly",
-      "description": "A close-up of the finned compression head, cylinder assembly and mounting base used in an air-compressor setup."
-    },
-    "IMG-20261117-WA0147.jpg": {
-      "title": "ABAC Formula Enclosed Air Compressor",
-      "description": "An enclosed ABAC Formula compressor unit with its front operating display, emergency stop control and ventilation openings visible."
-    },
-    "IMG-20261117-WA0152.jpg": {
-      "title": "Air Compressor with Horizontal Receiver Tank",
-      "description": "This assembly shows an air receiver tank with the compressor motor, pump head, pressure gauge and related controls mounted above it. The supplied product document lists other compressor capacities and tank options separately."
-    }
-  },
-  "fob": {
-    "IMG-20261117-WA0091.jpg": {
-      "title": "F.O.B SedimentPro — 1-Micron, 20-Inch Cartridge",
-      "description": "The product packaging identifies this as a 1-micron, 20-inch polypropylene string-wound sediment filter cartridge."
-    },
-    "IMG-20261117-WA0094.jpg": {
-      "title": "Packaged Polypropylene String-Wound Filter Cartridges",
-      "description": "A supply photograph showing multiple individually wrapped string-wound cartridges packed together for handling and distribution."
-    },
-    "IMG-20261117-WA0096.jpg": {
-      "title": "Polypropylene String-Wound Cartridge Size Options",
-      "description": "A side-by-side view of different cartridge lengths. The F.O.B product range includes standard 10-inch and 20-inch cartridges as well as Jumbo options."
-    },
-    "IMG-20261117-WA0112.jpg": {
-      "title": "F.O.B Filter Cartridge Bulk Cartons",
-      "description": "Stacked cartons marked F.O.B Filter Cartridge, showing the company's cartridge packaging for stockholding and bulk supply."
-    },
-    "IMG-20261117-WA0153.jpg": {
-      "title": "F.O.B FILTERS — Standard and Jumbo Product Range",
-      "description": "The product-range graphic shows standard 10-inch and 20-inch cartridges in 0.5, 1 and 5 micron ratings, alongside 10-inch Jumbo and 20-inch Jumbo cartridges."
-    },
-    "IMG-20261117-WA0154.jpg": {
-      "title": "F.O.B Polypropylene String-Wound Cartridges — 0.5 Micron Label",
-      "description": "A group of packaged polypropylene yarn cartridges. A visible label identifies a 0.5-micron rating; the cartridge length is not legible in this particular photograph."
-    },
-    "IMG-20261117-WA0155.jpg": {
-      "title": "F.O.B SedimentPro — 0.5-Micron, 10-Inch Cartridge",
-      "description": "The product packaging identifies this string-wound sediment filter cartridge as 0.5 micron and 10 inches long."
-    }
-  }
-};
-
-
 function singleProductGalleryPhotos(c) {
   const assigned = c.items.flatMap((item,i)=>itemPhotos(c,item,i));
   const documentPhotos = (window.BUMPADEALS_DOCX_PHOTOS?.[c.id] || []).map(photo=>photo.src);
@@ -718,10 +572,10 @@ function singleProductWriteup(c) {
   return `<section class='section single-product-writeup-section'><div class='container'>
     <article class='single-product-writeup'>
       ${renderFullProductCopy(c.fullCopy)}
-      <div class='single-product-contact-actions'>
+      ${c.id === 'fob' ? '' : `<div class='single-product-contact-actions'>
         <a class='button button-primary' href='quote.html?product=${encodeURIComponent(c.title)}'>REQUEST A QUOTE ${arrow}</a>
         <a class='button single-product-whatsapp-button' href='${waLink(whatsappMessage)}' target='_blank' rel='noopener'>CHAT ON WHATSAPP ${arrow}</a>
-      </div>
+      </div>`}
       ${c.closingLine ? `<p class='single-product-closing-line'>${esc(c.closingLine)}</p>` : ''}
     </article>
   </div></section>`;
@@ -730,27 +584,18 @@ function singleProductWriteup(c) {
 function singleProductImageGallery(c) {
   const images = singleProductGalleryPhotos(c);
   if (!images.length) return '';
-  const descriptions = singleProductGalleryDetails[c.id] || {};
-  const cards = images.map(src => {
-    const imageName = src.split('/').pop();
-    const detail = descriptions[imageName] || { title: c.title, description: c.intro };
-    return `<article class='single-product-gallery-card'>
-      <div class='single-product-gallery-copy'>
-        <span class='eyebrow'>${esc(c.short)}</span>
-        <h3>${esc(detail.title)}</h3>
-        <p>${esc(detail.description)}</p>
-        <a class='single-product-gallery-link' href='${waLink(`Hello Bumpadeals, please share availability and quotation details for: ${detail.title}.`)}' target='_blank' rel='noopener'>Enquire about this product <b>↗</b></a>
-      </div>
-      <figure class='single-product-gallery-photo'><img src='${optimized(asset(src),900,74)}' alt='${esc(detail.title)}' loading='lazy' decoding='async'></figure>
-    </article>`;
-  }).join('');
-  return `<section class='section single-product-gallery-section' aria-label='Product details and photographs'>
+  const galleryPhotos = images.map((src,index)=>`
+    <figure class='single-product-gallery-photo'>
+      <img src='${optimized(asset(src),900,74)}'
+        alt='${esc(c.title)} product photograph ${index+1}'
+        loading='lazy' decoding='async'>
+    </figure>`).join('');
+  return `<section class='section single-product-gallery-section' aria-label='Product image gallery'>
     <div class='container'>
       <div class='section-heading'>
         <div><span class='eyebrow'>PRODUCT PHOTOGRAPHS</span><h2>Product image<br><em>gallery.</em></h2></div>
-        <p>Each photograph below is identified with its product name and a description of the item, configuration or installation shown.</p>
       </div>
-      <div class='single-product-gallery-grid'>${cards}</div>
+      <div class='single-product-gallery-grid'>${galleryPhotos}</div>
     </div>
   </section>`;
 }
