@@ -132,7 +132,7 @@ Ideal for water treatment plants, borehole pumps, booster pumping systems, indus
 NEED A VFD FOR YOUR MOTOR OR PUMP?
 Whether you want to reduce energy consumption, maintain constant water pressure, automate motor operations, or upgrade an existing control system, Bumpadeals Nigeria Limited can help you select a suitable VFD based on your motor specifications and application.
 
-Available from 0.75kW - 630kW.`,
+Available from 0.75kW - 630kW`,
     closingLine:'Bumpadeals Nigeria Limited — Smarter Motor Control. Better Energy Efficiency.',
     benefits:['Borehole and booster pumping','Water treatment and industrial motors','Conveyors, mixers and compressors'],
     meta:'Buy Variable Frequency Drives (VFDs) for water pumps, industrial motors, and automation systems in Nigeria. Energy-efficient motor speed control solutions from Bumpadeals Nigeria Limited.'
@@ -261,6 +261,7 @@ F.O.B String Wound Sediment Filter Cartridges
 Proudly Manufactured by Bumpadeals Nigeria Limited.
 
 Introducing F.O.B FILTERS, our premium range of polypropylene string wound sediment filter cartridges, designed for effective water filtration in residential, commercial, and industrial applications.
+
 Manufactured using 100% polypropylene yarn, F.O.B Filter Cartridges are designed to trap sand, rust, dirt, silt, and suspended particles, helping deliver cleaner water while protecting pumps, membranes, and other water treatment equipment.
 
 Why Choose F.O.B Filters?
@@ -272,20 +273,39 @@ Why Choose F.O.B Filters?
 - Affordable Quality: Locally manufactured to provide dependable filtration solutions at competitive prices.
 
 Available Product Range
-- Standard String Wound Cartridges: 10-inch — 0.5, 1 & 5 Micron; 20-inch — 0.5, 1 & 5 Micron.
-- Jumbo String Wound Cartridges: 10-inch Jumbo; 20-inch Jumbo.
+
+Standard String Wound Cartridges
+- 10-inch — 0.5, 1 & 5 Micron
+- 20-inch — 0.5, 1 & 5 Micron
+
+Jumbo String Wound Cartridges
+- 10-inch Jumbo
+- 20-inch Jumbo
 
 Applications
+
 Ideal for borehole water treatment, domestic filtration systems, residential estates, commercial water treatment plants, industrial filtration, and reverse osmosis pretreatment.
 
-WHOLESALE & DISTRIBUTOR OPPORTUNITIES — PARTNER WITH F.O.B FILTERS
+WHOLESALE & DISTRIBUTOR OPPORTUNITIES
+
+Partner With F.O.B Filters
+
 Are you a water treatment equipment dealer, filtration contractor, distributor, or wholesale supplier?
+
 We welcome bulk purchase orders, wholesale partnerships, and distributor enquiries from businesses across Nigeria.
+
 Partner with us for locally manufactured filter cartridges, competitive bulk pricing, and dependable supply arrangements.
 
+[BECOME A DISTRIBUTOR] | [REQUEST WHOLESALE PRICING]
+
 ORDER F.O.B FILTER CARTRIDGES TODAY
+
 Whether you need replacement cartridges for your home, regular supplies for water treatment projects, or wholesale quantities for resale, F.O.B FILTERS has a filtration solution for your needs.
+
+[REQUEST A QUOTE] | [ORDER VIA WHATSAPP]
+
 F.O.B FILTERS — Pure Water. Better Life.
+
 A Product of Bumpadeals Nigeria Limited.`,
     benefits:['Borehole water treatment','Domestic and commercial filtration','Industrial filtration and RO pretreatment','Wholesale and distributor enquiries'],
     fob:true,
